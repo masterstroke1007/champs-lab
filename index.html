@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Champs Lab</title>
+<meta name="theme-color" content="#0f8f8c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful, simple, big — a child taps, a parent checks.
+   IDEA: a board-game box with four coloured worlds and a sticker star chart.
+   PICTURE: the four world tiles themselves, large, on the first screen.
+   COLOUR+TYPE: sunny cream ground, orange maths, rose logic, sky English, leaf science; Baloo 2.
+   LAYOUT: kid switch, star bar, 2x2 worlds; game card fills the phone. */
+:root{color-scheme:light dark;--bg:light-dark(#fff6dc,#1c1a2b);--card:light-dark(#ffffff,#2a2740);--ink:light-dark(#2b2140,#fbf4ff);--soft:light-dark(#6c6185,#b9b0d0);--line:light-dark(#efe2bd,#3b3756);--m:#ff7a1a;--l:#e8336d;--e:#1e8fd7;--s:#2fa84f;--t:#0f8f8c;--gold:#ffb703;--ok:#2fa84f;--bad:#e5383b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:18px;min-height:48px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+.hide{display:none!important}
+h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.top h1{font-size:32px;font-weight:800}.top h1 b{color:var(--m)}
+.pbtn{background:var(--card);border:2px solid var(--line);padding:0 14px;font-weight:700;font-size:15px}
+.kids{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kid{background:var(--card);border:3px solid var(--line);padding:8px 12px;text-align:left;line-height:1.2}
+.kid.on{border-color:var(--gold);box-shadow:0 4px 0 var(--gold)}
+.kid b{display:block;font-size:19px}.kid span{font-size:14px;color:var(--soft)}
+.stars{background:var(--card);border-radius:22px;padding:12px 16px;display:flex;align-items:center;gap:14px;margin-bottom:16px;border:2px solid var(--line)}
+.big{font-size:40px;font-weight:800;color:var(--gold);line-height:1}
+.lv{flex:1}.lv small{color:var(--soft);font-size:14px}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .4s}
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.world{position:relative;color:#fff;text-align:left;padding:16px;min-height:170px;border-radius:26px;box-shadow:0 7px 0 rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.world:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.world .g{font-size:46px;font-weight:800;line-height:1;opacity:.95}
+.world h2{font-size:26px}.world small{font-size:14px;opacity:.9}
+.world::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14)}
+.wd{background:#ffc53d;color:#2b2140}.wa{background:#3d4a5c}
+.wsb{width:100%;margin-top:14px;background:var(--card);border:3px dashed var(--t);text-align:left;padding:10px 16px;display:grid;line-height:1.25}.wsb b{font-size:20px;color:var(--t)}.wsb span{font-size:14px;color:var(--soft)}
+.wm{background:var(--m)}.wl{background:var(--l)}.we{background:var(--e)}.ws{background:var(--s)}.wt{background:var(--t);grid-column:1/-1;min-height:120px;flex-direction:row;align-items:center}.wt .g{font-size:40px}
+.note{font-size:13px;color:var(--soft);margin-top:14px;text-align:center}
+</style>
+<section id="home">
+  <div class="top"><h1>Champs <b>Lab</b></h1><button class="pbtn" id="toParent">Parents</button></div>
+  <div class="kids" id="kids"></div>
+  <div class="stars"><div class="big" id="starN">0★</div><div class="lv"><b id="lvName">Level 1 · Starter</b><div class="bar"><i id="lvBar" style="width:0"></i></div><small id="lvNext">15 stars to next level</small></div></div>
+  <div class="worlds">
+    <button class="world wt" data-s="t"><span><h2>Tables</h2><small id="pt">×, ÷ and divisibility practice</small></span><span class="g">7×8</span></button>
+    <button class="world wm" data-s="m"><span class="g">1+2</span><span><h2>Maths</h2><small id="pm">Numbers &amp; sums</small></span></button>
+    <button class="world wl" data-s="l"><span class="g">●▲?</span><span><h2>Logic</h2><small id="pl">Patterns &amp; puzzles</small></span></button>
+    <button class="world we" data-s="e"><span class="g">Aa</span><span><h2>English</h2><small id="pe">Words &amp; grammar</small></span></button>
+    <button class="world ws" data-s="s"><span class="g"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M8 38C8 18 22 6 40 6c0 20-12 32-32 32z" fill="#fff" opacity=".95"/><path d="M8 38L30 16" stroke="#2fa84f" stroke-width="3" stroke-linecap="round"/></svg></span><span><h2>Science</h2><small id="ps">World around us</small></span></button>
+    <button class="world wd" data-s="d"><span class="g"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M8 38 L12 26 L34 4 L42 12 L20 34 Z" fill="#2b2140"/><path d="M8 38 L12 26 L20 34 Z" fill="#fff"/></svg></span><span><h2>Draw</h2><small>Draw, learn &amp; trace</small></span></button>
+    <button class="world wa" data-s="a"><span class="g"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect x="7" y="12" width="32" height="26" rx="8" fill="#fff"/><circle cx="17" cy="25" r="4" fill="#3d4a5c"/><circle cx="29" cy="25" r="4" fill="#3d4a5c"/><path d="M23 12 V5" stroke="#fff" stroke-width="3"/><circle cx="23" cy="5" r="3" fill="#ffd000"/></svg></span><span><h2>AI Lab</h2><small id="pa">Learn how AI works</small></span></button>
+  </div>
+  <button class="wsb" id="toWs"><b>Printable worksheets</b><span>Less screen time — print and solve on paper</span></button>
+  <p class="note">Works without internet. Built-in questions change every round.</p>
+</section>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgba(20,15,35,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sh{background:var(--card);width:100%;max-width:720px;border-radius:28px 28px 0 0;padding:22px max(5vw,18px) 30px;display:grid;gap:12px}
+.sh h2{font-size:30px}
+.go{background:var(--c,var(--m));color:#fff;font-weight:800;font-size:20px;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.alt{background:transparent;border:3px solid var(--c,var(--m));font-weight:700;font-size:18px}
+.ai{background:light-dark(#f1ecff,#3a3358);font-weight:700;font-size:16px}
+.aim{font-size:14px;color:var(--soft);min-height:1em}
+.tsel{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.tsel button{flex:none;min-width:48px;background:var(--bg);border:2px solid var(--line);font-weight:800;font-size:17px;padding:0 10px}.tsel button.on{background:var(--t);border-color:var(--t);color:#fff}
+.tchart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;font-size:17px;font-weight:700;margin-top:8px;font-variant-numeric:tabular-nums}.tchart:empty{display:none}
+.sh{max-height:100vh;overflow-y:auto}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modes .alt{font-size:17px;line-height:1.15;padding:8px 6px;min-height:64px}.modes small{display:block;font-size:13px;font-weight:500;color:var(--soft)}
+</style>
+<div class="sheet hide" id="sheet"><div class="sh">
+  <h2 id="shT">Maths</h2>
+  <div id="tPick" class="hide"><div class="tsel" id="tSel"></div><div class="tchart" id="tChart"></div></div>
+  <button class="go" id="goQ">Play · 10 questions</button>
+  <div class="modes">
+    <button class="alt" id="goS">Speed run<small>60 seconds</small></button>
+    <button class="alt" data-x="match">Drag &amp; match<small>Drop answers on questions</small></button>
+    <button class="alt" data-x="flash">Flashcards<small>Flip, learn, repeat</small></button>
+    <button class="alt" data-x="mem">Memory cards<small>Find the pairs</small></button>
+  </div>
+  <div class="modes hide" id="aiX"><button class="alt" data-ai="story" data-t="What is AI?">What is AI?<small>Story cards</small></button><button class="alt" data-ai="train" data-t="Train the robot">Train the robot<small>Teach AI with examples</small></button><button class="alt" data-ai="maker" data-t="Story maker" style="grid-column:1/-1">Story maker<small>Build a prompt, AI writes the story</small></button></div>
+  <button class="ai hide" id="goAI">Make fresh questions with AI</button>
+  <div class="aim" id="aiMsg"></div>
+  <button class="alt" id="shX" style="border-color:var(--line)">Back</button>
+</div></div>
+
+<style>
+.gh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.x{background:var(--card);width:48px;font-size:22px;font-weight:800;border:2px solid var(--line)}
+.prog{flex:1}.hearts{font-size:22px;color:var(--bad);letter-spacing:2px;white-space:nowrap}
+.qcard{background:var(--card);border-radius:28px;padding:18px;border:3px solid var(--line);box-shadow:0 6px 0 var(--line);text-align:center}
+.tag{display:inline-block;color:#fff;border-radius:20px;padding:0 12px;font-size:14px;font-weight:700}
+.pic{font-size:clamp(34px,9vw,56px);line-height:1.25;margin:10px 0;word-break:break-word}
+.q{font-size:clamp(22px,5.5vw,30px);font-weight:800;line-height:1.2;margin:6px 0 4px}
+.say{background:transparent;border:2px solid var(--line);font-size:15px;font-weight:700;padding:0 14px;min-height:40px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.opt{background:var(--card);border:3px solid var(--line);font-size:clamp(20px,5vw,26px);font-weight:800;padding:12px 8px;min-height:72px;box-shadow:0 5px 0 var(--line);overflow-wrap:anywhere}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{background:var(--bad);border-color:var(--bad);color:#fff;animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:14px;border-radius:20px;padding:12px 16px;font-size:17px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.fb.ok{background:light-dark(#dff5e4,#1f3d28)}.fb.no{background:light-dark(#fde2e2,#4a2226)}
+.fb button{background:var(--ink);color:var(--bg);font-weight:800;padding:0 22px;flex:none}
+.combo{font-weight:800;color:var(--gold)}
+.hiw{margin-top:12px;display:grid;gap:8px}.hiw .r{display:flex;gap:8px;flex-wrap:wrap}.hib{background:#ff9f1c;color:#2b2140;font-weight:800;font-size:17px;padding:0 16px}.hia{background:light-dark(#f1ecff,#3a3358);font-weight:700;font-size:15px;padding:0 14px}
+.hit{background:light-dark(#fff4dc,#3a3320);border-radius:16px;padding:12px 14px;font-size:19px;line-height:1.5;white-space:pre-wrap}.hit .sp{display:inline-block;margin-top:8px;background:var(--card);border:2px solid var(--line);font-size:14px;font-weight:700;padding:0 12px;min-height:40px}
+</style>
+<section id="game" class="hide">
+  <div class="gh"><button class="x" id="quit" aria-label="Quit">×</button><div class="prog"><div class="bar"><i id="gBar"></i></div></div><div class="hearts" id="hearts"></div></div>
+  <div class="qcard">
+    <span class="tag" id="gTag">Maths</span> <span class="combo" id="combo"></span>
+    <div class="pic" id="qPic"></div>
+    <div class="q" id="qTxt"></div>
+    <button class="say hide" id="sayBtn">Read aloud</button>
+    <div class="opts" id="opts"></div>
+  </div>
+  <div id="fb"></div>
+</section>
+
+<style>
+.hint{font-size:15px;color:var(--soft);text-align:center;margin:4px 0 10px}
+.tgs{display:grid;gap:10px}
+.tg{background:var(--card);border:3px dashed var(--line);border-radius:20px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;line-height:1.2;min-height:64px}
+.tg .tp{font-size:26px;flex:none;max-width:45%;overflow-wrap:anywhere}.tg>span:nth-child(2){flex:1}
+.tg .slot{flex:none;min-width:70px;min-height:44px;border-radius:14px;background:var(--bg);display:grid;place-items:center;padding:0 8px;font-size:18px}
+.tg.done{border-style:solid;border-color:var(--ok)}.tg.done .slot{background:var(--ok);color:#fff}
+.tg.no{animation:sh .35s;border-color:var(--bad)}.tg.hov{border-color:var(--gold);border-style:solid}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;position:sticky;bottom:8px}
+.chip{background:var(--c);color:#fff;font-size:20px;font-weight:800;padding:6px 18px;min-height:56px;box-shadow:0 5px 0 rgba(0,0,0,.2);touch-action:none;user-select:none;-webkit-user-select:none}
+.chip.sel{outline:4px solid var(--gold)}.chip.drag{position:relative;z-index:5;box-shadow:0 12px 24px rgba(0,0,0,.3)}
+.fc{perspective:1200px;margin:10px auto 0;max-width:460px;cursor:pointer}
+.fi{position:relative;min-height:300px;transition:transform .5s;transform-style:preserve-3d}.fc.on .fi{transform:rotateY(180deg)}
+.ff,.fbk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center}
+.ff{background:var(--card);border:3px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.fbk{background:var(--c);color:#fff;transform:rotateY(180deg)}
+.ff .pic{margin:0}.ff small,.fbk small{font-size:14px;opacity:.8}.fbk b{font-size:clamp(28px,8vw,40px);line-height:1.1}.fbk p{margin:0;font-size:17px}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mc{min-height:96px;border-radius:18px;font-size:15px;font-weight:700;line-height:1.15;padding:6px;background:var(--c);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.2);overflow-wrap:anywhere}
+.mc.up{background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:none}.mc.up.qq{background:light-dark(#fff1c9,#3a3320)}
+.mc.got{background:var(--ok);color:#fff;border-color:var(--ok)}.mc .e{font-size:24px;display:block}
+.stat{text-align:center;font-weight:700;margin-top:12px;color:var(--soft)}
+</style>
+<section id="play" class="hide">
+  <div class="gh"><button class="x" id="xQuit" aria-label="Quit">×</button><div class="prog"><div class="bar"><i id="xBar"></i></div></div><span class="tag" id="xTag">Maths</span></div>
+  <div id="board"></div>
+</section>
+
+<style>
+.end{text-align:center;padding-top:20px}
+.end .st{font-size:70px;letter-spacing:6px;color:var(--line)}.end .st b{color:var(--gold);font-weight:inherit}
+.end h2{font-size:42px;margin:6px 0}.end p{font-size:19px;color:var(--soft);margin:4px 0 20px}
+.end .row{display:grid;gap:12px;max-width:420px;margin:0 auto}
+</style>
+<section id="end" class="hide end">
+  <div class="st" id="eSt"></div><h2 id="eT">Great job!</h2><p id="eP"></p>
+  <div class="row"><button class="go" id="again">Play again</button><button class="alt" id="eHome">Home</button></div>
+</section>
+
+<style>
+.par h2{font-size:30px;margin:4px 0 12px}
+.box{background:var(--card);border-radius:22px;padding:16px;border:2px solid var(--line);margin-bottom:14px}
+.box h3{font-size:21px;margin-bottom:8px}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;margin-bottom:8px}
+.ed input,.ed select{border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--bg);font-size:16px;min-height:48px}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}td.n,th.n{text-align:right;white-space:nowrap}
+.tip{font-size:15px;background:light-dark(#fff1c9,#3a3320);border-radius:14px;padding:10px 12px;margin-top:10px}
+.box p{margin:6px 0;font-size:15px}
+</style>
+<section id="parent" class="hide par">
+  <div class="top"><h1>Parents</h1><button class="pbtn" id="pBack">Back</button></div>
+  <div class="box"><h3>Children</h3><div id="edKids"></div><p>Class 1–2 gets easy questions, Class 3–5 gets harder ones. Tables: Class 1–2 practise 2 to 10, Class 3–5 practise 2 to 20 with division and divisibility rules.</p></div>
+  <div class="box"><h3>Progress report</h3><div id="report"></div></div>
+  <div class="box"><h3>AI settings</h3>
+    <p><b>बिना AI के भी पूरा ऐप चलता है</b> — सारे गेम, worksheet, ड्राइंग, "हिंदी में समझो"। AI सिर्फ़ इनके लिए है: नए सवाल, "AI से और आसान समझो", drawing art teacher और Story maker।</p>
+    <div class="ed" style="grid-template-columns:minmax(0,1fr)"><select id="aiProv"><option value="gemini">Google Gemini (free key)</option><option value="claude">Claude (Anthropic API key, paid)</option></select>
+    <input id="aiKey" type="password" placeholder="API key paste करें" autocomplete="off"><input id="aiModel" placeholder="Model name"></div>
+    <div class="btns" style="margin-top:0"><button class="alt" id="aiTest" style="--c:var(--t)">Test</button><button class="go" id="aiSave" style="background:var(--t)">Save</button></div>
+    <p class="msg" id="aiSt"></p>
+    <p><b>Gemini free key:</b> aistudio.google.com खोलें → Get API key → Create API key → copy करके ऊपर paste करें। KCC Teacher Pro वाली Gemini key भी यहाँ चल जाएगी। Model का नाम वही डालें जो KCC Teacher Pro में चल रहा है (खाली छोड़ेंगे तो default लगेगा)। Key सिर्फ़ इसी फ़ोन में save रहती है।</p>
+    <p><b>हिंदी में समझो:</b> Quiz में जवाब के बाद और Flashcard पलटने पर आता है — आम बोलचाल की हिंदी में समझाता है और बोलकर सुनाता है।</p>
+  </div>
+  <div class="box"><h3>Backup</h3><p>बच्चों के stars, progress और gallery इसी फ़ोन में रहते हैं। नया फ़ोन लें तो backup file से वापस ला सकते हैं।</p>
+    <div class="btns"><button class="alt" id="bkOut" style="--c:var(--t)">Download backup</button><button class="alt" id="bkIn" style="--c:var(--t)">Restore backup</button></div><input type="file" id="bkFile" accept=".json,application/json" class="hide"><p class="msg" id="bkMsg"></p></div>
+  <button class="alt" id="reset" style="width:100%;border-color:var(--bad)">Reset all progress</button>
+</section>
+
+<style>
+.sub{color:var(--soft);font-size:15px;margin:2px 0 12px}
+.frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.frm label{font-size:14px;font-weight:700;color:var(--soft);display:grid;gap:2px}
+.frm select{border:2px solid var(--line);border-radius:14px;padding:8px 10px;background:var(--card);font-size:16px;min-height:48px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:700;margin:12px 0}.chk input{width:24px;height:24px}
+.pv{display:grid;gap:12px;margin-top:14px}.pv img{width:100%;border-radius:10px;border:2px solid var(--line);background:#fff}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.msg{font-size:15px;color:var(--soft);margin-top:8px;text-align:center}
+</style>
+<section id="ws" class="hide">
+  <div class="top"><h1>Worksheets</h1><button class="pbtn" id="wsBack">Back</button></div>
+  <p class="sub">Print a sheet and let the children solve it on paper — less screen time. Every sheet is new.</p>
+  <div class="frm">
+    <label>Child<select id="wsKid"></select></label>
+    <label>Subject<select id="wsSub"></select></label>
+    <label id="wsTblL">Table<select id="wsTbl"></select></label>
+    <label>Questions<select id="wsN"><option>10</option><option selected>20</option><option>30</option></select></label>
+  </div>
+  <label class="chk"><input type="checkbox" id="wsKey" checked> Answer key at the end (for parents)</label>
+  <button class="go" id="wsMake" style="width:100%;--c:var(--t);background:var(--t)">Make worksheet</button>
+  <div class="btns hide" id="wsAct"><button class="alt" id="wsNew" style="--c:var(--t)">New set</button><button class="go" id="wsPdf" style="background:var(--t)">Download PDF</button></div>
+  <div class="msg" id="wsMsg"></div>
+  <div class="pv" id="wsPv"></div>
+</section>
+
+<style>
+.dwrap{position:relative;border-radius:20px;overflow:hidden;border:3px solid var(--line);background:#fff;touch-action:none}
+.dwrap canvas{display:block;width:100%}.dwrap #dTop{position:absolute;inset:0;height:100%}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.sw{width:40px;height:40px;min-height:40px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line)}.sw.on{box-shadow:0 0 0 3px var(--ink)}
+.tb{background:var(--card);border:2px solid var(--line);font-weight:700;font-size:15px;padding:0 12px;min-height:44px}.tb.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.idea{background:light-dark(#fff1c9,#3a3320);border-radius:16px;padding:10px 14px;font-weight:700;font-size:18px;margin-bottom:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.idea button{flex:none;background:var(--card);font-size:14px;font-weight:700;padding:0 12px;min-height:40px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto}.tabs button{flex:none;background:var(--card);border:2px solid var(--line);font-weight:800;padding:0 16px}.tabs button.on{background:var(--dk);color:#fff;border-color:var(--dk)}
+.guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gd{background:var(--card);border:2px solid var(--line);padding:8px;font-weight:700;display:grid;justify-items:center}.gd svg{width:80px;height:80px}
+.gstep{background:#fff;border-radius:20px;border:3px solid var(--line)}.gstep svg{display:block;width:100%;max-height:52vh}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gal img{width:100%;border-radius:12px;border:2px solid var(--line);background:#fff}
+.fbk2{background:light-dark(#e8f4ff,#1d3346);border-radius:16px;padding:12px 14px;margin-top:10px;white-space:pre-wrap}
+</style>
+<section id="draw" class="hide" style="--dk:#d9480f">
+  <div class="gh"><button class="x" id="dQuit" aria-label="Back">×</button><h2 style="flex:1;font-size:28px">Draw</h2></div>
+  <div class="tabs" id="dTabs"><button data-v="free" class="on">Free draw</button><button data-v="learn">Learn to draw</button><button data-v="gal">My gallery</button></div>
+  <div id="dFree">
+    <div class="idea"><span id="dIdea">Draw anything you like!</span><button id="dIdeaB">New idea</button></div>
+    <div class="dwrap" id="dWrap"><canvas id="dBg"></canvas><canvas id="dTop"></canvas></div>
+    <div class="tools" id="dCols"></div>
+    <div class="tools">
+      <button class="tb on" data-sz="4">Thin</button><button class="tb" data-sz="10">Medium</button><button class="tb" data-sz="22">Thick</button>
+      <button class="tb" id="dEr">Eraser</button><button class="tb" id="dMir">Mirror</button><button class="tb" id="dUndo">Undo</button><button class="tb" id="dClr">Clear</button>
+    </div>
+    <div class="btns"><button class="alt" id="dKeep" style="--c:var(--dk)">Save to gallery</button><button class="go" id="dSave" style="background:var(--dk)">Download picture</button></div>
+    <button class="ai hide" id="dAsk" style="width:100%;margin-top:10px">Show my drawing to the AI art teacher</button>
+    <div class="msg" id="dMsg"></div><div class="fbk2 hide" id="dFb"></div>
+  </div>
+  <div id="dLearn" class="hide">
+    <div id="gList"><p class="sub">Pick one. Follow the red lines step by step, then trace it on the drawing page.</p><div class="guides" id="guides"></div></div>
+    <div id="gView" class="hide">
+      <div class="gstep" id="gSvg"></div>
+      <p class="msg" id="gTxt"></p>
+      <div class="btns"><button class="alt" id="gPrev" style="--c:var(--dk)">Back</button><button class="go" id="gNext" style="background:var(--dk)">Next step</button></div>
+      <button class="alt" id="gTrace" style="width:100%;margin-top:10px;--c:var(--dk)">Trace it on the drawing page</button>
+    </div>
+  </div>
+  <div id="dGal" class="hide"><p class="sub">Your last drawings on this phone.</p><div class="gal" id="gal"></div></div>
+</section>
+
+<style>
+.story{background:var(--card);border-radius:28px;border:3px solid var(--line);padding:22px;min-height:300px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
+.story .pic{margin:0}.story p{font-size:21px;font-weight:700;margin:0;line-height:1.3}.story small{font-size:15px;color:var(--soft)}
+.tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.trc{background:#fff;border:3px solid var(--line);border-radius:18px;touch-action:none;width:100%;aspect-ratio:1;display:block}
+.lab{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ex{display:flex;gap:4px;flex-wrap:wrap;min-height:30px}.ex img{width:34px;height:34px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.robot{font-size:22px;font-weight:800;text-align:center;margin:10px 0}.robot .btns{grid-template-columns:1fr}.robot .tb{font-size:15px}
+.pr{display:grid;gap:6px;margin:8px 0}.pr b{font-size:15px;color:var(--soft)}
+.pr div{display:flex;gap:6px;flex-wrap:wrap}.pr button{background:var(--card);border:2px solid var(--line);font-weight:700;font-size:15px;padding:0 12px;min-height:42px}.pr button.on{background:var(--ai);color:#fff;border-color:var(--ai)}
+.prompt{background:light-dark(#eef0f4,#2f3440);border-radius:14px;padding:10px 12px;font-family:ui-monospace,monospace;font-size:14px;margin:8px 0}
+</style>
+<section id="ailab" class="hide" style="--ai:#3d4a5c">
+  <div class="gh"><button class="x" id="aQuit" aria-label="Back">×</button><h2 style="flex:1;font-size:28px" id="aTitle">AI Lab</h2></div>
+  <div id="aStory" class="hide">
+    <div class="story"><div class="pic" id="stPic"></div><p id="stTxt"></p><small id="stHi"></small></div>
+    <div class="btns"><button class="alt" id="stPrev" style="--c:var(--ai)">Back</button><button class="go" id="stNext" style="background:var(--ai)">Next</button></div>
+  </div>
+  <div id="aTrain" class="hide">
+    <p class="sub">Teach the robot two shapes. Draw 3 or more examples of each, then test it! The robot only knows what YOU teach it.</p>
+    <div class="lab" id="trPairs"></div>
+    <div class="tr">
+      <div><b id="tA">Circle</b><canvas class="trc" id="cA" width="280" height="280"></canvas><div class="btns" style="grid-template-columns:1fr 1fr"><button class="tb" id="addA">Add</button><button class="tb" data-clr="cA">Clear</button></div><div class="ex" id="exA"></div></div>
+      <div><b id="tB">Line</b><canvas class="trc" id="cB" width="280" height="280"></canvas><div class="btns" style="grid-template-columns:1fr 1fr"><button class="tb" id="addB">Add</button><button class="tb" data-clr="cB">Clear</button></div><div class="ex" id="exB"></div></div>
+    </div>
+    <h3 style="margin-top:16px">Test the robot</h3>
+    <div class="tr"><canvas class="trc" id="cT" width="280" height="280"></canvas><div><div class="robot" id="robot">Draw here, then tap Guess</div><div style="display:grid;gap:8px"><button class="go" id="guess" style="background:var(--ai)">Guess!</button><button class="tb" data-clr="cT">Clear</button></div></div></div>
+    <p class="msg">This is how real AI learns: from examples. More good examples = a smarter robot. Wrong guess? Teach it more!</p>
+  </div>
+  <div id="aMaker" class="hide">
+    <p class="sub">A <b>prompt</b> is what we tell an AI. Pick words to build your prompt — see how changing words changes the story!</p>
+    <div id="prs"></div>
+    <div class="prompt" id="prTxt"></div>
+    <button class="go" id="prGo" style="width:100%;background:var(--ai)">Ask AI for the story</button>
+    <div class="msg" id="prMsg"></div><div class="fbk2 hide" id="prOut"></div>
+    <button class="alt hide" id="prDraw" style="width:100%;margin-top:10px;--c:#d9480f">Draw this story!</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mk(q,ans,wr,ex){const w=[...new Set(wr.map(String))].filter(x=>x!==String(ans));const o=shuf([String(ans),...shuf(w).slice(0,3)]);return Object.assign({q,opts:o,a:o.indexOf(String(ans)),pic:'',why:''},ex||{})}
+function near(n,sp,min=0){const s=new Set();let g=0;while(s.size<3&&g++<60){const v=n+R(-sp,sp);if(v!==n&&v>=min)s.add(v)}let k=1;while(s.size<3)s.add(n+sp+k++);return[...s]}
+const NAMES={a:'AI Lab',d:'Draw',t:'Tables',m:'Maths',l:'Logic',e:'English',s:'Science'},COL={a:'#3d4a5c',d:'#d9480f',t:'var(--t)',m:'var(--m)',l:'var(--l)',e:'var(--e)',s:'var(--s)'},SUBS=['t','m','l','e','s','a'];let TBL=0;
+
+/* ---------- MATHS ---------- */
+const OBJ=['🍎','⭐','🐟','🎈','🍓','🚗','🌼','🐤'];
+const M={1:[
+()=>{const a=R(1,9),b=R(1,9),e=pick(OBJ);return mk(`${a} + ${b} = ?`,a+b,near(a+b,3,1),{pic:a+b<=10?e.repeat(a)+' + '+e.repeat(b):'',why:`${a} and ${b} more make ${a+b}.`,hi:`पहले ${a} लो, फिर ${b} और आगे गिनो। कुल ${a+b} हो गए। जोड़ना (+) मतलब मिलाना।`})},
+()=>{const a=R(5,18),b=R(1,a-1);return mk(`${a} − ${b} = ?`,a-b,near(a-b,3),{why:`Take ${b} away from ${a}, ${a-b} are left.`,hi:`${a} चीज़ें थीं, उनमें से ${b} ले लीं, तो ${a-b} बचीं। घटाना (−) मतलब कम करना।`})},
+()=>{const n=R(3,10),e=pick(OBJ);return mk('How many?',n,near(n,2,1),{pic:e.repeat(n),why:`Count one by one: there are ${n}.`,hi:`हर चीज़ पर उँगली रखकर एक-एक करके गिनो: कुल ${n} हैं।`})},
+()=>{let a=R(1,60),b=R(1,60);if(a===b)b=a+R(1,9);return mk('Which number is bigger?',Math.max(a,b),[Math.min(a,b)],{ctx:1,why:`${Math.max(a,b)} is more than ${Math.min(a,b)}.`,hi:`${Math.max(a,b)} बड़ा है, क्योंकि गिनती में ${Math.max(a,b)} बाद में आता है।`})},
+()=>{const n=R(1,98),af=Math.random()<.5;return mk(`What comes ${af?'after':'before'} ${n}?`,af?n+1:n-1,[af?n-1:n+1,n,af?n+2:n-2,n+10],{why:`Counting: ${n-1}, ${n}, ${n+1}.`,hi:`गिनती में ${n} से पहले ${n-1} आता है और बाद में ${n+1}।`})},
+()=>{const st=pick([1,2,5,10]),s=R(1,10)*(st===1?1:st),h=R(1,3),seq=[0,1,2,3,4].map(i=>s+i*st);const ans=seq[h];seq[h]='?';return mk(seq.join(', '),ans,near(ans,st+1,0),{why:`The numbers go up by ${st} each time.`,hi:`हर बार ${st} बढ़ रहा है। इसलिए ख़ाली जगह पर ${ans} आएगा।`})},
+()=>{const t=R(1,9),o=R(0,9);return mk(`${t} tens and ${o} ones = ?`,t*10+o,[o*10+t,t+o,t*10+o+10],{why:`${t} tens is ${t*10}, plus ${o} makes ${t*10+o}.`,hi:`${t} दहाई (tens) मतलब दस-दस के ${t} बंडल = ${t*10}। उसमें ${o} इकाई (ones) जोड़ो = ${t*10+o}।`})}
+],3:[
+()=>{const a=R(120,799),b=R(25,199),n=a+b;return mk(`${a} + ${b} = ?`,n,[n+10,n-10,n+1,n-1,n+100],{why:`Add ones, then tens, then hundreds: ${n}.`,hi:`पहले इकाई (ones) जोड़ो, फिर दहाई (tens), फिर सैकड़ा (hundreds)। हासिल (carry) आए तो अगले कॉलम में जोड़ो। जवाब ${n}।`})},
+()=>{const a=R(250,999),b=R(25,a-100),n=a-b;return mk(`${a} − ${b} = ?`,n,[n+10,n-10,n+1,n+100],{why:`${a} minus ${b} is ${n}.`,hi:`${a} में से ${b} घटाओ। इकाई से शुरू करो, छोटा अंक हो तो बगल से उधार लो। जवाब ${n}।`})},
+()=>{const a=R(2,10),b=R(2,10);return mk(`${a} × ${b} = ?`,a*b,[a*(b+1),a*(b-1),(a+1)*b,a*b+2],{why:`${a} times table: ${a} × ${b} = ${a*b}.`,hi:`${a} × ${b} मतलब ${a} को ${b} बार जोड़ना। ${a} का पहाड़ा बोलो: ${a} × ${b} = ${a*b}।`})},
+()=>{const b=R(2,10),q=R(2,10);return mk(`${b*q} ÷ ${b} = ?`,q,near(q,3,1),{why:`${b} × ${q} = ${b*q}, so ${b*q} ÷ ${b} = ${q}.`,hi:`${b*q} चीज़ों को ${b} लोगों में बराबर बाँटो, तो हर एक को ${q} मिलेंगी। क्योंकि ${b} × ${q} = ${b*q}।`})},
+()=>{const n=R(102,989),h=Math.floor(n/100);return mk(`Place value of the hundreds digit in ${n}?`,h*100,[h,h*10,h*1000],{why:`The ${h} is in the hundreds place, so it means ${h*100}.`,hi:`${n} में ${h} सैकड़े (hundreds) की जगह पर है, इसलिए उसकी असली क़ीमत ${h*100} है।`})},
+()=>{const p=R(5,45),q=R(5,45),it=pick([['pencil','eraser'],['notebook','pen'],['toffee','juice']]);return mk(`A ${it[0]} costs ₹${p} and a ${it[1]} costs ₹${q}. Total cost?`,p+q,[p+q+10,p+q-1,Math.abs(p-q),p+q+1],{why:`₹${p} + ₹${q} = ₹${p+q}.`,hi:`दोनों चीज़ों के पैसे जोड़ो: ₹${p} + ₹${q} = ₹${p+q}। दुकानदार को इतने पैसे देने होंगे।`})},
+()=>{const r=R(3,8),c=R(3,9);return mk(`A box has ${r} rows of ${c} chocolates. How many chocolates?`,r*c,[r+c,r*c+c,r*c-r],{pic:'🍫',why:`${r} rows × ${c} = ${r*c}.`,hi:`${r} लाइनें हैं, हर लाइन में ${c} चॉकलेट। तो कुल = ${r} × ${c} = ${r*c}।`})},
+()=>{const n=R(2,25)*2;return mk(`What is half of ${n}?`,n/2,[n*2,n-2,n/2+1],{why:`Half means 2 equal parts: ${n} ÷ 2 = ${n/2}.`,hi:`आधा मतलब 2 बराबर हिस्से। ${n} को दो भाइयों में बराबर बाँटो — हर एक को ${n/2}।`})},
+()=>{const h=R(1,11),m=pick([15,30,45]),add=pick([15,30]);let t=h*60+m+add,H=Math.floor(t/60),Mi=t%60;const f=(a,b)=>`${a>12?a-12:a}:${String(b).padStart(2,'0')}`;return mk(`It is ${f(h,m)}. What time will it be after ${add} minutes?`,f(H,Mi),[f(h,(m+15)%60),f(H+1,Mi),f(h,m)],{pic:'🕒',why:`${m} + ${add} minutes moves the clock to ${f(H,Mi)}.`,hi:`घड़ी में ${add} मिनट आगे बढ़ो। 60 मिनट पूरे होते ही घंटा एक बढ़ जाता है। नया समय ${f(H,Mi)}।`})}
+]};
+
+/* ---------- LOGIC ---------- */
+const SETS=[['🔴','🔵','🟡'],['⭐','🌙','☀️'],['🐶','🐱','🐭'],['▲','■','●'],['🍎','🍌','🍇']];
+const CATS=[['fruit',['🍎','🍌','🍇','🍓','🍊','🍍']],['animal',['🐶','🐱','🐮','🐷','🐵','🐯']],['vehicle',['🚗','🚌','🚲','✈️','🚂','🚢']],['sport ball',['⚽','🏀','🎾','🏐','🏈']],['weather',['☀️','🌧️','⛄','🌈','⚡']],['clothes',['👕','👖','🧦','👗','🧢']]];
+function patQ(tpls){const s=pick(SETS),t=pick(tpls),len=t.length*2+R(0,t.length-1);const seq=[];for(let i=0;i<=len;i++)seq.push(s['ABC'.indexOf(t[i%t.length])]);const ans=seq.pop();const other=pick(SETS.filter(x=>x!==s));return mk('What comes next?',ans,[...s,pick(other)],{pic:seq.join(' ')+' ?',why:`The pattern ${t.split('').map(c=>s['ABC'.indexOf(c)]).join(' ')} repeats.`,hi:`ध्यान से देखो — ${t.split('').map(c=>s['ABC'.indexOf(c)]).join(' ')} यही क्रम बार-बार आ रहा है। अगली बारी ${ans} की है।`})}
+function oddQ(){const [c1,c2]=shuf(CATS);const three=shuf(c1[1]).slice(0,3),odd=pick(c2[1]);return mk('Which one does not belong?',odd,three,{ctx:1,why:`The others are ${c1[0]}s. ${odd} is a ${c2[0]}.`,hi:`बाकी तीनों एक ही परिवार (${c1[0]}) के हैं। ${odd} उनसे अलग है, इसलिए वह मेल नहीं खाता।`})}
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const ANAL=[['Bird','Fly','Fish','Swim',['Walk','Jump','Sing']],['Hand','Glove','Foot','Sock',['Hat','Ring','Belt']],['Day','Night','Hot','Cold',['Warm','Sun','Fire']],['Cow','Calf','Dog','Puppy',['Kitten','Cub','Chick']],['Pen','Write','Knife','Cut',['Eat','Draw','Cook']],['Eye','See','Ear','Hear',['Smell','Talk','Taste']],['Tree','Forest','Star','Galaxy',['Moon','Sky','Sun']],['Doctor','Hospital','Teacher','School',['Book','Shop','Bank']]];
+const L={1:[
+()=>patQ(['AB','ABB','AAB']),()=>patQ(['AB','ABC']),oddQ,oddQ,
+()=>{const st=pick([1,2,5,10]),s=R(1,10),seq=[0,1,2,3].map(i=>s+i*st),ans=s+4*st;return mk(seq.join(', ')+', ?',ans,near(ans,st+1,1),{why:`Each number is ${st} more than the last.`,hi:`हर नंबर पिछले से ${st} ज़्यादा है। आख़िरी नंबर में ${st} जोड़ो: ${ans}।`})},
+()=>{const n=R(3,8),a=R(1,n-1);return mk(`There are ${n} birds on a tree. ${a} fly away. How many are left?`,n-a,near(n-a,2,0),{pic:'🐦'.repeat(n),why:`${n} − ${a} = ${n-a}.`,hi:`${n} चिड़ियाँ थीं, ${a} उड़ गईं। ${n} − ${a} = ${n-a} बचीं।`})}
+],3:[
+()=>patQ(['ABC','ABBC','AABC','ABCB']),oddQ,
+()=>{const k=R(0,4);let seq,ans,why,hi;if(k===0){const s=R(2,20),d=R(3,9);seq=[0,1,2,3].map(i=>s+i*d);ans=s+4*d;why=`Add ${d} each time.`;hi=`हर बार ${d} जुड़ रहा है।`}else if(k===1){const s=R(1,5);seq=[0,1,2,3].map(i=>s*2**i);ans=s*16;why='Each number is doubled.';hi='हर नंबर पिछले का दुगना (double) है।'}else if(k===2){const s=R(60,99),d=R(3,8);seq=[0,1,2,3].map(i=>s-i*d);ans=s-4*d;why=`Subtract ${d} each time.`;hi=`हर बार ${d} घट रहा है।`}else if(k===3){const s=R(1,9);seq=[s,s+2,s+5,s+7];ans=s+10;why='It goes +2, +3, +2, +3.';hi='पहले +2, फिर +3, फिर +2 — ऐसे बारी-बारी बढ़ रहा है।'}else{seq=[1,4,9,16];ans=25;why='These are square numbers: 1×1, 2×2, 3×3…';hi='1×1, 2×2, 3×3, 4×4 — अगला 5×5 = 25।'}return mk(seq.join(', ')+', ?',ans,near(ans,5,0),{why,hi:hi+` जवाब ${ans}।`})},
+()=>{const a=pick(ANAL);return mk(`${a[0]} is to ${a[1]} as ${a[2]} is to ?`,a[3],a[4],{why:`${a[0]} → ${a[1]}, so ${a[2]} → ${a[3]}.`,hi:`जैसा रिश्ता ${a[0]} और ${a[1]} में है, वैसा ही रिश्ता ${a[2]} और ${a[3]} में है।`})},
+()=>{const i=R(0,6),k=R(2,3);return mk(`Today is ${DAYS[i]}. What day will it be after ${k} days?`,DAYS[(i+k)%7],[DAYS[(i+1)%7],DAYS[(i+k+1)%7],DAYS[(i+6)%7]],{why:`Count ${k} days forward from ${DAYS[i]}.`,hi:`${DAYS[i]} से ${k} दिन आगे गिनो: ${DAYS[(i+k)%7]}। हफ़्ते के दिन क्रम से याद रखो: Monday, Tuesday, Wednesday…`})},
+()=>{const a=R(6,12),b=R(2,a-3);return mk(`Ravi is ${a} years old. His sister is ${b} years younger. How old will she be in 2 years?`,a-b+2,[a-b,a+2,a-b+1],{why:`She is ${a-b} now, so ${a-b+2} in 2 years.`,hi:`बहन अभी ${a} − ${b} = ${a-b} साल की है। 2 साल बाद ${a-b} + 2 = ${a-b+2} साल की होगी।`})}
+]};
+
+/* ---------- ENGLISH ---------- */
+const HW={apple:'सेब',cat:'बिल्ली',dog:'कुत्ता',ball:'गेंद',sun:'सूरज',fish:'मछली',car:'गाड़ी',egg:'अंडा',bus:'बस',hat:'टोपी',duck:'बत्तख',tree:'पेड़',star:'तारा',moon:'चाँद',cow:'गाय',frog:'मेंढक',cake:'केक',kite:'पतंग',bee:'मधुमक्खी',lion:'शेर',banana:'केला',house:'घर',book:'किताब',elephant:'हाथी'};
+const W1=[['🍎','apple'],['🐱','cat'],['🐶','dog'],['⚽','ball'],['☀️','sun'],['🐟','fish'],['🚗','car'],['🥚','egg'],['🚌','bus'],['🎩','hat'],['🦆','duck'],['🌳','tree'],['⭐','star'],['🌙','moon'],['🐄','cow'],['🐸','frog'],['🎂','cake'],['🪁','kite'],['🐝','bee'],['🦁','lion'],['🍌','banana'],['🏠','house'],['📚','book'],['🐘','elephant']];
+const RHY=[['cat','bat'],['sun','fun'],['ball','wall'],['pen','hen'],['cake','lake'],['star','car'],['fish','dish'],['moon','spoon'],['frog','log'],['bee','tree'],['king','ring'],['goat','boat']];
+const ABC='abcdefghijklmnopqrstuvwxyz';
+const E={1:[
+()=>{const w=pick(W1);return mk('What is this?',w[1],shuf(W1.filter(x=>x!==w)).map(x=>x[1]),{pic:w[0],say:'What is this?',why:`This is a ${w[1]}.`,hi:`इसे English में "${w[1]}" कहते हैं, यानी ${HW[w[1]]}।`})},
+()=>{const w=pick(W1),l=w[1][0];return mk(`Which letter does this word start with?`,l.toUpperCase(),shuf(ABC.replace(l,'').split('')).map(c=>c.toUpperCase()),{pic:w[0],why:`${w[1]} starts with ${l.toUpperCase()}.`,hi:`"${w[1]}" (${HW[w[1]]}) धीरे से बोलो — पहली आवाज़ "${l.toUpperCase()}" की है।`})},
+()=>{const w=pick(W1.filter(x=>x[1].length<=5)),i=R(0,w[1].length-1),l=w[1][i];return mk(w[1].split('').map((c,j)=>j===i?'_':c).join(' '),l,shuf(ABC.replace(l,'').split('')),{pic:w[0],say:'Find the missing letter',why:`The word is ${w[1]}.`,hi:`पूरा शब्द "${w[1]}" है, यानी ${HW[w[1]]}। धीरे-धीरे बोलकर हर अक्षर सुनो।`})},
+()=>{const p=pick(RHY);return mk(`Which word rhymes with "${p[0]}"?`,p[1],shuf(RHY.filter(x=>x!==p)).map(x=>x[0]),{why:`${p[0]} and ${p[1]} sound alike at the end.`,hi:`"${p[0]}" और "${p[1]}" के आख़िर की आवाज़ एक जैसी है — इसे rhyme (तुकबंदी) कहते हैं, जैसे कविता में।`})},
+()=>{const n=['a','e','i','o','u'];const w=pick(W1);const v=n.includes(w[1][0]);return mk(`___ ${w[1]}`,v?'an':'a',[v?'a':'an'],{pic:w[0],why:v?`${w[1]} starts with a vowel sound, so we say "an".`:`${w[1]} starts with a consonant sound, so we say "a".`,hi:v?`"${w[1]}" की पहली आवाज़ a, e, i, o, u (vowel) वाली है, इसलिए "an" लगाते हैं।`:`"${w[1]}" की पहली आवाज़ a, e, i, o, u वाली नहीं है, इसलिए "a" लगाते हैं।`})}
+],3:[
+()=>{const P=[['hot','cold','गरम–ठंडा'],['big','small','बड़ा–छोटा'],['happy','sad','ख़ुश–दुखी'],['fast','slow','तेज़–धीमा'],['open','close','खोलना–बंद करना'],['light','heavy','हल्का–भारी'],['early','late','जल्दी–देर'],['strong','weak','ताक़तवर–कमज़ोर'],['full','empty','भरा–ख़ाली'],['day','night','दिन–रात'],['clean','dirty','साफ़–गंदा'],['up','down','ऊपर–नीचे']],p=pick(P);return mk(`Opposite of "${p[0]}"?`,p[1],shuf(P.filter(x=>x!==p)).map(x=>x[1]),{why:`${p[0]} ↔ ${p[1]}.`,hi:`"${p[0]}" का उल्टा (opposite) "${p[1]}" है — ${p[2]}।`})},
+()=>{const P=[['child','children','childs'],['box','boxes','boxs'],['baby','babies','babys'],['leaf','leaves','leafs'],['mouse','mice','mouses'],['tooth','teeth','tooths'],['man','men','mans'],['bus','buses','buss'],['foot','feet','foots'],['knife','knives','knifes']],p=pick(P);return mk(`One ${p[0]}, many ___`,p[1],[p[2],p[0]+'es',p[0]],{why:`The plural of ${p[0]} is ${p[1]}.`,hi:`एक हो तो "${p[0]}", बहुत सारे हों तो "${p[1]}"। कुछ शब्द ख़ास तरीक़े से बदलते हैं, इन्हें याद करना पड़ता है।`})},
+()=>{const P=[['go','went','goed'],['eat','ate','eated'],['run','ran','runned'],['write','wrote','writed'],['see','saw','seed'],['sing','sang','singed'],['play','played','plaied'],['buy','bought','buyed'],['swim','swam','swimmed']],p=pick(P);return mk(`Yesterday I ___ (${p[0]}).`,p[1],[p[2],p[0],p[0]+'s'],{why:`Past tense of ${p[0]} is ${p[1]}.`,hi:`"Yesterday" मतलब बीता हुआ कल, इसलिए past tense लगेगा। "${p[0]}" का past "${p[1]}" होता है।`})},
+()=>{const P=[['owl','an'],['umbrella','an'],['hour','an'],['orange','an'],['ink pot','an'],['university','a'],['ball','a'],['uniform','a'],['house','a'],['egg','an']],p=pick(P);return mk(`___ ${p[0]}`,p[1],[p[1]==='a'?'an':'a','the'],{why:p[0]==='hour'?'"hour" sounds like "our" – a vowel sound, so "an".':p[0].startsWith('uni')?`"${p[0]}" sounds like "you-", a consonant sound, so "a".`:`"${p[0]}" begins with a ${p[1]==='an'?'vowel':'consonant'} sound.`,hi:p[0]==='hour'?'"hour" में h बोला नहीं जाता, इसे "आवर" बोलते हैं — आवाज़ vowel से शुरू होती है, इसलिए "an"।':p[0].startsWith('uni')?`"${p[0]}" को "यू-" से बोलते हैं, यह vowel वाली आवाज़ नहीं है, इसलिए "a"।`:`"${p[0]}" की पहली आवाज़ ${p[1]==='an'?'vowel (a, e, i, o, u) वाली है, इसलिए "an"':'vowel वाली नहीं है, इसलिए "a"'}।`})},
+()=>{const P=[['The birds ___ singing.','are'],['She ___ my best friend.','is'],['They ___ playing cricket.','are'],['The cat ___ sleeping.','is'],['I ___ very happy.','am'],['We ___ in Class 3.','are'],['My mother ___ a teacher.','is']],p=pick(P);return mk(p[0],p[1],['is','are','am'],{why:`"${p[0].replace('___',p[1])}"`,hi:`एक के लिए "is", बहुत सारों के लिए "are", और "I" के साथ हमेशा "am"। सही वाक्य: ${p[0].replace('___',p[1])}`})},
+()=>{const P=[['big','large'],['happy','glad'],['start','begin'],['quick','fast'],['little','small'],['shut','close'],['jump','leap'],['smart','clever']],p=pick(P);return mk(`Word with the same meaning as "${p[0]}"?`,p[1],shuf(P.filter(x=>x!==p)).map(x=>x[1]),{why:`${p[0]} and ${p[1]} mean the same.`,hi:`"${p[0]}" और "${p[1]}" का मतलब एक ही है — ऐसे शब्दों को synonyms (समानार्थी) कहते हैं।`})},
+()=>{const P=[['beautiful','beutiful','beautifull','beatiful'],['because','becuase','becos','because'.replace('au','ua')],['friend','freind','frend','friand'],['school','scool','skool','schol'],['people','peple','peeple','poeple'],['February','Febuary','Februery','Febrary'],['different','diffrent','diferent','differant']],p=pick(P);return mk('Which spelling is correct?',p[0],p.slice(1),{ctx:1,why:`Correct: ${p[0]}.`,hi:`सही spelling "${p[0]}" है। इसे अक्षर-अक्षर बोलकर 3 बार लिखो, याद हो जाएगी।`})}
+]};
+
+/* ---------- SCIENCE ---------- */
+const HIQ={"Which animal gives us milk?": "गाय हमें दूध देती है। भैंस और बकरी भी दूध देती हैं। शेर, मछली, तोता दूध नहीं देते।", "Which part of a plant is under the soil?": "पौधे की जड़ (roots) मिट्टी के अंदर होती है। जड़ पौधे को पकड़कर रखती है और मिट्टी से पानी पीती है।", "We see with our ___": "हम आँखों (eyes) से देखते हैं। कान से सुनते हैं, नाक से सूँघते हैं।", "Fish live in ___": "मछली पानी (water) में रहती है। पानी से बाहर वह ज़िंदा नहीं रह पाती।", "Which animal can fly?": "तोते (parrot) के पंख होते हैं, इसलिए वह उड़ सकता है। गाय, बिल्ली, कुत्ता नहीं उड़ते।", "We need ___ to breathe.": "साँस लेने के लिए हवा (air) चाहिए। नाक के पास हाथ रखो — हवा आती-जाती महसूस होगी।", "Ice is ___": "बर्फ़ (ice) ठंडी (cold) होती है। पानी को freezer में रखो तो बर्फ़ बन जाता है।", "A baby dog is called a ___": "कुत्ते के बच्चे को puppy (पिल्ला) कहते हैं। बिल्ली का बच्चा kitten, गाय का बच्चा calf (बछड़ा)।", "Which is a living thing?": "पौधा (plant) सजीव है — वह बढ़ता है, पानी पीता है, साँस लेता है। कुर्सी, पत्थर, कार निर्जीव हैं।", "Which food is healthy?": "फल (fruits) सेहत के लिए अच्छे हैं, इनसे ताक़त मिलती है। Chips, candy, cold drink ज़्यादा खाने से नुकसान होता है।", "We hear with our ___": "हम कानों (ears) से सुनते हैं।", "Which gives us light in the day?": "दिन में रोशनी सूरज (Sun) से आती है। रात को चाँद और तारे दिखते हैं।", "In which season do we wear woollen clothes?": "सर्दी (winter) में ऊनी कपड़े — स्वेटर, टोपी — पहनते हैं ताकि ठंड न लगे।", "Where does a bird live?": "चिड़िया घोंसले (nest) में रहती है। वह तिनके जोड़कर घोंसला बनाती है।", "Which animal has a long trunk?": "हाथी (elephant) की लंबी सूँड (trunk) होती है। वह सूँड से पानी पीता है और चीज़ें उठाता है।", "Plants make their food in their ___": "पौधे अपना खाना पत्तियों (leaves) में बनाते हैं — धूप, पानी और हवा से। पत्तियाँ पौधे की रसोई हैं।", "Which gas do we breathe in to live?": "हम ऑक्सीजन (oxygen) अंदर लेते हैं और कार्बन डाइऑक्साइड बाहर छोड़ते हैं। पेड़ हमें ऑक्सीजन देते हैं।", "Which animal eats only plants?": "गाय सिर्फ़ घास-पत्ते खाती है, इसलिए वह herbivore (शाकाहारी) है। शेर, बाघ, भेड़िया मांस खाते हैं।", "Our heart pumps ___ to the whole body.": "दिल (heart) एक पंप की तरह खून (blood) को पूरे शरीर में भेजता है। सीने पर हाथ रखो — धक-धक महसूस होगी।", "The Sun rises in the ___": "सूरज पूरब (east) में उगता है और पश्चिम (west) में डूबता है।", "Which of these is attracted by a magnet?": "चुंबक (magnet) लोहे (iron) की चीज़ों को अपनी ओर खींचता है। लकड़ी, प्लास्टिक, कागज़ को नहीं।", "A frog can live on land and in water. It is an ___": "मेंढक ज़मीन और पानी दोनों में रह सकता है। ऐसे जानवर को amphibian (उभयचर) कहते हैं।", "Which bone protects our brain?": "खोपड़ी (skull) एक सख़्त हेलमेट की तरह हमारे दिमाग़ को बचाती है।", "When water is heated it turns into ___": "पानी को गरम करो तो भाप (steam) बनती है — जैसे चाय बनाते समय पतीले से उठती भाप।", "Which bird cannot fly?": "शुतुरमुर्ग (ostrich) बहुत भारी होता है इसलिए उड़ नहीं सकता, पर बहुत तेज़ दौड़ता है।", "How many legs does an insect have?": "हर कीड़े (insect) के 6 पैर होते हैं — जैसे चींटी, मक्खी। मकड़ी के 8 पैर होते हैं, इसलिए वह insect नहीं है।", "Which planet do we live on?": "हम पृथ्वी (Earth) ग्रह पर रहते हैं।", "Which teeth are used for cutting food?": "आगे के दाँत (incisors) खाना काटते हैं, जैसे सेब काटना। पीछे के दाँत खाना पीसते हैं।", "Rain falls from ___": "बारिश बादलों (clouds) से होती है। पानी भाप बनकर ऊपर जाता है, बादल बनता है, फिर बूँदें बनकर गिरता है।", "Which is a natural source of light?": "सूरज ख़ुद रोशनी बनाता है, इसलिए वह natural (प्राकृतिक) है। Torch, bulb, मोमबत्ती इंसान ने बनाए हैं।", "A caterpillar grows into a ___": "इल्ली (caterpillar) बड़ी होकर तितली (butterfly) बनती है।", "AI learns from ___": "AI उदाहरणों (examples) से सीखता है — जैसे तुम बार-बार practice करके tables सीखते हो।", "Which of these can use AI?": "फ़ोन का voice helper (जैसे \"Hey Google\") AI से चलता है। पेंसिल, चम्मच, कुर्सी में AI नहीं होता।", "If an AI gives you an answer, you should ___": "AI भी गलती कर सकता है, इसलिए उसका जवाब मम्मी-पापा, टीचर या किताब से check करो।", "Is it safe to tell an AI your home address?": "नहीं! अपने घर का पता, फ़ोन नंबर, स्कूल का नाम किसी को भी online मत बताओ।", "Can AI make mistakes?": "हाँ, AI गलती कर सकता है। इसलिए उसकी हर बात check करो।", "Does AI have feelings like people?": "नहीं, AI को ख़ुशी या दुख महसूस नहीं होता। वह मशीन का एक औज़ार है।", "A map app uses AI to find the ___": "Maps app AI से देखते हैं कि कहाँ traffic है, और सबसे जल्दी पहुँचने वाला रास्ता बताते हैं।", "A robot learns to spot cats by looking at many ___": "Robot बहुत सारी बिल्लियों की फ़ोटो देखकर सीखता है कि बिल्ली कैसी दिखती है।", "Good way to use AI for homework?": "AI से समझो कि सवाल कैसे होता है, फिर ख़ुद करो। नकल करने से तुम कुछ नहीं सीखोगे।", "What we type or say to ask an AI is called a ___": "AI से जो बात हम लिखकर या बोलकर पूछते हैं, उसे prompt कहते हैं।", "Who should be the boss when using AI?": "Boss तुम हो! तुम सोचो और फ़ैसला करो, AI सिर्फ़ मदद करता है।", "What helps AI give a better answer?": "साफ़-साफ़ सवाल पूछोगे तो AI अच्छा जवाब देगा।", "Translation apps use AI to change ___": "Translate app एक भाषा को दूसरी भाषा में बदलते हैं — जैसे हिंदी से English।", "Should you share your password with an AI?": "Password कभी किसी को मत बताओ — AI को भी नहीं। वह तुम्हारा secret है।", "More good examples usually make an AI ___": "जितने ज़्यादा अच्छे examples, AI उतना अच्छा सीखता है — जैसे ज़्यादा practice से तुम।", "AI stands for ___": "AI का मतलब Artificial Intelligence — इंसान की बनाई हुई, सोचने में मदद करने वाली मशीन।"};
+const sq=(q,a,w,pic,why)=>()=>mk(q,a,w,{pic:pic||'',why:why||'',hi:HIQ[q]||''});const sqc=(q,a,w,pic,why)=>()=>mk(q,a,w,{pic:pic||'',why:why||'',hi:HIQ[q]||'',ctx:1});
+const SC={1:[
+sq('Which animal gives us milk?','Cow',['Lion','Fish','Parrot'],'🥛','We get milk from cows, goats and buffaloes.'),
+sq('Which part of a plant is under the soil?','Roots',['Leaves','Flower','Fruit'],'🌱','Roots hold the plant and drink water from the soil.'),
+sq('We see with our ___','Eyes',['Ears','Nose','Hands'],'👀','Eyes are for seeing.'),
+sq('Fish live in ___','Water',['Trees','Sand','Sky'],'🐟','Fish breathe and swim in water.'),
+sq('Which animal can fly?','Parrot',['Cow','Cat','Dog'],'🪶','Birds have wings to fly.'),
+sq('We need ___ to breathe.','Air',['Milk','Sand','Stones'],'🌬️','All living things need air.'),
+sq('Ice is ___','Cold',['Hot','Sweet','Soft'],'🧊','Ice is frozen water, so it is cold.'),
+sq('A baby dog is called a ___','Puppy',['Kitten','Calf','Cub'],'🐶','Baby dog = puppy.'),
+sqc('Which is a living thing?','Plant',['Chair','Stone','Car'],'','Plants grow, eat and breathe, so they are living.'),
+sqc('Which food is healthy?','Fruits',['Chips','Candy','Cold drink'],'','Fruits give vitamins and keep us strong.'),
+sq('We hear with our ___','Ears',['Eyes','Teeth','Legs'],'👂','Ears help us hear sounds.'),
+sq('Which gives us light in the day?','Sun',['Moon','Stars','Clouds'],'☀️','The Sun lights up the day.'),
+sq('In which season do we wear woollen clothes?','Winter',['Summer','Rainy','Spring'],'🧣','Wool keeps us warm in winter.'),
+sq('Where does a bird live?','Nest',['Kennel','Stable','Den'],'🐦','Birds make nests.'),
+sq('Which animal has a long trunk?','Elephant',['Horse','Giraffe','Tiger'],'🐘','An elephant uses its trunk like a hand.')
+],3:[
+sq('Plants make their food in their ___','Leaves',['Roots','Stem','Flowers'],'🍃','Leaves use sunlight to make food.'),
+sq('Which gas do we breathe in to live?','Oxygen',['Carbon dioxide','Smoke','Steam'],'','We breathe in oxygen and breathe out carbon dioxide.'),
+sq('Which animal eats only plants?','Cow',['Lion','Tiger','Wolf'],'🐄','Plant-eaters are called herbivores.'),
+sq('Our heart pumps ___ to the whole body.','Blood',['Water','Air','Food'],'❤️','The heart is a pump for blood.'),
+sq('The Sun rises in the ___','East',['West','North','South'],'🌅','The Sun rises in the east and sets in the west.'),
+sq('Which of these is attracted by a magnet?','Iron nail',['Wooden spoon','Plastic ball','Paper'],'🧲','Magnets pull things made of iron.'),
+sq('A frog can live on land and in water. It is an ___','Amphibian',['Insect','Bird','Mammal'],'🐸','Amphibians live both on land and in water.'),
+sq('Which bone protects our brain?','Skull',['Ribs','Spine','Knee'],'🧠','The skull is a hard bone case for the brain.'),
+sq('When water is heated it turns into ___','Steam',['Ice','Sand','Milk'],'♨️','Heat changes water into water vapour (steam).'),
+sq('Which bird cannot fly?','Ostrich',['Sparrow','Crow','Eagle'],'','Ostriches are too heavy to fly, but they run fast.'),
+sq('How many legs does an insect have?','6',['4','8','2'],'🐜','All insects have 6 legs.'),
+sq('Which planet do we live on?','Earth',['Mars','Moon','Sun'],'🌍','Earth is our home planet.'),
+sq('Which teeth are used for cutting food?','Front teeth',['Back teeth','Gums','Tongue'],'🦷','Front teeth (incisors) cut, back teeth grind.'),
+sq('Rain falls from ___','Clouds',['Trees','Mountains','Sun'],'🌧️','Water vapour cools in clouds and falls as rain.'),
+sq('Which is a natural source of light?','Sun',['Torch','Bulb','Candle'],'','The Sun makes its own light; others are man-made.'),
+sq('A caterpillar grows into a ___','Butterfly',['Bee','Spider','Ant'],'🐛','Caterpillar → pupa → butterfly.')
+]};
+
+/* ---------- TABLES ---------- */
+const tn=L2=>TBL||pick(L2===1?[2,3,4,5,10]:[2,3,4,5,6,7,8,9,10,11,12]);
+const RULE={2:'last digit is even (0, 2, 4, 6, 8)',3:'sum of digits is divisible by 3',4:'last two digits make a number divisible by 4',5:'last digit is 0 or 5',9:'sum of digits is divisible by 9',10:'last digit is 0'};
+const RHI={2:'आख़िरी अंक 0, 2, 4, 6 या 8 हो (सम संख्या)',3:'सारे अंकों का जोड़ 3 से कट जाए',4:'आख़िरी दो अंकों वाली संख्या 4 से कट जाए',5:'आख़िरी अंक 0 या 5 हो',9:'सारे अंकों का जोड़ 9 से कट जाए',10:'आख़िरी अंक 0 हो'};
+function divHi(n,d){const ok=n%d===0,x=d===3||d===9?` (${String(n).split('').join(' + ')} = ${dsum(n)})`:'';return `${d} से पूरा कटने (भाग जाने) का नियम: ${RHI[d]}${x}। इसलिए ${n}, ${d} से ${ok?'पूरा कट जाता है':'पूरा नहीं कटता'}।`}
+const dsum=n=>String(n).split('').reduce((a,c)=>a+ +c,0);
+function divWhy(n,d){const ok=n%d===0,x=d===3||d===9?` (${String(n).split('').join('+')} = ${dsum(n)})`:'';return `Rule for ${d}: ${RULE[d]}${x}. So ${n} is ${ok?'':'not '}divisible by ${d}.`}
+const TB={1:[
+()=>{const n=tn(1),k=R(1,10);return mk(`${n} × ${k} = ?`,n*k,[n*(k+1),n*(k-1)||n+1,n*k+1,n+k],{why:`${n} taken ${k} times: ${Array(k).fill(n).join(' + ')} = ${n*k}.`,hi:`${n} × ${k} मतलब ${n} को ${k} बार जोड़ो: ${Array(k).fill(n).join(' + ')} = ${n*k}।`})},
+()=>{const n=tn(1),s=R(1,6),seq=[0,1,2].map(i=>n*(s+i));return mk(`Count in ${n}s: ${seq.join(', ')}, ?`,n*(s+3),[n*(s+3)+1,n*(s+4),n*(s+2)],{why:`Add ${n} each time.`,hi:`${n}-${n} करके आगे गिनो। ${n*(s+2)} में ${n} जोड़ो = ${n*(s+3)}।`})},
+()=>{const n=tn(1),k=R(2,10);return mk(`${n} × ? = ${n*k}`,k,near(k,2,1),{why:`${n} × ${k} = ${n*k}.`,hi:`${n} का पहाड़ा बोलो: ${n} × ${k} = ${n*k}। इसलिए ख़ाली जगह में ${k} आएगा।`})},
+()=>{const n=tn(1),k=R(2,n>=5?3:5);const e=pick(OBJ);return mk(`${k} groups of ${n}. How many in all?`,n*k,[n+k,n*k+n,n*k-1],{pic:n*k<=20?Array(k).fill(e.repeat(n)).join('  '):'',why:`${k} × ${n} = ${n*k}.`,hi:`${k} ढेर हैं, हर ढेर में ${n}। कुल = ${k} × ${n} = ${n*k}।`})},
+()=>{const a=TBL||R(1,10);return mk(`Double of ${a} = ?`,a*2,[a+1,a*2+1,a*2-2],{why:`Double means 2 times: ${a} + ${a} = ${a*2}.`,hi:`Double मतलब दुगना — उतना ही और जोड़ दो: ${a} + ${a} = ${a*2}।`})},
+()=>{const n=pick([2,5,10]),k=R(2,10);return mk(`${n*k} ÷ ${n} = ?`,k,near(k,2,1),{why:`${n} × ${k} = ${n*k}, so ${n*k} ÷ ${n} = ${k}.`,hi:`${n*k} चीज़ें ${n} लोगों में बराबर बाँटो — हर एक को ${k} मिलेंगी, क्योंकि ${n} × ${k} = ${n*k}।`})}
+],3:[
+()=>{const n=tn(3),k=R(2,12);return mk(`${n} × ${k} = ?`,n*k,[n*(k+1),n*(k-1),n*k+n-1,(n+1)*k],{why:`${n} × ${k} = ${n*k}.`,hi:`${n} का पहाड़ा: ${n} × ${k} = ${n*k}। याद न हो तो ${n} × ${k-1} = ${n*(k-1)} में ${n} और जोड़ो।`})},
+()=>{const n=tn(3),k=R(2,12);return mk(`${n} × ? = ${n*k}`,k,near(k,2,1),{why:`${n} × ${k} = ${n*k}.`,hi:`${n} का पहाड़ा बोलते जाओ जब तक ${n*k} न आए: ${n} × ${k} = ${n*k}।`})},
+()=>{const n=tn(3),k=R(2,12);return mk(`${n*k} ÷ ${n} = ?`,k,near(k,2,1),{why:`${n} × ${k} = ${n*k}, so ${n*k} ÷ ${n} = ${k}.`,hi:`भाग (÷) मतलब बराबर बाँटना। ${n} के पहाड़े में ${n*k} कहाँ आता है? ${n} × ${k} = ${n*k}, तो जवाब ${k}।`})},
+()=>{const n=tn(3),k=R(2,10),r=R(1,n-1);return mk(`${n*k+r} ÷ ${n}: remainder = ?`,r,near(r,2,0).filter(x=>x<n).concat([0,n]),{why:`${n} × ${k} = ${n*k}; ${n*k+r} − ${n*k} = ${r} left over.`,hi:`${n*k+r} को ${n}-${n} के ग्रुप में बाँटो: ${k} ग्रुप बनते हैं (${n*k}) और ${r} बच जाते हैं। जो बचता है उसे शेषफल (remainder) कहते हैं।`})},
+()=>{const d=TBL&&RULE[TBL]?TBL:pick([2,3,4,5,9,10]);const yes=Math.random()<.5;let n=yes?d*R(Math.ceil(100/d),Math.floor(999/d)):R(100,999);if(!yes&&n%d===0)n++;return mk(`Is ${n} divisible by ${d}?`,n%d===0?'Yes':'No',['Yes','No'],{why:divWhy(n,d),hi:divHi(n,d)})},
+()=>{const d=TBL&&RULE[TBL]?TBL:pick([2,3,5,9,10]);const good=d*R(Math.ceil(100/d),Math.floor(999/d));const bad=[];while(bad.length<3){const x=R(100,999);if(x%d&&!bad.includes(x))bad.push(x)}return mk(`Which number is divisible by ${d}?`,good,bad,{ctx:1,why:divWhy(good,d),hi:divHi(good,d)})},
+()=>{const n=tn(3),k=R(3,12),it=pick(['sweets','pencils','stickers','mangoes']);return mk(`${n*k} ${it} are shared equally among ${n} children. How many does each get?`,k,near(k,2,1),{why:`${n*k} ÷ ${n} = ${k}.`,hi:`${n*k} को ${n} बच्चों में बराबर बाँटो: ${n*k} ÷ ${n} = ${k}। हर बच्चे को ${k} मिलेंगे।`})},
+()=>{const n=tn(3),k=R(3,9),c=R(1,9);return mk(`(${n} × ${k}) + ${c} = ?`,n*k+c,[n*k,n*(k+c),n*k+c+n],{why:`First ${n} × ${k} = ${n*k}, then + ${c} = ${n*k+c}.`,hi:`पहले ब्रैकेट वाला काम: ${n} × ${k} = ${n*k}। फिर ${c} जोड़ो = ${n*k+c}।`})}
+]};
+const GEN={t:TB,m:M,l:L,e:E,s:SC};
+
+/* ---------- STATE ---------- */
+const KEY='champs-lab-v1';
+let S={kids:[{name:'Champ 1',cls:1},{name:'Champ 2',cls:3}],cur:0,prog:[{},{}]};
+try{const t=JSON.parse(localStorage.getItem(KEY)||'null');if(t&&t.kids)S=t}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const kid=()=>S.kids[S.cur];
+const lvl=k=>k<=2?1:3;
+const P=(i,s)=>{const p=S.prog[i]||(S.prog[i]={});return p[s]||(p[s]={stars:0,rounds:0,att:0,cor:0,speed:0})};
+const totalStars=i=>SUBS.reduce((t,s)=>t+P(i,s).stars,0);
+const TITLES=['Starter','Explorer','Thinker','Smart Star','Champion','Genius','Legend'];
+
+function show(id){for(const s of['home','game','play','end','parent','ws','draw','ailab'])$('#'+s).classList.toggle('hide',s!==id);window.scrollTo(0,0)}
+function renderHome(){
+  $('#kids').innerHTML=S.kids.map((k,i)=>`<button class="kid ${i===S.cur?'on':''}" data-k="${i}"><b>${esc(k.name)}</b><span>Class ${k.cls} · ${totalStars(i)}★</span></button>`).join('');
+  const t=totalStars(S.cur),lv=Math.floor(t/15);
+  $('#starN').textContent=t+'★';$('#lvName').textContent=`Level ${lv+1} · ${TITLES[Math.min(lv,TITLES.length-1)]}`;
+  $('#lvBar').style.width=((t%15)/15*100)+'%';$('#lvNext').textContent=`${15-t%15} stars to next level`;
+  for(const s of SUBS){const p=P(S.cur,s);if(p.rounds)$('#p'+s).textContent=`${p.stars}★ · ${Math.round(p.cor/Math.max(p.att,1)*100)}% correct`}
+}
+$('#kids').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;S.cur=+b.dataset.k;save();renderHome()});
+
+/* ---------- SHEET + AI ---------- */
+let SUB='m',sampleFn=null;const AIB={};
+document.querySelectorAll('.world').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.s==='d')return openDraw();SUB=b.dataset.s;$('#aiX').classList.toggle('hide',SUB!=='a');$('#shT').textContent=NAMES[SUB];$('.sh').style.setProperty('--c',COL[SUB]);$('#tPick').classList.toggle('hide',SUB!=='t');if(SUB==='t')renderPick();const n=(AIB[SUB+lvl(kid().cls)]||[]).length;$('#aiMsg').textContent=n?`${n} AI questions ready — they will be mixed into the next rounds.`:'';$('#sheet').classList.remove('hide')}));
+$('#shX').onclick=()=>$('#sheet').classList.add('hide');
+function renderPick(){const L2=lvl(kid().cls),list=L2===1?[2,3,4,5,6,7,8,9,10]:[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];if(TBL&&!list.includes(TBL))TBL=0;
+  $('#tSel').innerHTML=`<button data-t="0" class="${TBL?'':'on'}">Mix</button>`+list.map(n=>`<button data-t="${n}" class="${TBL===n?'on':''}">${n}</button>`).join('');
+  $('#tChart').innerHTML=TBL?Array.from({length:10},(_,i)=>`<span>${TBL} × ${i+1} = ${TBL*(i+1)}</span>`).join(''):'';}
+$('#tSel').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;TBL=+b.dataset.t;renderPick()});
+document.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>startX(b.dataset.x)));
+$('#goQ').onclick=()=>start('quiz');$('#goS').onclick=()=>start('speed');
+
+$('#goAI').onclick=async()=>{
+  if(!sampleFn)return;const k=kid(),key=SUB+lvl(k.cls),btn=$('#goAI');btn.disabled=true;$('#aiMsg').textContent='AI is writing new questions…';
+  const prompt=`Write 10 fresh multiple-choice questions for a child in Class ${k.cls} (about ${k.cls+5} years old) at an English-medium CBSE school in India. Subject: ${NAMES[SUB]}${SUB==='l'?' (logical reasoning: patterns, series, odd one out, analogies, simple puzzles)':''}. Keep each question short and fun, use Indian names and things, and vary the topics. Return ONLY JSON in this shape: {"questions":[{"q":"question text","pic":"one or two emoji or empty string","options":["A","B","C","D"],"answer":0,"why":"one short sentence explaining the answer","hi":"the same explanation in simple everyday spoken Hindi (Devanagari script, common English words allowed), like a parent explaining at home"}]}. "answer" is the index (0-3) of the correct option.`;
+  try{
+    let v;if(typeof sampleFn.json==='function')v=await sampleFn.json(prompt,{modelTier:'quick'});else{const r=await sampleFn(prompt,{modelTier:'quick'});v=JSON.parse(r.text.slice(r.text.indexOf('{'),r.text.lastIndexOf('}')+1))}
+    const qs=(v&&v.questions||[]).filter(x=>x&&typeof x.q==='string'&&Array.isArray(x.options)&&x.options.length>=2&&x.answer>=0&&x.answer<x.options.length).map(x=>{const o=x.options.map(String).slice(0,4),ans=o[x.answer];const sh=shuf(o);return{q:x.q,pic:String(x.pic||''),opts:sh,a:sh.indexOf(ans),why:String(x.why||''),hi:String(x.hi||''),ai:1}});
+    AIB[key]=(AIB[key]||[]).concat(qs);$('#aiMsg').textContent=qs.length?`${AIB[key].length} new AI questions ready. Tap Play!`:'AI did not send usable questions. Try again.';
+  }catch(e){$('#aiMsg').textContent=aiErr(e)+' Built-in questions still work.'}
+  btn.disabled=false;
+};
+
+/* ---------- GAME ---------- */
+let G=null,tick=null,AC=null;
+function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);const t=AC.currentTime;o.frequency.setValueAtTime(ok?660:220,t);if(ok)o.frequency.setValueAtTime(880,t+.09);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.26)}catch(e){}}
+const canSpeak='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/_+/g,' blank ').replace(/[^\p{L}\p{N}\s,.?!'"₹×÷+−-]/gu,' ').replace('×',' times ').replace('÷',' divided by ').replace('−',' minus '));u.lang='en-IN';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function genQ(){const L2=lvl(kid().cls),b=AIB[SUB+L2];if(b&&b.length&&!(SUB==='t'&&TBL)&&Math.random()<.6)return b.shift();return pick(GEN[SUB][L2])()}
+function start(mode){$('#sheet').classList.add('hide');G={mode,i:0,score:0,hearts:3,streak:0,cor:0,att:0,seen:new Set(),t0:Date.now()};$('#gTag').textContent=NAMES[SUB];$('#gTag').style.background=COL[SUB];show('game');clearInterval(tick);if(mode==='speed')tick=setInterval(()=>{const left=60000-(Date.now()-G.t0);$('#gBar').style.width=Math.max(0,left/600)+'%';if(left<=0)finish()},200);next()}
+function next(){
+  if(G.mode==='quiz'&&(G.i>=10||G.hearts<=0))return finish();
+  let q,g=0;do{q=genQ()}while(G.seen.has(q.q+q.pic)&&g++<20);G.seen.add(q.q+q.pic);G.q=q;G.lock=false;
+  $('#qPic').textContent=q.pic;$('#qPic').classList.toggle('hide',!q.pic);$('#qTxt').textContent=q.q;
+  $('#opts').innerHTML=q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('');
+  $('#fb').innerHTML='';$('#hearts').textContent=G.mode==='quiz'?'♥'.repeat(G.hearts)+'♡'.repeat(3-G.hearts):G.cor+' ✓';
+  if(G.mode==='quiz')$('#gBar').style.width=(G.i/10*100)+'%';
+  $('#combo').textContent=G.streak>=3?`${G.streak} in a row!`:'';
+  $('#sayBtn').classList.toggle('hide',!canSpeak);
+}
+$('#sayBtn').onclick=()=>speak(G.q.say||G.q.q);
+$('#opts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b||G.lock)return;G.lock=true;const i=+b.dataset.i,ok=i===G.q.a;G.att++;G.i++;
+  const all=[...document.querySelectorAll('.opt')];all[G.q.a].classList.add('ok');beep(ok);
+  if(ok){G.cor++;G.streak++;G.score+=10+(G.streak>=3?5:0)}else{b.classList.add('no');G.streak=0;if(G.mode==='quiz')G.hearts--}
+  if(G.mode==='speed'){setTimeout(next,ok?350:900);return}
+  const praise=pick(['Great!','Super!','Well done!','Awesome!','Correct!']);
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><span><b>${ok?praise:'Oops! Answer: '+esc(G.q.opts[G.q.a])}</b>${G.q.why?'<br>'+esc(G.q.why):''}</span><button id="nx">Next</button></div>`+hiBox(G.q);
+  $('#hearts').textContent='♥'.repeat(G.hearts)+'♡'.repeat(3-G.hearts);$('#gBar').style.width=(G.i/10*100)+'%';
+  $('#nx').onclick=next;$('#nx').focus();
+});
+function finish(){
+  clearInterval(tick);if(!G||G.done)return;G.done=1;
+  const st=G.mode==='quiz'?(G.cor>=9?3:G.cor>=7?2:G.cor>=5?1:0):(G.cor>=15?3:G.cor>=10?2:G.cor>=5?1:0);
+  const p=P(S.cur,SUB);let best='';if(G.mode==='speed'&&G.cor>p.speed){p.speed=G.cor;best=' New best!'}
+  endWith(st,G.mode==='quiz'?`${G.cor} out of ${G.att} correct · +${st} stars`:`${G.cor} correct in 60 seconds · +${st} stars.${best}`);
+}
+function endWith(st,txt){const p=P(S.cur,SUB);p.stars+=st;p.rounds++;p.att+=G.att;p.cor+=G.cor;save();G.done=1;
+  $('#eSt').innerHTML='<b>'+'★'.repeat(st)+'</b>'+'★'.repeat(3-st);
+  $('#eT').textContent=st===3?'Superstar!':st===2?'Great job!':st===1?'Good try!':'Keep practising!';
+  $('#eP').textContent=txt;show('end');}
+$('#quit').onclick=()=>{clearInterval(tick);$('#fb').innerHTML='';G=null;renderHome();show('home')};
+$('#again').onclick=()=>['quiz','speed'].includes(G.mode)?start(G.mode):startX(G.mode);$('#eHome').onclick=()=>{renderHome();show('home')};
+
+/* ---------- HINDI EXPLAIN ---------- */
+let HQ=null;
+function hiBox(q){HQ=q;return `<div class="hiw"><div class="r">${q.hi?'<button class="hib" data-hi>हिंदी में समझो</button>':''}${sampleFn?'<button class="hia" data-hiai>AI से और आसान समझो</button>':''}</div><div class="hit hide"></div></div>`}
+const hiVoice=()=>{try{return speechSynthesis.getVoices().some(v=>/^hi/i.test(v.lang))}catch(e){return false}};
+function speakHi(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[\u{1F000}-\u{1FFFF}☀-➿]/gu,' ').replace(/×/g,' गुणा ').replace(/÷/g,' भाग ').replace(/−/g,' घटा ').replace(/\+/g,' जमा ').replace(/=/g,' बराबर '));u.lang='hi-IN';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>/^hi/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function hiShow(t,b){if(!b)return;b.classList.remove('hide');b.textContent=t;if(canSpeak){const sp=document.createElement('button');sp.className='sp';sp.textContent='सुनो';sp.onclick=()=>speakHi(t);b.appendChild(document.createElement('br'));b.appendChild(sp)}}
+document.addEventListener('click',async e=>{
+  const hb=e.target.closest('[data-hi]');if(hb&&HQ){hiShow(HQ.hi,hb.closest('.hiw').querySelector('.hit'));if(canSpeak)speakHi(HQ.hi);return}
+  const b=e.target.closest('[data-hiai]');if(!b||!HQ)return;b.disabled=true;const box=b.closest('.hiw').querySelector('.hit');const q=HQ,k=kid(),ans=q.a!=null&&q.opts?q.opts[q.a]:q.a;
+  hiShow('AI सोच रहा है…',box);
+  try{const r=await askClaude(`एक ${k.cls+5} साल के बच्चे (Class ${k.cls}) को यह बात आम बोलचाल की हिंदी में समझाओ, जैसे घर पर मम्मी-पापा समझाते हैं। देवनागरी में लिखो, आम English शब्द (जैसे table, answer) चल सकते हैं। घर या रोज़मर्रा की ज़िंदगी का एक छोटा उदाहरण दो। 3 से 5 छोटे वाक्य। Markdown मत लगाओ।\nसवाल: ${q.q}${q.pic?'\nचित्र: '+q.pic:''}\nसही जवाब: ${ans}${q.why?'\nEnglish में कारण: '+q.why:''}`,{onText:x=>{box.classList.remove('hide');box.textContent=x.text}});hiShow(r.text,box);if(canSpeak)speakHi(r.text)}
+  catch(err){hiShow(aiErr(err)+(q.hi?'\n\n'+q.hi:''),box)}b.disabled=false});
+
+/* ---------- MATCH / FLASH / MEMORY ---------- */
+function pairs(n,max=999){const out=[],ua=new Set(),uf=new Set();let g=0;while(out.length<n&&g++<300){const q=genQ();if(q.ctx||q.q.length>max)continue;const a=q.opts[q.a],f=q.pic+'|'+q.q;if(ua.has(a)||uf.has(f))continue;ua.add(a);uf.add(f);out.push({pic:q.pic,q:q.q,a,why:q.why,hi:q.hi||''})}return out}
+const B=()=>$('#board');
+function startX(mode){$('#sheet').classList.add('hide');clearInterval(tick);G={mode,done:0,att:0,cor:0,miss:0,round:0};$('#xTag').textContent=NAMES[SUB];$('#xTag').style.background=COL[SUB];$('#play').style.setProperty('--c',COL[SUB]);$('#xBar').style.width='0';show('play');({match:matchRound,flash:flashStart,mem:memStart})[mode]()}
+$('#xQuit').onclick=()=>{G=null;renderHome();show('home')};
+/* drag & match */
+let selC=null,drag=null;
+function matchRound(){if(G.round>=3){const st=G.miss<=1?3:G.miss<=4?2:G.miss<=8?1:0;return endWith(st,`${G.cor} matches · ${G.miss} mistakes · +${st} stars`)}
+  G.round++;const ps=pairs(4,70);G.ps=ps;G.left=ps.length;selC=null;$('#xBar').style.width=((G.round-1)/3*100)+'%';
+  B().innerHTML=`<p class="hint">Round ${G.round} of 3 · Drag each answer onto its question (or tap answer, then tap question)</p><div class="tgs">${ps.map((p,i)=>`<div class="tg" data-i="${i}">${p.pic?`<span class="tp">${esc(p.pic)}</span>`:''}<span>${esc(p.q)}</span><b class="slot">?</b></div>`).join('')}</div><div class="chips">${shuf(ps.map((p,i)=>i)).map(i=>`<button class="chip" data-i="${i}">${esc(ps[i].a)}</button>`).join('')}</div><div class="stat" id="mStat"></div>`}
+function tryMatch(c,t){if(t.classList.contains('done'))return;G.att++;selC=null;c.classList.remove('sel');
+  if(c.dataset.i===t.dataset.i){G.cor++;beep(1);t.classList.add('done');t.querySelector('.slot').textContent=c.textContent;c.remove();if(--G.left===0){$('#xBar').style.width=(G.round/3*100)+'%';setTimeout(()=>G&&G.mode==='match'&&matchRound(),700)}}
+  else{G.miss++;beep(0);t.classList.remove('no');void t.offsetWidth;t.classList.add('no');$('#mStat').textContent='Not this one — try again!'}}
+$('#board').addEventListener('pointerdown',e=>{const c=e.target.closest('.chip');if(!c)return;drag={c,x:e.clientX,y:e.clientY,m:false,id:e.pointerId};try{c.setPointerCapture(e.pointerId)}catch(_){}});
+$('#board').addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.m&&Math.hypot(dx,dy)>8){drag.m=true;drag.c.classList.add('drag')}if(drag.m){e.preventDefault();drag.c.style.transform=`translate(${dx}px,${dy}px)`;drag.c.style.visibility='hidden';const el=document.elementFromPoint(e.clientX,e.clientY);drag.c.style.visibility='';document.querySelectorAll('.tg.hov').forEach(x=>x.classList.remove('hov'));const t=el&&el.closest('.tg');if(t)t.classList.add('hov')}});
+function endDrag(e,cancel){if(!drag)return;const {c,m}=drag;drag=null;c.classList.remove('drag');document.querySelectorAll('.tg.hov').forEach(x=>x.classList.remove('hov'));
+  if(!m||cancel){c.style.transform='';if(!m&&!cancel){if(selC)selC.classList.remove('sel');selC=selC===c?null:c;if(selC)c.classList.add('sel')}return}
+  c.style.visibility='hidden';const el=document.elementFromPoint(e.clientX,e.clientY);c.style.visibility='';c.style.transform='';const t=el&&el.closest('.tg');if(t)tryMatch(c,t)}
+$('#board').addEventListener('pointerup',e=>endDrag(e,false));$('#board').addEventListener('pointercancel',e=>endDrag(e,true));
+$('#board').addEventListener('click',e=>{const t=e.target.closest('.tg');if(t&&selC&&G&&G.mode==='match')tryMatch(selC,t)});
+/* flashcards */
+function flashStart(){G.deck=pairs(10);G.total=G.deck.length;G.again=new Set();flashShow()}
+function flashShow(){if(!G.deck.length){const r=G.cor/Math.max(G.total,1),st=r>=.9?3:r>=.7?2:r>=.5?1:0;return endWith(st,`Knew ${G.cor} of ${G.total} cards first time · +${st} stars`)}
+  const c=G.deck[0];$('#xBar').style.width=((G.total-G.deck.length)/G.total*100)+'%';
+  B().innerHTML=`<p class="hint">${G.deck.length} cards left · Tap the card to flip</p><div class="fc" id="fc"><div class="fi"><div class="ff">${c.pic?`<div class="pic">${esc(c.pic)}</div>`:''}<div class="q">${esc(c.q)}</div><small>Think… then tap to see the answer</small></div><div class="fbk"><small>Answer</small><b>${esc(c.a)}</b>${c.why?`<p>${esc(c.why)}</p>`:''}</div></div></div><div class="hide" id="fhi">${hiBox(c)}</div><div class="fbtns hide" id="fbt"><button class="alt" id="fAg" style="border-color:var(--bad)">Practise again</button><button class="go" id="fOk" style="background:var(--ok)">I knew it!</button></div>${canSpeak?'<p style="text-align:center"><button class="say" id="fSay">Read aloud</button></p>':''}`;
+  $('#fc').onclick=()=>{$('#fc').classList.toggle('on');$('#fbt').classList.remove('hide');$('#fhi').classList.remove('hide')};
+  if(canSpeak)$('#fSay').onclick=()=>speak($('#fc').classList.contains('on')?c.a:c.q);
+  $('#fOk').onclick=()=>{beep(1);G.att++;if(!G.again.has(c))G.cor++;G.deck.shift();flashShow()};
+  $('#fAg').onclick=()=>{G.again.add(c);G.deck.push(G.deck.shift());flashShow()}}
+/* memory */
+function memStart(){const ps=pairs(6,48);G.np=ps.length;G.found=0;G.moves=0;G.open=[];G.busy=false;
+  const cards=shuf(ps.flatMap((p,i)=>[{i,k:'q',t:p.q,e:p.pic&&p.pic.length<=8?p.pic:''},{i,k:'a',t:p.a,e:''}]));
+  B().innerHTML=`<p class="hint">Find each question and its answer. Yellow cards are questions.</p><div class="mg">${cards.map(c=>`<button class="mc" data-i="${c.i}" data-k="${c.k}" data-t="${esc(c.t)}" data-e="${esc(c.e)}">?</button>`).join('')}</div><div class="stat" id="mStat">Moves: 0</div>`}
+function face(b,up){b.classList.toggle('up',up);b.classList.toggle('qq',up&&b.dataset.k==='q');b.innerHTML=up?(b.dataset.e?`<span class="e">${esc(b.dataset.e)}</span>`:'')+esc(b.dataset.t):'?'}
+$('#board').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b||!G||G.mode!=='mem'||G.busy||b.classList.contains('up'))return;face(b,true);G.open.push(b);
+  if(G.open.length<2)return;G.moves++;G.att++;$('#mStat').textContent='Moves: '+G.moves;const [x,y]=G.open;G.open=[];
+  if(x.dataset.i===y.dataset.i&&x.dataset.k!==y.dataset.k){beep(1);G.cor++;x.classList.add('got');y.classList.add('got');G.found++;$('#xBar').style.width=(G.found/G.np*100)+'%';
+    if(G.found===G.np){const st=G.moves<=G.np+2?3:G.moves<=G.np*2?2:G.moves<=G.np*3?1:0;setTimeout(()=>endWith(st,`All ${G.np} pairs in ${G.moves} moves · +${st} stars`),600)}}
+  else{G.busy=true;setTimeout(()=>{face(x,false);face(y,false);G.busy=false},1000)}});
+
+/* ---------- PARENTS ---------- */
+function renderParent(){
+  $('#edKids').innerHTML=S.kids.map((k,i)=>`<div class="ed"><input data-n="${i}" value="${esc(k.name)}" aria-label="Name"><select data-c="${i}" aria-label="Class">${[1,2,3,4,5].map(c=>`<option ${c===k.cls?'selected':''} value="${c}">Class ${c}</option>`).join('')}</select></div>`).join('');
+  $('#report').innerHTML=S.kids.map((k,i)=>{const rows=SUBS.map(s=>{const p=P(i,s);return{s,p,acc:p.att?Math.round(p.cor/p.att*100):null}});const tried=rows.filter(r=>r.p.att>=5).sort((a,b)=>a.acc-b.acc);const weak=tried[0];
+    return `<h3 style="font-size:18px;margin-top:6px">${esc(k.name)} · Class ${k.cls}</h3><table><tr><th>World</th><th class="n">Rounds</th><th class="n">Correct</th><th class="n">Stars</th></tr>${rows.map(r=>`<tr><td>${NAMES[r.s]}</td><td class="n">${r.p.rounds}</td><td class="n">${r.acc==null?'–':r.acc+'%'}</td><td class="n">${r.p.stars}</td></tr>`).join('')}</table>${weak&&weak.acc<80?`<div class="tip">${esc(k.name)} को <b>${NAMES[weak.s]}</b> में ज़्यादा practice चाहिए (${weak.acc}% सही)।</div>`:tried.length?`<div class="tip">बढ़िया चल रहा है! रोज़ 10 मिनट खेलते रहें।</div>`:'<p>अभी तक कोई round नहीं खेला गया।</p>'}`}).join('');
+}
+$('#toParent').onclick=()=>{renderParent();show('parent')};$('#pBack').onclick=()=>{renderHome();show('home')};
+$('#edKids').addEventListener('change',e=>{const t=e.target;if(t.dataset.n)S.kids[+t.dataset.n].name=t.value.trim().slice(0,20)||'Champ';if(t.dataset.c)S.kids[+t.dataset.c].cls=+t.value;save();renderParent()});
+let rs=0;$('#reset').onclick=()=>{if(!rs){rs=1;$('#reset').textContent='Tap again to confirm reset';setTimeout(()=>{rs=0;$('#reset').textContent='Reset all progress'},3000);return}S.prog=[{},{}];save();rs=0;$('#reset').textContent='Reset all progress';renderParent()};
+
+/* ---------- CAPABILITIES ---------- */
+let dlFn=null,imgOK=false;
+dlFn={save:async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
+/* ---------- AI (Gemini or Claude, your own key) ---------- */
+const AIK='champs-ai-v1';let AIS={prov:'gemini',key:'',model:''};try{Object.assign(AIS,JSON.parse(localStorage.getItem(AIK)||'{}'))}catch(e){}
+const DEFM={gemini:'gemini-2.5-flash',claude:'claude-haiku-5-5'};
+const b64=blob=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});
+async function aiCall(input,opts){opts=opts||{};const text=typeof input==='string'?input:input.map(m=>m.content).join('\n'),imgs=opts.images||[];let r,j,t='';
+  try{if(AIS.prov==='gemini'){const parts=[{text}];for(const im of imgs)parts.push({inline_data:{mime_type:im.type||'image/png',data:await b64(im)}});
+      r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(AIS.model||DEFM.gemini)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':AIS.key},body:JSON.stringify({contents:[{role:'user',parts}]})});
+      j=await r.json().catch(()=>({}));if(r.ok)t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(p=>p.text||'').join('')}
+    else{const content=[];for(const im of imgs)content.push({type:'image',source:{type:'base64',media_type:im.type||'image/png',data:await b64(im)}});content.push({type:'text',text});
+      r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':AIS.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:AIS.model||DEFM.claude,max_tokens:2000,messages:[{role:'user',content}]})});
+      j=await r.json().catch(()=>({}));if(r.ok)t=(j.content||[]).map(c=>c.text||'').join('')}}
+  catch(e){throw{code:'offline'}}
+  if(!r.ok)throw{code:r.status===429?'rate_limited':r.status===404?'bad_model':(r.status===400||r.status===401||r.status===403)?'bad_key':'unavailable',message:(j&&j.error&&j.error.message)||''};
+  if(!t)throw{code:'empty'};opts.onText&&opts.onText({text:t});return{text:t,truncated:false}}
+aiCall.limits=async()=>({images:true});
+function refreshAI(){sampleFn=AIS.key?aiCall:null;$('#goAI').classList.toggle('hide',!sampleFn);$('#dAsk').classList.toggle('hide',!sampleFn)}
+
+function whenSample(s){if(!s)return;try{s.limits&&s.limits().then(l=>{imgOK=!!(l&&l.images);$('#dAsk').classList.toggle('hide',!imgOK)}).catch(()=>{})}catch(e){}}
+async function saveFile(name,blob,msgEl){
+  if(dlFn){try{await dlFn.save({filename:name,data:blob});msgEl.textContent='Saved!';return true}catch(e){if(e&&e.code==='declined'){msgEl.textContent='Download cancelled.';return false}if(e&&e.code==='rate_limited'){msgEl.textContent='Please wait a moment and try again.';return false}}}
+  msgEl.textContent='Download is not available here. Long-press the picture below and choose "Download image" / "Save image".';return false}
+async function askClaude(input,opts){if(!sampleFn)throw{code:'unavailable'};return await sampleFn(input,Object.assign({modelTier:'quick',cache:false},opts||{}))}
+const aiErr=e=>!e?'AI error.':e.code==='rate_limited'?'Too many requests — wait a minute (free key limit).':e.code==='bad_key'?'API key / request problem — check Parents → AI settings. '+(e.message||'').slice(0,120):e.code==='bad_model'?'Model name not found — change it in Parents → AI settings.':e.code==='offline'?'No internet — AI needs internet. Everything else works offline.':e.code==='unavailable'&&!sampleFn?'AI is not set up. Add your key in Parents → AI settings.':'AI could not answer right now. Try again.';
+
+/* ---------- WORKSHEETS ---------- */
+const WS_SUBS=['t','m','l','e','s','a'];let wsPages=[],wsKey='';
+function openWs(){$('#wsKid').innerHTML=S.kids.map((k,i)=>`<option value="${i}" ${i===S.cur?'selected':''}>${esc(k.name)} (Class ${k.cls})</option>`).join('');
+  $('#wsSub').innerHTML=WS_SUBS.map(s=>`<option value="${s}">${NAMES[s]}</option>`).join('')+'<option value="mix">Mixed (all)</option>';
+  wsTbl();$('#wsPv').innerHTML='';$('#wsAct').classList.add('hide');$('#wsMsg').textContent='';show('ws')}
+function wsTbl(){const k=S.kids[+$('#wsKid').value||0],L2=lvl(k.cls),list=L2===1?[2,3,4,5,6,7,8,9,10]:[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+  $('#wsTbl').innerHTML='<option value="0">Mix</option>'+list.map(n=>`<option>${n}</option>`).join('');$('#wsTblL').classList.toggle('hide',$('#wsSub').value!=='t')}
+$('#wsSub').onchange=wsTbl;$('#wsKid').onchange=wsTbl;
+function wsItems(n){const keepS=SUB,keepT=TBL,keepC=S.cur;S.cur=+$('#wsKid').value;const sub=$('#wsSub').value;TBL=+$('#wsTbl').value||0;const out=[],seen=new Set();let g=0;
+  while(out.length<n&&g++<n*40){SUB=sub==='mix'?pick(WS_SUBS):sub;const q=pick(GEN[SUB][lvl(kid().cls)])();if(q.pic&&[...q.pic].length>34)continue;const id=q.q+q.pic;if(seen.has(id))continue;seen.add(id);out.push(q)}
+  SUB=keepS;TBL=keepT;S.cur=keepC;return out}
+function drawWs(items){
+  const W=1240,H=1754,M=70,GAP=44,CW=(W-2*M-GAP)/2,F='system-ui,"Segoe UI",Roboto,"Noto Sans",sans-serif',FE='"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';
+  const k=S.kids[+$('#wsKid').value],sub=$('#wsSub').value,t=+$('#wsTbl').value;
+  const title=(sub==='mix'?'Mixed practice':NAMES[sub])+(sub==='t'&&t?` — Table of ${t}`:'');
+  const pages=[];let ctx,col=0,y=0,top=0,bottoms=[0,0];
+  const wrap=(txt,font,maxW)=>{ctx.font=font;const out=[];for(const para of String(txt).split('\n')){let line='';for(const w of para.split(' ')){const tt=line?line+' '+w:w;if(ctx.measureText(tt).width>maxW&&line){out.push(line);line=w}else line=tt}out.push(line)}return out};
+  function page(){const cv=document.createElement('canvas');cv.width=W;cv.height=H;ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.fillStyle='#111';ctx.textBaseline='top';
+    let yy=M;if(!pages.length){ctx.font=`800 46px ${F}`;ctx.fillText('Champs Lab Worksheet',M,yy);ctx.font=`600 30px ${F}`;ctx.fillStyle='#444';ctx.fillText(`${title} · Class ${k.cls}`,M,yy+56);ctx.fillStyle='#111';
+      ctx.font=`500 28px ${F}`;ctx.fillText('Name: ____________________    Date: ___________    Score: ____ / '+items.length,M,yy+106);yy+=150}
+    else{ctx.font=`600 24px ${F}`;ctx.fillStyle='#666';ctx.fillText(`${title} · page ${pages.length+1}`,M,yy);ctx.fillStyle='#111';yy+=40}
+    ctx.strokeStyle='#bbb';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(M,yy);ctx.lineTo(W-M,yy);ctx.stroke();yy+=24;
+    pages.push(cv);col=0;top=y=yy;bottoms=[yy,yy]}
+  page();
+  const fill=q=>/^\d+$/.test(q.opts[q.a])&&/(= \?|\? =|, \?$)/.test(q.q)&&!q.ctx;
+  const key=[];
+  items.forEach((q,i)=>{
+    const isF=fill(q),qt=(i+1)+'. '+(isF?q.q.replace('?','______'):q.q);
+    const ql=wrap(qt,`600 30px ${F}`,CW);let h=ql.length*40;
+    const pl=q.pic?wrap(q.pic,`44px ${FE}`,CW-30):[];h+=pl.length*56;
+    let ol=[];if(!isF){const items2=q.opts.map((o,j)=>'○ '+o);ctx.font=`500 28px ${F}`;let line='';for(const o of items2){const tt=line?line+'     '+o:o;if(ctx.measureText(tt).width>CW-30&&line){ol.push(line);line=o}else line=tt}ol.push(line);h+=ol.length*42+6}
+    h+=30;
+    if(y+h>H-M){if(col===0){bottoms[0]=y;col=1;y=top}else{page()}}
+    const x=M+col*(CW+GAP);ctx.fillStyle='#111';ctx.font=`600 30px ${F}`;ql.forEach((l,j)=>ctx.fillText(l,j?x+34:x,y+j*40));y+=ql.length*40;
+    if(pl.length){ctx.font=`44px ${FE}`;pl.forEach(l=>{ctx.fillText(l,x+34,y+6);y+=56})}
+    if(ol.length){y+=6;ctx.font=`500 28px ${F}`;ol.forEach(l=>{ctx.fillText(l,x+34,y);y+=42})}
+    y+=30;bottoms[col]=y;key.push(`${i+1}) ${q.opts[q.a]}`)});
+  if($('#wsKey').checked){const kt='Answer key:  '+key.join('    '),KF=`500 22px ${F}`;let yy=Math.max(...bottoms)+10,x0=M,kw=W-2*M,kl=wrap(kt,KF,kw);
+    if(yy+kl.length*32+20>H-M){const c=bottoms[0]<=bottoms[1]?0:1,k2=wrap(kt,KF,CW);if(bottoms[c]+10+k2.length*32+20<=H-M){yy=bottoms[c]+10;x0=M+c*(CW+GAP);kw=CW;kl=k2}else{page();yy=y}}
+    ctx.strokeStyle='#bbb';ctx.setLineDash([8,8]);ctx.beginPath();ctx.moveTo(x0,yy);ctx.lineTo(x0+kw,yy);ctx.stroke();ctx.setLineDash([]);yy+=14;ctx.fillStyle='#555';ctx.font=KF;kl.forEach(l=>{ctx.fillText(l,x0,yy);yy+=32})}
+  return pages}
+function makePDF(cvs){const parts=[];let len=0;const offs=[];const push=s=>{parts.push(s);len+=s.length};
+  push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');const obj=(id,body)=>{offs[id]=len;push(`${id} 0 obj\n${body}\nendobj\n`)};
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,`<< /Type /Pages /Kids [${cvs.map((_,i)=>`${3+3*i} 0 R`).join(' ')}] /Count ${cvs.length} >>`);
+  cvs.forEach((c,i)=>{const p=3+3*i,img=atob(c.toDataURL('image/jpeg',.88).split(',')[1]),cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+    obj(p,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${p+2} 0 R >> >> /Contents ${p+1} 0 R >>`);
+    obj(p+1,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+    obj(p+2,`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${img.length} >>\nstream\n${img}\nendstream`)});
+  const total=3+3*cvs.length,xr=len;let x=`xref\n0 ${total}\n0000000000 65535 f \n`;for(let i=1;i<total;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';push(x+`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF\n`);
+  const s=parts.join(''),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return new Blob([u],{type:'application/pdf'})}
+function wsMake(){const items=wsItems(+$('#wsN').value);wsPages=drawWs(items);
+  $('#wsPv').innerHTML='';wsPages.forEach(c=>{const im=new Image();im.src=c.toDataURL('image/png');im.alt='Worksheet page';$('#wsPv').appendChild(im)});
+  $('#wsAct').classList.remove('hide');$('#wsMsg').textContent=`${wsPages.length} page${wsPages.length>1?'s':''} ready. Download the PDF and print it, or send it to a print shop.`}
+$('#wsMake').onclick=wsMake;$('#wsNew').onclick=wsMake;
+$('#wsPdf').onclick=()=>{if(!wsPages.length)return;const k=S.kids[+$('#wsKid').value];saveFile(`Worksheet ${NAMES[$('#wsSub').value]||'Mixed'} Class ${k.cls}.pdf`.replace(/[^\w .-]/g,''),makePDF(wsPages),$('#wsMsg'))};
+$('#toWs').onclick=openWs;$('#wsBack').onclick=()=>{renderHome();show('home')};
+
+/* ---------- DRAW ---------- */
+const COLS=['#111111','#e5383b','#ff7a1a','#ffd000','#2fa84f','#1e8fd7','#7b4dff','#ff6fb5','#8b5a2b','#9aa0a6','#ffffff'];
+const IDEAS=['A peacock dancing in the rain','Your dream house with a garden','A robot who loves mangoes','An underwater school for fish','A kite festival in the sky','Your favourite animal wearing a hat','A garden on the Moon','A happy cloud and a sad cloud','A train going through mountains','Diwali night with diyas and rangoli','Your family at a picnic','A jungle at night with glowing eyes','A monster made of vegetables','What you want to be when you grow up','A rocket going to Mars','A tree with sweets instead of fruits','Your school bag as a funny monster','A rainbow over a village','An elephant at a birthday party','A city where cars can fly','A butterfly with patterns on its wings (use Mirror!)','A colourful rangoli (use Mirror!)'];
+let dc={col:'#111111',sz:4,er:false,mir:false},dUndo=[],dTrace=null,dReady=false;
+function painter(cv,style,onStart){const ctx=cv.getContext('2d');let down=false,last=null;
+  const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+  const seg=(a,b)=>{const st=style(),s=cv.width/cv.getBoundingClientRect().width;ctx.globalCompositeOperation=st.er?'destination-out':'source-over';ctx.strokeStyle=st.col;ctx.lineWidth=st.sz*s;ctx.lineCap='round';ctx.lineJoin='round';
+    const ln=(p,q)=>{ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()};ln(a,b);if(st.mir){const W=cv.width;ln([W-a[0],a[1]],[W-b[0],b[1]])}};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}onStart&&onStart();last=pos(e);seg(last,last)});
+  cv.addEventListener('pointermove',e=>{if(!down)return;e.preventDefault();const p=pos(e);seg(last,p);last=p});
+  const up=()=>{down=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);return ctx}
+const dTop=$('#dTop'),dBg=$('#dBg');let dctx=null;
+function sizeDraw(){const w=$('#dWrap').clientWidth,h=Math.round(Math.min(w*1.1,window.innerHeight*.58)),r=Math.min(window.devicePixelRatio||1,2);
+  if(dReady&&dTop.width===Math.round(w*r))return;let old=null;if(dReady){old=document.createElement('canvas');old.width=dTop.width;old.height=dTop.height;old.getContext('2d').drawImage(dTop,0,0)}
+  for(const c of[dBg,dTop]){c.width=Math.round(w*r);c.height=Math.round(h*r);c.style.height=h+'px'}dBg.style.height=h+'px';
+  if(!dctx)dctx=painter(dTop,()=>dc,()=>{try{dUndo.push(dctx.getImageData(0,0,dTop.width,dTop.height));if(dUndo.length>15)dUndo.shift()}catch(e){}});
+  if(old)dctx.drawImage(old,0,0,dTop.width,dTop.height);paintBg();dReady=true}
+function paintBg(){const c=dBg.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,dBg.width,dBg.height);if(dTrace){const s=Math.min(dBg.width,dBg.height)*.9;c.globalAlpha=.22;c.drawImage(dTrace,(dBg.width-s)/2,(dBg.height-s)/2,s,s);c.globalAlpha=1}}
+$('#dCols').innerHTML=COLS.map(c=>`<button class="sw ${c===dc.col?'on':''}" data-c="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('');
+$('#dCols').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;dc.col=b.dataset.c;dc.er=false;$('#dEr').classList.remove('on');document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b))});
+document.querySelectorAll('[data-sz]').forEach(b=>b.onclick=()=>{dc.sz=+b.dataset.sz;document.querySelectorAll('[data-sz]').forEach(x=>x.classList.toggle('on',x===b))});
+$('#dEr').onclick=()=>{dc.er=!dc.er;$('#dEr').classList.toggle('on',dc.er)};
+$('#dMir').onclick=()=>{dc.mir=!dc.mir;$('#dMir').classList.toggle('on',dc.mir)};
+$('#dUndo').onclick=()=>{const d=dUndo.pop();if(d)dctx.putImageData(d,0,0)};
+let clr=0;$('#dClr').onclick=()=>{if(!clr){clr=1;$('#dClr').textContent='Sure?';setTimeout(()=>{clr=0;$('#dClr').textContent='Clear'},2500);return}clr=0;$('#dClr').textContent='Clear';try{dUndo.push(dctx.getImageData(0,0,dTop.width,dTop.height))}catch(e){}dctx.clearRect(0,0,dTop.width,dTop.height);dTrace=null;paintBg()};
+$('#dIdeaB').onclick=()=>{$('#dIdea').textContent=pick(IDEAS)};
+function flat(max){const w=dTop.width,h=dTop.height,s=max?Math.min(1,max/Math.max(w,h)):1,c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(dTop,0,0,c.width,c.height);return c}
+$('#dSave').onclick=()=>{flat().toBlob(b=>{if(b)saveFile(`${kid().name} drawing.png`.replace(/[^\w .-]/g,''),b,$('#dMsg')).then(ok=>{if(!ok&&!dlFn){$('#dFb').classList.remove('hide');$('#dFb').innerHTML='';const im=new Image();im.src=flat().toDataURL('image/png');im.style.width='100%';$('#dFb').appendChild(im)}})},'image/png')};
+const GKEY='champs-gal-v1';const gLoad=()=>{try{return JSON.parse(localStorage.getItem(GKEY)||'[]')}catch(e){return[]}};
+$('#dKeep').onclick=()=>{const g=gLoad();g.unshift({k:S.cur,d:flat(420).toDataURL('image/jpeg',.7)});try{localStorage.setItem(GKEY,JSON.stringify(g.slice(0,9)));$('#dMsg').textContent='Saved to your gallery!';P(S.cur,'d').rounds++;save()}catch(e){$('#dMsg').textContent='Gallery is full on this phone. Use Download picture instead.'}};
+$('#dAsk').onclick=async()=>{const b=$('#dAsk');b.disabled=true;$('#dMsg').textContent='AI art teacher is looking at your drawing…';const k=kid();
+  try{const blob=await new Promise(r=>flat(900).toBlob(r,'image/png'));
+    const idea=$('#dIdea').textContent;const r=await askClaude(`You are a kind, cheerful art teacher for ${k.name}, a ${k.cls+5}-year-old child in India. ${idea.startsWith('Draw anything')?'':'The drawing idea was: "'+idea+'". '}Look at the attached drawing. Reply in very simple English, at most 5 short sentences: say what you see, praise two specific things, give one gentle tip to make it even better, and suggest one fun next drawing challenge. Never be harsh. No markdown.`,{images:[blob],onText:x=>{$('#dFb').classList.remove('hide');$('#dFb').textContent=x.text}});
+    $('#dFb').classList.remove('hide');$('#dFb').textContent=r.text;$('#dMsg').textContent=''}catch(e){$('#dMsg').textContent=aiErr(e)}b.disabled=false};
+function dTab(v){document.querySelectorAll('#dTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#dFree').classList.toggle('hide',v!=='free');$('#dLearn').classList.toggle('hide',v!=='learn');$('#dGal').classList.toggle('hide',v!=='gal');
+  if(v==='free')requestAnimationFrame(sizeDraw);if(v==='learn'){$('#gList').classList.remove('hide');$('#gView').classList.add('hide')}
+  if(v==='gal'){const g=gLoad().filter(x=>x.k===S.cur);$('#gal').innerHTML=g.length?g.map(x=>`<img src="${x.d.startsWith('data:image/jpeg')?x.d:''}" alt="Drawing">`).join(''):'<p class="sub">No drawings yet. Draw something and tap "Save to gallery".</p>'}}
+$('#dTabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)dTab(b.dataset.v)});
+function openDraw(){SUB='d';show('draw');$('#dFb').classList.add('hide');$('#dMsg').textContent='';dTab('free')}
+$('#dQuit').onclick=()=>{renderHome();show('home')};
+window.addEventListener('resize',()=>{if(!$('#draw').classList.contains('hide')&&!$('#dFree').classList.contains('hide'))sizeDraw()});
+/* step-by-step guides: each step = svg markup added on top of previous */
+const GUIDES=[
+ ['Cat',['<circle cx="100" cy="80" r="45"/>','<path d="M62 58 L66 18 L92 40 M138 58 L134 18 L108 40"/>','<circle cx="83" cy="76" r="7"/><circle cx="117" cy="76" r="7"/><path d="M94 92 L106 92 L100 99 Z"/>','<path d="M100 99 Q92 110 84 104 M100 99 Q108 110 116 104 M56 92 L82 96 M56 104 L82 101 M144 92 L118 96 M144 104 L118 101"/>','<path d="M72 120 Q58 185 76 192 L124 192 Q142 185 128 120"/>','<path d="M128 182 Q175 178 166 136"/>']],
+ ['Fish',['<ellipse cx="90" cy="100" rx="60" ry="38"/>','<path d="M148 100 L186 68 L186 132 Z"/>','<circle cx="58" cy="90" r="6"/><path d="M32 108 Q40 114 46 106"/>','<path d="M78 63 Q96 40 114 66 M84 136 Q96 152 108 136"/>','<path d="M92 84 Q104 100 92 116 M112 84 Q124 100 112 116"/>','<circle cx="20" cy="62" r="5"/><circle cx="30" cy="40" r="8"/><circle cx="22" cy="18" r="5"/>']],
+ ['House',['<rect x="50" y="90" width="100" height="95"/>','<path d="M38 92 L100 38 L162 92 Z"/>','<rect x="88" y="130" width="24" height="55"/><circle cx="106" cy="158" r="2.5"/>','<rect x="60" y="104" width="22" height="22"/><rect x="118" y="104" width="22" height="22"/><path d="M71 104 V126 M60 115 H82 M129 104 V126 M118 115 H140"/>','<rect x="126" y="46" width="14" height="26"/><path d="M133 42 Q126 34 134 28 Q142 22 135 14"/>','<path d="M10 185 H190"/>']],
+ ['Flower',['<circle cx="100" cy="70" r="15"/>','<circle cx="100" cy="40" r="15"/><circle cx="126" cy="55" r="15"/><circle cx="126" cy="85" r="15"/><circle cx="100" cy="100" r="15"/><circle cx="74" cy="85" r="15"/><circle cx="74" cy="55" r="15"/>','<path d="M100 115 Q94 150 100 188"/>','<path d="M98 150 Q70 128 62 152 Q82 164 98 150 M100 168 Q128 146 138 170 Q118 182 100 168"/>','<path d="M60 188 H140 L132 196 H68 Z"/>']],
+ ['Owl',['<ellipse cx="100" cy="112" rx="55" ry="68"/>','<path d="M56 66 L60 32 L82 54 M144 66 L140 32 L118 54"/>','<circle cx="78" cy="88" r="20"/><circle cx="122" cy="88" r="20"/><circle cx="80" cy="90" r="7"/><circle cx="120" cy="90" r="7"/>','<path d="M93 106 L107 106 L100 120 Z"/>','<path d="M52 110 Q34 150 66 172 M148 110 Q166 150 134 172"/>','<path d="M84 140 Q90 146 96 140 M104 140 Q110 146 116 140 M92 156 Q98 162 104 156 M82 180 L82 192 M90 180 L90 192 M110 180 L110 192 M118 180 L118 192"/>']],
+ ['Butterfly',['<ellipse cx="100" cy="100" rx="7" ry="45"/>','<circle cx="100" cy="50" r="10"/><path d="M96 42 Q88 22 80 18 M104 42 Q112 22 120 18"/>','<path d="M93 80 Q40 20 30 70 Q28 108 93 100 M107 80 Q160 20 170 70 Q172 108 107 100"/>','<path d="M93 108 Q48 108 52 145 Q64 172 94 128 M107 108 Q152 108 148 145 Q136 172 106 128"/>','<circle cx="62" cy="68" r="10"/><circle cx="138" cy="68" r="10"/><circle cx="72" cy="138" r="7"/><circle cx="128" cy="138" r="7"/>']]];
+const gSvg=(steps,upto,thumb)=>`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">${steps.slice(0,upto+1).map((s,i)=>`<g fill="none" stroke="${thumb||i<upto?'#444':'#e5383b'}" stroke-width="${thumb?4:i<upto?3:4.5}" stroke-linecap="round" stroke-linejoin="round" ${!thumb&&i<upto?'opacity=".55"':''}>${s}</g>`).join('')}</svg>`;
+$('#guides').innerHTML=GUIDES.map((g,i)=>`<button class="gd" data-g="${i}">${gSvg(g[1],g[1].length-1,1)}${g[0]}</button>`).join('');
+let GI=0,GS=0;
+$('#guides').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;GI=+b.dataset.g;GS=0;$('#gList').classList.add('hide');$('#gView').classList.remove('hide');gShow()});
+function gShow(){const g=GUIDES[GI];$('#gSvg').innerHTML=gSvg(g[1],GS);$('#gTxt').textContent=`${g[0]} · Step ${GS+1} of ${g[1].length}`+(GS===g[1].length-1?' · Done! Now try it yourself.':'');$('#gNext').textContent=GS===g[1].length-1?'All guides':'Next step'}
+$('#gNext').onclick=()=>{const g=GUIDES[GI];if(GS<g[1].length-1){GS++;gShow()}else{$('#gList').classList.remove('hide');$('#gView').classList.add('hide')}};
+$('#gPrev').onclick=()=>{if(GS>0){GS--;gShow()}else{$('#gList').classList.remove('hide');$('#gView').classList.add('hide')}};
+$('#gTrace').onclick=()=>{const g=GUIDES[GI],im=new Image();im.onload=()=>{dTrace=im;$('#dIdea').textContent=`Trace the ${g[0].toLowerCase()}, then colour it!`;dTab('free');paintBg()};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(gSvg(g[1],g[1].length-1,1))};
+
+/* ---------- AI LAB ---------- */
+const STORY=[['🤖','AI means Artificial Intelligence. It is a computer program that can learn.','AI = कंप्यूटर प्रोग्राम जो सीख सकता है।'],
+['📚','AI learns from examples — just like you learn tables by practising again and again.','जैसे आप practice से सीखते हो, AI examples से सीखता है।'],
+['🐱🐱🐱','Show an AI thousands of cat pictures, and it learns what a cat looks like.','हज़ारों फ़ोटो देखकर AI पहचानना सीखता है।'],
+['🗺️📱🗣️','You already meet AI: maps that find the fastest road, voice helpers, translation apps, video suggestions.','Maps, voice assistant, translate — इन सबमें AI है।'],
+['⚠️','AI can make mistakes! Always check with a teacher, parent or book.','AI गलत भी हो सकता है — हमेशा check करें।'],
+['💭','AI has no feelings like people. It is a smart tool — like a very clever calculator for words and pictures.','AI की भावनाएँ नहीं होतीं, यह एक औज़ार है।'],
+['🔒','Stay safe: never tell an AI your full name, address, school, phone number or passwords.','अपना पता, फ़ोन नंबर, password कभी न बताएँ।'],
+['🧠','You are the boss! Think first, then let AI help you learn. Never just copy its answers.','पहले खुद सोचो, फिर AI से मदद लो — नकल नहीं।'],
+['✍️','What you ask an AI is called a PROMPT. A clear prompt gets a better answer. Try it in Story maker!','AI से जो पूछते हैं उसे Prompt कहते हैं।']];
+const AIQ=[sq('AI learns from ___','Examples',['Sleeping','Magic','Eating'],'🤖','AI learns by looking at lots of examples.'),
+ sqc('Which of these can use AI?','A phone voice helper',['A pencil','A spoon','A chair'],'','Voice helpers use AI to understand what we say.'),
+ sq('If an AI gives you an answer, you should ___','Check it with a grown-up or book',['Always believe it','Shout at it','Tell your password'],'','AI can make mistakes, so we check.'),
+ sq('Is it safe to tell an AI your home address?','No',['Yes'],'🏠','Never share your address, phone number or school online.'),
+ sq('Can AI make mistakes?','Yes',['No'],'⚠️','Yes! AI can be wrong, so always check.'),
+ sq('Does AI have feelings like people?','No',['Yes'],'💭','AI is a tool. It does not feel happy or sad.'),
+ sq('A map app uses AI to find the ___','Fastest road',['Best ice cream','Lost toys','Moon'],'🗺️','It looks at traffic to find a quick road.'),
+ sq('A robot learns to spot cats by looking at many ___','Cat pictures',['Dog bones','Clouds','Songs'],'🐱','More examples help it learn.'),
+ sq('Good way to use AI for homework?','Ask it to explain, then do it yourself',['Copy its answer','Let it write everything','Never think'],'📒','AI should help you learn, not do the work.'),
+ sq('What we type or say to ask an AI is called a ___','Prompt',['Pillow','Planet','Puzzle'],'✍️','A prompt is our question or instruction to AI.'),
+ sq('Who should be the boss when using AI?','You',['The AI','Nobody','The phone'],'🧠','You think and decide; AI only helps.'),
+ sq('What helps AI give a better answer?','A clear question',['Shouting','Random typing','Closing the app'],'','Clear prompts get clear answers.'),
+ sq('Translation apps use AI to change ___','One language into another',['Water into ice','Day into night','Cats into dogs'],'🗣️','For example Hindi to English.'),
+ sq('Should you share your password with an AI?','No, never',['Yes','Only on Sundays'],'🔒','Passwords are secret — never share them.'),
+ sq('More good examples usually make an AI ___','Better',['Worse','Sleepy','Smaller'],'📈','Like practice makes you better!'),
+ sq('AI stands for ___','Artificial Intelligence',['Amazing Ice-cream','Animal Island','Apple Idea'],'🤖','Artificial = made by people, Intelligence = thinking.')];
+GEN.a={1:AIQ,3:AIQ};
+let stI=0;function stShow(){const s=STORY[stI];$('#stPic').textContent=s[0];$('#stTxt').textContent=s[1];$('#stHi').textContent=s[2];$('#stNext').textContent=stI===STORY.length-1?'Finish':'Next';$('#stPrev').disabled=stI===0}
+$('#stNext').onclick=()=>{if(stI<STORY.length-1){stI++;stShow()}else{P(S.cur,'a').stars+=1;save();renderHome();show('home')}};$('#stPrev').onclick=()=>{if(stI>0){stI--;stShow()}};
+function aiView(v,title){$('#sheet').classList.add('hide');show('ailab');$('#aTitle').textContent=title;for(const [id,n] of [['aStory','story'],['aTrain','train'],['aMaker','maker']])$('#'+id).classList.toggle('hide',n!==v);
+  if(v==='story'){stI=0;stShow()}if(v==='train')trInit();if(v==='maker')prInit()}
+$('#aQuit').onclick=()=>{renderHome();show('home')};
+document.querySelectorAll('[data-ai]').forEach(b=>b.addEventListener('click',()=>aiView(b.dataset.ai,b.dataset.t)));
+/* train the robot: nearest-neighbour on 20x20 pictures */
+const TP=[['Circle','Line'],['Smile','Sad face'],['Sun','Star'],['House','Tree'],['Letter A','Letter B']];let tpI=0,EX={A:[],B:[]};const tctx={};
+['cA','cB','cT'].forEach(id=>{tctx[id]=painter($('#'+id),()=>({col:'#111',sz:9,er:false,mir:false}))});
+document.querySelectorAll('[data-clr]').forEach(b=>b.onclick=()=>{const c=$('#'+b.dataset.clr);c.getContext('2d').clearRect(0,0,c.width,c.height);if(b.dataset.clr==='cT')$('#robot').textContent='Draw here, then tap Guess'});
+function vec(c){const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2)if(d[(y*w+x)*4+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0)return null;const s=Math.max(x1-x0,y1-y0)+12,cx=(x0+x1)/2,cy=(y0+y1)/2,t=document.createElement('canvas');t.width=t.height=20;const tc=t.getContext('2d');tc.filter='blur(0.6px)';tc.drawImage(c,cx-s/2,cy-s/2,s,s,0,0,20,20);
+  const a=tc.getImageData(0,0,20,20).data,v=[];for(let i=3;i<a.length;i+=4)v.push(a[i]/255);return{v,thumb:c.toDataURL('image/png')}}
+const dist=(a,b)=>{let s=0;for(let i=0;i<a.length;i++){const d=a[i]-b[i];s+=d*d}return Math.sqrt(s)};
+function trInit(){$('#trPairs').innerHTML=TP.map((p,i)=>`<button class="tb ${i===tpI?'on':''}" data-tp="${i}">${p[0]} / ${p[1]}</button>`).join('');$('#tA').textContent=TP[tpI][0];$('#tB').textContent=TP[tpI][1];$('#addA').textContent='Add '+TP[tpI][0];$('#addB').textContent='Add '+TP[tpI][1];exShow()}
+function exShow(){for(const k of['A','B'])$('#ex'+k).innerHTML=EX[k].map(e=>`<img src="${e.thumb}" alt="">`).join('')+(EX[k].length?'':'<small class="sub">no examples yet</small>')}
+$('#trPairs').addEventListener('click',e=>{const b=e.target.closest('[data-tp]');if(!b)return;tpI=+b.dataset.tp;EX={A:[],B:[]};for(const id of['cA','cB','cT'])$('#'+id).getContext('2d').clearRect(0,0,280,280);$('#robot').textContent='New shapes! Teach me again.';trInit()});
+for(const k of['A','B'])$('#add'+k).onclick=()=>{const c=$('#c'+k),v=vec(c);if(!v){$('#robot').textContent='Draw something first!';return}EX[k].push(v);c.getContext('2d').clearRect(0,0,c.width,c.height);exShow();beep(1)};
+$('#guess').onclick=()=>{const v=vec($('#cT'));if(!v){$('#robot').textContent='Draw something to test me!';return}if(EX.A.length<2||EX.B.length<2){$('#robot').textContent='Teach me at least 2 of each first!';return}
+  const best=k=>Math.min(...EX[k].map(e=>dist(e.v,v.v))),a=best('A'),b=best('B'),win=a<=b?'A':'B',conf=Math.round(Math.max(a,b)/(a+b)*100);
+  $('#robot').innerHTML=`I think it is a <b>${esc(TP[tpI][win==='A'?0:1])}</b>!<br><small class="sub">I am ${conf}% sure</small><div class="btns"><button class="tb" id="rY">Right!</button><button class="tb" id="rN">Wrong — teach me</button></div>`;
+  $('#rY').onclick=()=>{beep(1);P(S.cur,'a').att++;P(S.cur,'a').cor++;save();$('#robot').textContent='Yay! I learned well from your examples.'};
+  $('#rN').onclick=()=>{const other=win==='A'?'B':'A';EX[other].push(v);exShow();P(S.cur,'a').att++;save();$('#cT').getContext('2d').clearRect(0,0,280,280);$('#robot').textContent=`Thanks! I added it as a ${TP[tpI][other==='A'?0:1]} example. Try again!`}};
+/* story maker */
+const PR=[['Hero',['a brave little girl','a funny robot','a baby elephant','a clever monkey','a shy dragon']],['Place',['in a jungle','on the Moon','at school','under the sea','in a busy market']],['Problem',['lost her kite','found a magic pencil','wanted to fly','made a new friend','had to save a festival']],['Style',['funny','exciting','gentle bedtime','full of rhymes']]];let PS=[0,0,0,0];
+function prText(){const k=kid();return `Write a short ${PR[3][1][PS[3]]} story for a ${k.cls+5}-year-old about ${PR[0][1][PS[0]]} ${PR[1][1][PS[1]]} who ${PR[2][1][PS[2]]}. Use simple English and 6 to 8 short sentences.`}
+function prInit(){$('#prs').innerHTML=PR.map((r,i)=>`<div class="pr"><b>${r[0]}</b><div>${r[1].map((o,j)=>`<button data-r="${i}" data-o="${j}" class="${PS[i]===j?'on':''}">${o}</button>`).join('')}</div></div>`).join('');$('#prTxt').textContent='Prompt: '+prText();
+  $('#prGo').classList.toggle('hide',!sampleFn);$('#prMsg').textContent=sampleFn?'':'AI is not set up yet (Parents → AI settings) — but you can still read your prompt and see how it changes!'}
+$('#prs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;PS[+b.dataset.r]=+b.dataset.o;prInit()});
+$('#prGo').onclick=async()=>{const b=$('#prGo');b.disabled=true;$('#prMsg').textContent='AI is writing…';$('#prOut').classList.remove('hide');$('#prOut').textContent='';
+  try{const r=await askClaude(prText()+' Keep it kind and safe for children. Give it a title on the first line. No markdown.',{onText:x=>{$('#prOut').textContent=x.text}});$('#prOut').textContent=r.text;$('#prMsg').textContent='Now change one word in your prompt and ask again — see how the story changes!';$('#prDraw').classList.remove('hide');P(S.cur,'a').stars+=1;save()}
+  catch(e){$('#prMsg').textContent=aiErr(e)}b.disabled=false};
+$('#prDraw').onclick=()=>{openDraw();$('#dIdea').textContent=`Draw: ${PR[0][1][PS[0]]} ${PR[1][1][PS[1]]}`};
+
+/* ---------- SETTINGS + BACKUP ---------- */
+function aiForm(){$('#aiProv').value=AIS.prov;$('#aiKey').value=AIS.key;$('#aiModel').value=AIS.model;$('#aiModel').placeholder='Model (default: '+DEFM[$('#aiProv').value]+')';$('#aiSt').textContent=AIS.key?'AI is ON ('+(AIS.prov==='gemini'?'Gemini':'Claude')+')':'AI is OFF — no key saved.'}
+$('#aiProv').onchange=()=>{$('#aiModel').placeholder='Model (default: '+DEFM[$('#aiProv').value]+')'};
+function aiRead(){return{prov:$('#aiProv').value,key:$('#aiKey').value.trim(),model:$('#aiModel').value.trim()}}
+$('#aiSave').onclick=()=>{AIS=aiRead();try{localStorage.setItem(AIK,JSON.stringify(AIS))}catch(e){}refreshAI();aiForm()};
+$('#aiTest').onclick=async()=>{const old=AIS,oldF=sampleFn;AIS=aiRead();sampleFn=aiCall;$('#aiSt').textContent='Testing…';try{const r=await aiCall('Reply with just: OK, AI is working!');$('#aiSt').textContent='✓ '+r.text.trim().slice(0,60)+' — अब Save दबाएँ।'}catch(e){$('#aiSt').textContent='✗ '+aiErr(e)}AIS=old;sampleFn=oldF};
+$('#toParent').addEventListener('click',aiForm);
+$('#bkOut').onclick=()=>{const d={app:'champs-lab',v:1,date:new Date().toLocaleDateString('en-IN'),state:S,gallery:gLoad()};saveFile('champs-lab-backup.json',new Blob([JSON.stringify(d)],{type:'application/json'}),$('#bkMsg'))};
+$('#bkIn').onclick=()=>$('#bkFile').click();
+$('#bkFile').onchange=async()=>{const f=$('#bkFile').files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='champs-lab'||!d.state||!d.state.kids)throw 0;S=d.state;save();try{localStorage.setItem(GKEY,JSON.stringify(d.gallery||[]))}catch(e){}$('#bkMsg').textContent='Backup restored ('+(d.date||'')+').';renderParent()}catch(e){$('#bkMsg').textContent='यह Champs Lab की backup file नहीं है।'}$('#bkFile').value=''};
+refreshAI();
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+renderHome();
+}
+</script>
+
+</body>
+</html>
