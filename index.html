@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Champs Lab</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LaPYEnqr3pMgvoNdEHGMmsBVyxc6aQDqNj+vTCCXOrM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mCo++e5SbJbVkXZk64E5Ju3HPdETkgR9f5Ucz9Sc/3E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="app-version" content="2.4.1">
+<meta name="app-version" content="2.6.0">
 <meta name="theme-color" content="#0f8f8c">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -69,7 +69,7 @@ h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
 .note{font-size:13px;color:var(--soft);margin-top:14px;text-align:center}
 </style>
 <section id="home">
-  <div class="top"><h1>Champs <b>Lab</b></h1><span class="tr2"><button class="pbtn" data-vt></button><button class="pbtn" id="toParent">Parents</button></span></div>
+  <div class="top"><h1>Champs <b>Lab</b></h1><span class="tr2"><button class="pbtn" data-vt></button><button class="pbtn pico" id="toParent" aria-label="Parents" title="Parents"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></span></div>
   <div class="nb off hide" id="net" role="status">No internet. Everything except AI works.</div>
   <div class="nb hide" id="recB" role="status"><span id="recT"></span><button class="tb" id="recX">OK</button></div>
   <div class="nb hide" id="runB" role="status"><span id="runT"></span><span class="nbb"><button class="tb" id="runX">No</button><button class="tb on" id="runGo">Continue</button></span></div>
@@ -83,7 +83,7 @@ h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
   </div>
   <div class="worlds">
     <button class="world wt" data-s="t"><span><h2>Tables</h2><small id="pt">Times tables</small></span><span class="g">7×8</span></button>
-    <button class="world wt wv von" data-s="v"><span><h2>Listen &amp; speak</h2><small>Words, tables and talking quiz</small></span><span class="g">🔊</span></button>
+    <button class="world wt wv von" data-s="v"><span><h2>Listen &amp; speak</h2><small>Speak English, words and tables</small></span><span class="g">🔊</span></button>
     <button class="world wm" data-s="m"><span class="g">1+2</span><span><h2>Maths</h2><small id="pm">Numbers &amp; sums</small></span></button>
     <button class="world wl" data-s="l"><span class="g">●▲?</span><span><h2>Logic</h2><small id="pl">Patterns &amp; puzzles</small></span></button>
     <button class="world we" data-s="e"><span class="g">Aa</span><span><h2>English</h2><small id="pe">Words &amp; grammar</small></span></button>
@@ -112,6 +112,7 @@ h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
 <div class="sheet hide" id="sheet"><div class="sh" role="dialog" aria-modal="true" aria-labelledby="shT">
   <h2 id="shT">Maths</h2><div class="stp" id="shLv"></div>
   <div id="tPick" class="hide"><div class="tsel" id="tSel"></div><div class="tchart" id="tChart"></div></div>
+  <button class="go lnGo hide" id="goL" style="background:var(--t)"><span id="goLt">Learn first · Lessons</span><small id="goLn"></small></button>
   <button class="go" id="goQ">Play · 10 questions</button>
   <div class="modes">
     <button class="alt" id="goS">Speed run<small>60 seconds</small></button>
@@ -199,6 +200,30 @@ h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
 .end h2{font-size:42px;margin:6px 0}.end p{font-size:19px;color:var(--soft);margin:4px 0 20px}
 .end .row{display:grid;gap:12px;max-width:420px;margin:0 auto}
 </style>
+<section id="lesson" class="hide">
+  <div class="gh"><button class="x" id="lnX" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="prog"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson progress"><i id="lnBar"></i></div></div><button class="x vs" data-vt></button></div>
+  <div id="lnBody"></div>
+</section>
+
+<style>
+.spS{font-size:clamp(22px,6vw,30px);font-weight:800;line-height:1.25;margin:6px 0;overflow-wrap:anywhere}.spA{font-weight:700}.spP{font-size:28px;line-height:1}
+.pico{display:inline-grid;place-items:center;padding:0;min-width:48px}.pico svg{display:block}
+.lnGo small{display:block;font-size:14px;font-weight:600;opacity:.92;margin-top:2px}
+.lnHead{text-align:center;margin:4px 0 12px}.lnHead h2{margin:8px 0 2px}.lnHead p{margin:0;color:var(--soft)}
+.lnList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lnT{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 8px;min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;box-shadow:0 4px 0 var(--line)}
+.lnT b{font-size:17px}.lnT small{font-size:14px;color:var(--soft)}.lnT i{font-style:normal;font-size:13px;font-weight:800;min-height:16px}
+.lnT.done{border-color:var(--ok)}.lnT.done i{color:var(--okt)}.lnT.next{border-color:var(--gold);outline:3px solid var(--gold)}.lnT.next i{color:var(--goldt)}
+.lnStep{font-size:14px;font-weight:700;color:var(--soft)}
+.lnPic{font-size:clamp(28px,8vw,46px);line-height:1.3;margin:14px 0 6px;white-space:pre-line;overflow-wrap:anywhere;font-weight:800}
+.lnTi{font-size:clamp(21px,5.5vw,27px);margin:6px 0;outline:none}
+.lnEn{font-size:clamp(18px,4.6vw,21px);line-height:1.35;margin:6px 0}
+.lnHi{font-size:17px;line-height:1.45;color:var(--soft);margin:8px 0 4px}
+.lnNav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.lnNav .go{margin-top:0}
+.lnAll{width:100%;margin-top:10px;border-color:var(--line)}
+.lnLk{width:100%;margin-top:8px}
+</style>
+
 <section id="end" class="hide end">
   <div class="st" id="eSt" role="img"></div><h2 id="eT">Great job!</h2><p id="eP"></p>
   <div class="row"><button class="go" id="eFix" style="background:var(--t)">Fix my mistakes</button><button class="go" id="again">Play again</button><button class="alt" id="eHome">Home</button></div>
@@ -217,6 +242,7 @@ h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
 <section id="voice" class="hide" style="--c:#6b3fe0">
   <div class="gh"><button class="x" id="vQuit" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="vT" style="flex:1;font-size:28px">Listen &amp; speak</h2></div>
   <div id="vMenu"><div class="modes">
+      <button class="alt" data-vm="spk" style="grid-column:1/-1">Speak English<small>Everyday sentences, then talk with me</small></button>
       <button class="alt" data-vm="listen">Listen &amp; choose<small>Hear a word, find it</small></button>
       <button class="alt" data-vm="word">Say the word<small>Hear it, then say it</small></button>
       <button class="alt" data-vm="tab" style="grid-column:1/-1">Say tables<small>English or Hindi, line by line</small></button></div>
@@ -228,6 +254,7 @@ h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
     <div class="btns"><button class="alt" data-wd="prev">Back</button><button class="alt" data-wd="next">Next word</button></div><p class="msg" id="wdN"></p></div>
   <div id="vTab" class="hide"><div class="frm"><label>Table<select id="tbN"></select></label><label>Language<select id="tbL"><option value="en">English</option><option value="hi">हिंदी</option></select></label></div>
     <label class="chk"><input type="checkbox" id="tbG" checked> Wait for me to repeat</label><button class="go" id="tbGo" style="width:100%;background:#6b3fe0;margin-bottom:14px;position:sticky;top:8px;z-index:2">Start</button><div id="tbR"></div></div>
+  <div id="vSpk" class="hide"></div>
 </section>
 
 <section id="rest" class="hide"><div class="story" style="margin-top:8vh"><div class="pic" id="rsP"></div><h2 id="rsT" style="font-size:32px"></h2><small id="rsS" style="font-size:17px"></small></div>
@@ -720,6 +747,263 @@ TB.push(
 {c:'t.rule',k:'u',lo:5,hi:8,f:e=>{const d=ruleN(e);let p,g,b;do{p=R(10,99);const D=[0,1,2,3,4,5,6,7,8,9];g=D.filter(x=>(p*10+x)%d===0);b=D.filter(x=>(p*10+x)%d)}while(!g.length||b.length<3);const x=pick(g);return mk(`Which last digit makes ${p}_ divisible by ${d}?`,x,shuf(b).slice(0,3),{ctx:1,why:divWhy(p*10+x,d),hi:divHi(p*10+x,d)})}}
 );
 const GEN={t:TB,m:M,l:L,e:E,s:SCI},HASU=new Set([...TB,...M,...E].filter(e=>e.k==='u').map(e=>e.c));
+/* ---------- LESSONS (learn first, then practise) ----------
+   One short lesson for every topic. s = Class 1–2, b = Class 3–5, a = everyone.
+   A card is [picture, title, English, Hindi]. After the cards: one try, then 10 questions on the same topic. */
+const LES={
+'m.count':{a:[
+ ["🍎🍎🍎","Count one by one","Touch each thing with your finger and say one number: 1, 2, 3. The last number you say tells how many.","हर चीज़ पर उँगली रखो और एक गिनती बोलो: 1, 2, 3। जो आख़िरी गिनती बोली, उतनी चीज़ें हैं।"],
+ ["⭐⭐⭐⭐⭐","Do not count twice","Count each thing only once. Do not skip any. Go from left to right in a line.","हर चीज़ एक ही बार गिनो, कोई छूटे नहीं। बाएँ से दाएँ, एक लाइन में गिनो।"],
+ ["🐟🐟🐟🐟🐟🐟","Let us count","1, 2, 3, 4, 5, 6. There are 6 fish.","1, 2, 3, 4, 5, 6। कुल 6 मछलियाँ हैं।"]]},
+'m.add':{
+ s:[["🍎🍎 + 🍎🍎🍎","+ means put together","Adding means putting things together. 2 apples and 3 more apples.","जोड़ना (+) मतलब चीज़ें मिलाना। 2 सेब और 3 सेब और।"],
+  ["🍎🍎🍎🍎🍎","Count them all","Now count all of them: 1, 2, 3, 4, 5. So 2 + 3 = 5.","अब सबको मिलाकर गिनो: 1, 2, 3, 4, 5। तो 2 + 3 = 5।"],
+  ["4 → 5, 6, 7","Count on","Keep the big number in your head and count on. 4 + 3: say 4, then 5, 6, 7. Answer 7.","बड़ी संख्या मन में रखो और आगे गिनो। 4 + 3: 4 बोलो, फिर 5, 6, 7। जवाब 7।"]],
+ b:[["  36\n+ 27","Ones first","Write the numbers one below the other. Add the ones first: 6 + 7 = 13.","संख्याएँ एक के नीचे एक लिखो। पहले इकाई (ones) जोड़ो: 6 + 7 = 13।"],
+  ["13 → 3, carry 1","Carry to tens","13 is 1 ten and 3 ones. Write 3, and carry 1 to the tens.","13 में 1 दहाई और 3 इकाई है। 3 लिखो, और 1 हासिल दहाई में ले जाओ।"],
+  ["3 + 2 + 1 = 6 → 63","Then the tens","Tens: 3 + 2 + 1 (carry) = 6. So 36 + 27 = 63. Big numbers work the same way: ones, tens, hundreds.","दहाई: 3 + 2 + 1 (हासिल) = 6। तो 36 + 27 = 63। बड़ी संख्या में भी ऐसे ही: इकाई, दहाई, सैकड़ा।"]]},
+'m.sub':{
+ s:[["🍪🍪🍪🍪🍪","− means take away","Subtracting means taking away. You have 5 cookies.","घटाना (−) मतलब कुछ निकाल लेना। तुम्हारे पास 5 बिस्किट हैं।"],
+  ["🍪🍪🍪 ❌❌","How many are left?","You eat 2. Count what is left: 3. So 5 − 2 = 3.","तुमने 2 खा लिए। बचे हुए गिनो: 3। तो 5 − 2 = 3।"],
+  ["7 → 6, 5, 4","Count back","7 − 3: start at 7 and count back 3 steps: 6, 5, 4. Answer 4.","7 − 3: 7 से पीछे 3 कदम गिनो: 6, 5, 4। जवाब 4।"]],
+ b:[["  52\n− 18","Ones first","Write the big number on top. Ones: 2 − 8? 2 is smaller, so we borrow.","बड़ी संख्या ऊपर लिखो। इकाई: 2 − 8? 2 छोटा है, इसलिए उधार लेंगे।"],
+  ["5 tens → 4 tens, 2 → 12","Borrow one ten","Take 1 ten from 5 tens. Now there are 4 tens, and 2 ones become 12. 12 − 8 = 4.","5 दहाई में से 1 दहाई उधार लो। अब 4 दहाई बचीं, और 2 इकाई बन गईं 12। 12 − 8 = 4।"],
+  ["4 − 1 = 3 → 34","Then tens, then check","Tens: 4 − 1 = 3. Answer 34. Check: 34 + 18 = 52. Yes!","दहाई: 4 − 1 = 3। जवाब 34। जाँचो: 34 + 18 = 52। सही!"]]},
+'m.cmp':{
+ s:[["🐘 7   🐭 3","Big and small","7 is more than 3. 7 is the bigger number. 3 is the smaller number.","7, 3 से ज़्यादा है। 7 बड़ी संख्या है, 3 छोटी।"],
+  ["1 2 3 4 5 6 7 8 9","Later means bigger","When we count, the number that comes later is bigger. 8 comes after 5, so 8 is bigger.","गिनती में जो संख्या बाद में आती है, वह बड़ी होती है। 8, 5 के बाद आता है, तो 8 बड़ा है।"],
+  ["2, 5, 6, 9","Biggest and smallest","Put them in order: 2, 5, 6, 9. Smallest is 2. Biggest is 9.","इन्हें क्रम में रखो: 2, 5, 6, 9। सबसे छोटी 2, सबसे बड़ी 9।"]],
+ b:[["348   97","More digits = bigger","A number with more digits is bigger. 348 has 3 digits, 97 has 2. So 348 is bigger.","जिस संख्या में ज़्यादा अंक हों, वह बड़ी। 348 में 3 अंक, 97 में 2। तो 348 बड़ी है।"],
+  ["472   458","Same digits? Look left","Same number of digits: compare from the left. 4 = 4, then 7 > 5. So 472 is bigger.","अंक बराबर हों तो बाएँ से मिलाओ। 4 = 4, फिर 7 > 5। तो 472 बड़ी है।"],
+  ["> bigger   < smaller","The signs","The open mouth eats the bigger number: 9 > 4 and 4 < 9.","खुला मुँह बड़ी संख्या की तरफ़ होता है: 9 > 4 और 4 < 9।"]]},
+'m.order':{
+ s:[["4 ➜ 5 ➜ 6","After","The number after is 1 more. After 5 comes 6.","बाद वाली संख्या 1 ज़्यादा होती है। 5 के बाद 6 आता है।"],
+  ["4 ⬅ 5","Before","The number before is 1 less. Before 5 comes 4.","पहले वाली संख्या 1 कम होती है। 5 से पहले 4 आता है।"],
+  ["8, 9, 10","Between","9 comes between 8 and 10.","9, 8 और 10 के बीच में आता है।"]],
+ b:[["399 ➜ 400","After = add 1","After 399 comes 400. After 129 comes 130.","399 के बाद 400 आता है। 129 के बाद 130।"],
+  ["500 ⬅ 499","Before = take 1","Before 500 comes 499. Before 610 comes 609.","500 से पहले 499 आता है। 610 से पहले 609।"],
+  ["815, 816, 817","Check in a line","Say the three numbers in a line. If they go up by 1, you are right.","तीनों संख्याएँ एक लाइन में बोलो। 1-1 बढ़ें तो जवाब सही है।"]]},
+'m.skip':{
+ s:[["2, 4, 6, 8","Jump by 2","Skip counting means jumping. Jump by 2: 2, 4, 6, 8, 10.","छोड़कर गिनना मतलब छलांग लगाना। 2-2 की छलांग: 2, 4, 6, 8, 10।"],
+  ["5, 10, 15, 20","Jump by 5 and 10","By 5: 5, 10, 15, 20. By 10: 10, 20, 30, 40.","5-5 करके: 5, 10, 15, 20। 10-10 करके: 10, 20, 30, 40।"],
+  ["12, 14, ?, 18","Find the jump","Look at two numbers next to each other. 12 to 14 is a jump of 2. So after 14 comes 16.","पास वाली दो संख्याएँ देखो। 12 से 14 मतलब 2 की छलांग। तो 14 के बाद 16।"]],
+ b:[["25, 50, 75, 100","Bigger jumps","Jump by 25: 25, 50, 75, 100. Jump by 100: 100, 200, 300.","25 की छलांग: 25, 50, 75, 100। 100 की छलांग: 100, 200, 300।"],
+  ["100, ?, 150","Find the gap","Find the gap between two numbers you know. Then add the gap again and again.","जानी हुई दो संख्याओं का अंतर निकालो। फिर वही अंतर बार-बार जोड़ो।"],
+  ["90, 80, 70, ?","Going down","Some lines go down. 90, 80, 70: take away 10 each time. Next is 60.","कुछ लाइनें घटती हैं। 90, 80, 70: हर बार 10 कम। अगली 60।"]]},
+'m.place':{
+ s:[["🔟 + ••••","Tens and ones","10 ones make 1 ten. 14 is 1 ten and 4 ones.","10 इकाई मिलकर 1 दहाई बनती है। 14 में 1 दहाई और 4 इकाई हैं।"],
+  ["3 tens = 30","Tens are big","3 tens means three groups of ten = 30. 3 tens and 5 ones = 35.","3 दहाई मतलब दस-दस के 3 बंडल = 30। 3 दहाई और 5 इकाई = 35।"],
+  ["4 | 7  → 47","Which digit is which","In 47, the 4 is in the tens place (40). The 7 is in the ones place (7).","47 में 4 दहाई की जगह पर है (40), और 7 इकाई की जगह पर (7)।"]],
+ b:[["H | T | O\n7 | 8 | 1","Places","From the right: ones, tens, hundreds, thousands. In 781: 7 hundreds, 8 tens, 1 one.","दाएँ से: इकाई, दहाई, सैकड़ा, हज़ार। 781 में: 7 सैकड़े, 8 दहाई, 1 इकाई।"],
+  ["7 → 700","Place value","Place value is what a digit is worth in its place. The 7 in 781 is worth 700.","स्थानीय मान = अंक अपनी जगह पर कितने का है। 781 में 7 की कीमत 700 है।"],
+  ["681 = 600 + 80 + 1","Break it up","Any number can be broken into its places: 681 = 600 + 80 + 1.","हर संख्या को उसकी जगहों में तोड़ सकते हैं: 681 = 600 + 80 + 1।"]]},
+'m.mul':{b:[
+ ["🍬🍬🍬  🍬🍬🍬","× means equal groups","2 groups of 3 sweets. 3 + 3 = 6. We write 2 × 3 = 6.","गुणा (×) मतलब बराबर-बराबर के समूह। 3-3 मिठाई के 2 समूह: 3 + 3 = 6। लिखते हैं 2 × 3 = 6।"],
+ ["4 × 5 = 20","Use tables","Tables make it fast. 4 × 5: say the table of 5 four times: 5, 10, 15, 20.","पहाड़े से जल्दी होता है। 4 × 5: 5 का पहाड़ा 4 बार: 5, 10, 15, 20।"],
+ ["18 × 5 = 10×5 + 8×5","Break big numbers","18 × 5: 10 × 5 = 50 and 8 × 5 = 40. Add them: 90.","18 × 5: 10 × 5 = 50 और 8 × 5 = 40। दोनों जोड़ो: 90।"]]},
+'m.div':{b:[
+ ["🍪🍪🍪🍪🍪🍪 → 👦👧👦","÷ means share equally","6 cookies shared by 3 children. Each gets 2. 6 ÷ 3 = 2.","भाग (÷) मतलब बराबर बाँटना। 6 बिस्किट 3 बच्चों में: हर एक को 2। 6 ÷ 3 = 2।"],
+ ["3 × ? = 12","Think of the table","12 ÷ 3: which number times 3 makes 12? 3 × 4 = 12, so the answer is 4.","12 ÷ 3: 3 को किससे गुणा करें कि 12 बने? 3 × 4 = 12, तो जवाब 4।"],
+ ["4 × 3 = 12 ✓","Check with ×","Check your answer by multiplying back: 4 × 3 = 12. Correct!","जवाब को गुणा करके जाँचो: 4 × 3 = 12। सही!"]]},
+'m.money':{
+ s:[["₹1  ₹2  ₹5  ₹10","Coins and notes","We pay with rupees (₹). ₹5 is more than ₹2.","हम रुपये (₹) से पैसे देते हैं। ₹5, ₹2 से ज़्यादा है।"],
+  ["₹3 + ₹2 = ₹5","Total cost","To find the total, add the prices: a toffee ₹3 and a juice ₹2 = ₹5.","कुल कीमत के लिए दाम जोड़ो: टॉफ़ी ₹3 और जूस ₹2 = ₹5।"],
+  ["₹10 − ₹6 = ₹4","Money back","You give ₹10 for a ₹6 pencil. You get back ₹10 − ₹6 = ₹4.","₹6 की पेंसिल के लिए ₹10 दिए। वापस मिलेंगे ₹10 − ₹6 = ₹4।"]],
+ b:[["₹29 + ₹4 = ₹33","Total = add","Total cost: add all prices. ₹29 + ₹4 = ₹33.","कुल कीमत: सारे दाम जोड़ो। ₹29 + ₹4 = ₹33।"],
+  ["4 × ₹29 = ₹116","Many of the same","4 books at ₹29 each: 4 × ₹29 = ₹116.","एक जैसी 4 किताबें, हर एक ₹29: 4 × ₹29 = ₹116।"],
+  ["₹500 − ₹116 = ₹384","Change","Change = money given − cost. ₹500 − ₹116 = ₹384.","बाकी पैसे = दिए गए पैसे − कीमत। ₹500 − ₹116 = ₹384।"]]},
+'m.word':{
+ s:[["🎈🎈🎈🎈 + 🎈🎈🎈","Read the story","Aman has 4 balloons and gets 3 more. 'More' tells us to add.","अमन के पास 4 गुब्बारे हैं, 3 और मिले। 'और मिले' मतलब जोड़ो।"],
+  ["4 + 3 = 7","Make the sum","4 + 3 = 7. Aman has 7 balloons now.","4 + 3 = 7। अब अमन के पास 7 गुब्बारे हैं।"],
+  ["more ➕   left ➖","Clue words","Words like 'more', 'in all', 'together' mean add. Words like 'left', 'gave away', 'ate' mean subtract.","'और', 'कुल', 'मिलाकर' मतलब जोड़ो। 'बचे', 'दे दिए', 'खा लिए' मतलब घटाओ।"]],
+ b:[["📖 ➜ ✏️","Read twice","Read the question two times. Find what is given and what is asked.","सवाल दो बार पढ़ो। क्या दिया है और क्या पूछा है, ढूँढो।"],
+  ["rows of, each ➜ ×   shared ➜ ÷","Pick the operation","'2 rows of 8' or '8 in each' means multiply. 'Shared equally' means divide. 'Left' means subtract.","'8 की 2 लाइनें' या 'हर एक में 8' मतलब गुणा। 'बराबर बाँटा' मतलब भाग। 'बचे' मतलब घटाओ।"],
+  ["13 × 10 = 130, 130 − 104 = 26","Two steps","Some stories need two steps. 13 packets of 10 = 130 pencils. Gives away 104: 130 − 104 = 26 left.","कुछ सवालों में दो कदम होते हैं। 10-10 के 13 पैकेट = 130 पेंसिल। 104 दे दीं: 130 − 104 = 26 बचीं।"]]},
+'m.frac':{b:[
+ ["🍕 ½","Half","Half means 2 equal parts. Half of 8 is 8 ÷ 2 = 4.","आधा मतलब 2 बराबर हिस्से। 8 का आधा = 8 ÷ 2 = 4।"],
+ ["🍕 ¼","Quarter","A quarter means 4 equal parts. One quarter of 20 is 20 ÷ 4 = 5.","चौथाई मतलब 4 बराबर हिस्से। 20 का एक चौथाई = 20 ÷ 4 = 5।"],
+ ["⅔ of 51","More than one part","Two thirds of 51: one third is 51 ÷ 3 = 17. Two thirds is 17 × 2 = 34.","51 का दो-तिहाई: एक-तिहाई = 51 ÷ 3 = 17। दो-तिहाई = 17 × 2 = 34।"]]},
+'m.time':{b:[
+ ["🕒 3:00","Hours and minutes","1 hour = 60 minutes. 3:00 means 3 o'clock. 3:30 means half past 3.","1 घंटा = 60 मिनट। 3:00 मतलब 3 बजे। 3:30 मतलब साढ़े 3।"],
+ ["3:00 + 2 hours = 5:00","Add hours","After 2 hours, only the hour changes: 3:00 becomes 5:00.","2 घंटे बाद सिर्फ़ घंटा बदलता है: 3:00 से 5:00।"],
+ ["4:15 + 30 min = 4:45","Add minutes","Add the minutes: 15 + 30 = 45. So 4:45. If minutes reach 60, add 1 hour.","मिनट जोड़ो: 15 + 30 = 45। तो 4:45। मिनट 60 हो जाएँ तो 1 घंटा बढ़ा दो।"]]},
+'l.pat':{a:[
+ ["🔴 🔵 🔴 🔵","A pattern repeats","A pattern is a group that repeats again and again: red, blue, red, blue.","पैटर्न मतलब कुछ चीज़ों का समूह जो बार-बार दोहराया जाए: लाल, नीला, लाल, नीला।"],
+ ["▲ ▲ ■ | ▲ ▲ ■ | ?","Find the group","Find the part that repeats. Here it is ▲ ▲ ■. Draw a line after each group.","जो हिस्सा दोहराया जा रहा है उसे ढूँढो। यहाँ ▲ ▲ ■ है। हर समूह के बाद एक लाइन खींचो।"],
+ ["▲ ▲ ■ ▲ ▲ ■ ▲","What comes next","After the last ▲ comes another ▲, then ■. Say the pattern aloud to check.","आख़िरी ▲ के बाद फिर ▲ आएगा, फिर ■। पैटर्न ज़ोर से बोलकर जाँचो।"]]},
+'l.odd':{
+ s:[["🍎 🍌 🍇 🚗","One is different","Three things are of one kind. One is different. Fruits: apple, banana, grapes. The car is the odd one.","तीन चीज़ें एक तरह की हैं, एक अलग है। सेब, केला, अंगूर फल हैं। कार अलग है।"],
+  ["👕 👗 🧦 🍊","Find the group","Ask: what are most of them? Here most are clothes. The orange does not belong.","सोचो: ज़्यादातर चीज़ें क्या हैं? यहाँ ज़्यादातर कपड़े हैं। संतरा इनमें नहीं आता।"],
+  ["⚽ 🏀 🏐 🐵","Say the group","Balls, balls, balls, monkey. The monkey is the odd one out.","गेंद, गेंद, गेंद, बंदर। बंदर बेमेल है।"]],
+ b:[["10 · 58 · 70 · 29","Odd one in numbers","Numbers have groups too. 10, 58, 70 are even. 29 is odd, so 29 does not belong.","संख्याओं के भी समूह होते हैं। 10, 58, 70 सम (even) हैं। 29 विषम है, इसलिए बेमेल।"],
+  ["48 · 84 · 88 · 50","Check tables","Look for a table: 48, 84, 88 are in the table of 4. 50 is not.","पहाड़ा देखो: 48, 84, 88 चार के पहाड़े में हैं। 50 नहीं है।"],
+  ["even · table · group","Try ideas","Try ideas one by one: even or odd? Same table? Same kind of thing?","एक-एक करके सोचो: सम या विषम? एक ही पहाड़ा? एक ही तरह की चीज़?"]]},
+'l.series':{
+ s:[["9, 11, 13, 15, ?","Find the jump","Look at how each number changes. 9 to 11 is +2. 11 to 13 is +2.","देखो हर संख्या कैसे बदल रही है। 9 से 11 = +2। 11 से 13 = +2।"],
+  ["15 + 2 = 17","Keep the jump","The jump stays the same. 15 + 2 = 17.","छलांग वही रहती है। 15 + 2 = 17।"],
+  ["20, 18, 16, ?","It can go down","If numbers get smaller, take away. 20, 18, 16: −2 each time. Next 14.","संख्याएँ घटें तो घटाओ। 20, 18, 16: हर बार −2। अगली 14।"]],
+ b:[["27, 36, 45, 54","Same gap","Write the gap under each pair: +9, +9, +9. Next is 54 + 9 = 63.","हर जोड़ी के नीचे अंतर लिखो: +9, +9, +9। अगली 54 + 9 = 63।"],
+  ["13, 17, 22, 28","Growing gap","Gaps: +4, +5, +6. The gap grows by 1. Next gap +7: 28 + 7 = 35.","अंतर: +4, +5, +6। अंतर 1-1 बढ़ रहा है। अगला +7: 28 + 7 = 35।"],
+  ["2, 4, 8, 16","Doubling","Some lines double: 2, 4, 8, 16. Next is 32.","कुछ लाइनें दुगनी होती हैं: 2, 4, 8, 16। अगली 32।"]]},
+'l.puz':{
+ s:[["🐦🐦🐦🐦🐦","Picture it","5 birds sit on a tree. Close your eyes and see them.","पेड़ पर 5 चिड़िया बैठी हैं। आँख बंद करके सोचो।"],
+  ["🐦🐦 ✈️✈️✈️","What happened?","3 fly away. Flying away means they are gone, so take away: 5 − 3 = 2.","3 उड़ गईं, यानी चली गईं। घटाओ: 5 − 3 = 2।"],
+  ["🤔 ➜ ✏️ ➜ ✅","Think, then check","Read slowly, draw it if you like, and then check your answer in the story.","धीरे पढ़ो, चाहो तो चित्र बनाओ, फिर कहानी में जवाब जाँचो।"]],
+ b:[["Ravi 12, sister 10","Step by step","Ravi is 12. His sister is 2 years younger: 12 − 2 = 10 now.","रवि 12 साल का है। बहन 2 साल छोटी: अभी 12 − 2 = 10।"],
+  ["10 + 2 = 12","Read to the end","The question asks her age in 2 years: 10 + 2 = 12. Read the last line carefully!","सवाल पूछता है 2 साल बाद: 10 + 2 = 12। आख़िरी लाइन ध्यान से पढ़ो!"],
+  ["🧍🧍🧍🙋🧍🧍🧍🧍","Draw a line","Asha is 4th from the front and 5th from the back. Draw it: 3 before her, 4 after her. 3 + 1 + 4 = 8.","आशा आगे से 4थी और पीछे से 5वीं। चित्र बनाओ: उससे पहले 3, बाद में 4। 3 + 1 + 4 = 8।"]]},
+'l.ana':{b:[
+ ["🐄 ➜ 🐮","Find the link","Cow is to calf: a calf is a baby cow. First find how the first two are linked.","गाय और बछड़ा: बछड़ा गाय का बच्चा है। पहले पहली जोड़ी का रिश्ता पहचानो।"],
+ ["🐕 ➜ 🐶","Use the same link","Dog is to ?: a baby dog is a puppy. So the answer is puppy.","कुत्ता और ?: कुत्ते का बच्चा पिल्ला (puppy)। तो जवाब puppy।"],
+ ["✏️ write · 🔪 cut","Kinds of links","Links can be baby, use, home, or place. Pen is used to write, knife is used to cut.","रिश्ते कई तरह के: बच्चा, काम, घर, जगह। पेन से लिखते हैं, चाकू से काटते हैं।"]]},
+'l.days':{
+ s:[["Mon Tue Wed Thu Fri Sat Sun","7 days","A week has 7 days: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday.","हफ़्ते में 7 दिन: सोमवार, मंगलवार, बुधवार, गुरुवार, शुक्रवार, शनिवार, रविवार।"],
+  ["Mon ➜ Tue","Tomorrow and yesterday","If today is Monday, tomorrow is Tuesday and yesterday was Sunday.","आज सोमवार है तो कल (आने वाला) मंगलवार और कल (बीता) रविवार था।"],
+  ["Mon ➜ Tue ➜ Wed","Count forward","After 2 days from Monday: count 2 steps: Tuesday, Wednesday.","सोमवार से 2 दिन बाद: 2 कदम गिनो: मंगलवार, बुधवार।"]],
+ b:[["Mon … Sun","Forward and back","After days: count forward. Days ago: count back. 5 days ago from Monday: Sun, Sat, Fri, Thu, Wed.","बाद में: आगे गिनो। पहले: पीछे गिनो। सोमवार से 5 दिन पहले: रवि, शनि, शुक्र, गुरु, बुध।"],
+  ["7 days = same day","Weeks repeat","After 7 days it is the same day again. Wednesday + 7 days = Wednesday.","7 दिन बाद वही दिन फिर आता है। बुधवार + 7 दिन = बुधवार।"],
+  ["11 = 7 + 4","Big numbers","Wednesday + 11 days: take away 7, count 4: Thursday, Friday, Saturday, Sunday.","बुधवार + 11 दिन: 7 हटाओ, 4 गिनो: गुरु, शुक्र, शनि, रविवार।"]]},
+'e.vocab':{a:[
+ ["🦁","Look and say","Look at the picture and say its name in English: lion.","चित्र देखो और उसका English नाम बोलो: lion (शेर)।"],
+ ["🌙 moon  ☀️ sun","Picture and word","Every picture has a word. Moon, sun, cake, duck. Say each word after me.","हर चित्र का एक शब्द होता है। Moon, sun, cake, duck। मेरे बाद बोलो।"],
+ ["🍌 = banana","Match the first sound","If you are not sure, think of the first sound: banana starts with b.","पक्का न हो तो पहली आवाज़ सोचो: banana की शुरुआत b से।"]]},
+'e.letter':{a:[
+ ["🍌 B-anana","First sound","Say the word slowly: b-a-na-na. The first sound is b. So it starts with B.","शब्द धीरे बोलो: b-a-na-na। पहली आवाज़ b है। तो पहला अक्षर B।"],
+ ["🚌 B   🥚 E","Try more","Bus starts with B. Egg starts with E. Apple starts with A.","Bus की शुरुआत B से, Egg की E से, Apple की A से।"],
+ ["A B C … Z","Know the letters","Say A to Z every day. Then you can find the first letter fast.","रोज़ A से Z बोलो। फिर पहला अक्षर जल्दी मिल जाएगा।"]]},
+'e.spell':{
+ s:[["🚗 c a _","Sound it out","Say the word slowly: c-a-r. The missing sound is r. So car.","शब्द धीरे बोलो: c-a-r। जो आवाज़ छूटी है वह r है। तो car।"],
+  ["🌳 _ r e e","Start sound","Tree starts with t-sound. t r e e.","Tree की शुरुआत t की आवाज़ से। t r e e।"],
+  ["👀 ✍️ 🔁","Look, write, check","Look at the word, cover it, write it, then check. Do this 3 times.","शब्द देखो, ढक दो, लिखो, फिर जाँचो। 3 बार करो।"]],
+ b:[["people","Look at each letter","Read every letter: p-e-o-p-l-e. People has o after the first e.","हर अक्षर पढ़ो: p-e-o-p-l-e। People में पहले e के बाद o है।"],
+  ["neighbour · different","Tricky words","Break big words into parts: neigh-bour, dif-fer-ent. Say each part.","बड़े शब्दों को हिस्सों में तोड़ो: neigh-bour, dif-fer-ent। हर हिस्सा बोलो।"],
+  ["✅ different  ❌ diffrent","Spot the wrong one","Read each choice slowly. A missing or extra letter makes it wrong.","हर विकल्प धीरे पढ़ो। एक अक्षर कम या ज़्यादा हो तो गलत।"]]},
+'e.rhyme':{a:[
+ ["🐱 cat — 🦇 bat","Same ending sound","Rhyming words sound the same at the end: cat, bat, hat, mat.","तुक वाले शब्दों के आख़िर की आवाज़ एक जैसी होती है: cat, bat, hat, mat।"],
+ ["☀️ sun — fun","Listen to the end","Sun and fun both end with -un. Sun and star do not rhyme.","Sun और fun दोनों -un पर ख़त्म होते हैं। Sun और star की तुक नहीं मिलती।"],
+ ["goat — boat — coat","Say them aloud","Say the words aloud. If the end sounds the same, they rhyme.","शब्द ज़ोर से बोलो। आख़िर की आवाज़ एक जैसी हो तो तुक मिलती है।"]]},
+'e.art':{
+ s:[["a e i o u","Vowels","A, E, I, O, U are vowels. Words that start with a vowel sound use 'an'.","A, E, I, O, U स्वर (vowels) हैं। जो शब्द स्वर की आवाज़ से शुरू हों, उनसे पहले 'an' लगता है।"],
+  ["an apple · an owl","an","an apple, an egg, an ant, an owl.","an apple, an egg, an ant, an owl।"],
+  ["a ball · a lion","a","Other words use 'a': a ball, a cat, a lion, a banana.","बाकी शब्दों से पहले 'a': a ball, a cat, a lion, a banana।"]],
+ b:[["an + vowel sound","Sound, not letter","We choose by the first sound we hear, not only the letter.","हम पहली सुनाई देने वाली आवाज़ से चुनते हैं, सिर्फ़ अक्षर से नहीं।"],
+  ["an hour","Silent h","In 'hour' the h is silent. It starts with an 'o' sound: an hour, an honest boy.","'hour' में h नहीं बोला जाता। शुरुआत 'o' की आवाज़ से: an hour, an honest boy।"],
+  ["a uniform · a useful book","'u' that sounds 'you'","Uniform starts with a 'you' sound, a consonant sound: a uniform, a useful book.","Uniform की शुरुआत 'यू' की आवाज़ से, जो व्यंजन जैसी है: a uniform, a useful book।"]]},
+'e.opp':{a:[
+ ["😀 happy ↔ 😢 sad","Opposites","Opposites mean the other end: happy and sad, big and small, hot and cold.","उल्टे शब्द मतलब बिलकुल उलटा अर्थ: happy-sad, big-small, hot-cold।"],
+ ["⬆️ up ↔ ⬇️ down","Pairs","Learn them in pairs: up-down, open-close, day-night, fast-slow.","जोड़ी में याद करो: up-down, open-close, day-night, fast-slow।"],
+ ["not happy = sad","Use 'not'","Ask: what is 'not happy'? It is sad. That is the opposite.","सोचो: 'not happy' क्या है? sad। यही उल्टा शब्द है।"]]},
+'e.plu':{
+ s:[["🐱 cat ➜ 🐱🐱 cats","Add s","For many, we often add s: cat-cats, pen-pens, ball-balls.","एक से ज़्यादा के लिए अक्सर s लगाते हैं: cat-cats, pen-pens, ball-balls।"],
+  ["box ➜ boxes","Add es","Words ending in x, s, ch, sh add es: box-boxes, bus-buses.","x, s, ch, sh पर ख़त्म होने वाले शब्दों में es: box-boxes, bus-buses।"],
+  ["baby ➜ babies","y ➜ ies","Some words end in y. Change y to ies: baby-babies, cherry-cherries.","कुछ शब्द y पर ख़त्म होते हैं। y हटाकर ies लगाओ: baby-babies, cherry-cherries।"],
+  ["one 🍎 · many 🍎🍎🍎","One and many","One apple, many apples. One cup, many cups.","एक apple, कई apples। एक cup, कई cups।"]],
+ b:[["baby ➜ babies","y ➜ ies","Consonant + y: change y to ies: baby-babies, city-cities.","व्यंजन के बाद y हो तो y हटाकर ies: baby-babies, city-cities।"],
+  ["leaf ➜ leaves","f ➜ ves","Many words with f change to ves: leaf-leaves, wolf-wolves, knife-knives.","f वाले कई शब्दों में ves: leaf-leaves, wolf-wolves, knife-knives।"],
+  ["child ➜ children","Special words","Some are special: child-children, man-men, mouse-mice, tooth-teeth.","कुछ ख़ास शब्द: child-children, man-men, mouse-mice, tooth-teeth।"]]},
+'e.past':{b:[
+ ["walk ➜ walked","Past means before","Past tense tells what already happened. Many words add ed: walk-walked, play-played.","Past tense बताता है जो हो चुका। कई शब्दों में ed लगता है: walk-walked, play-played।"],
+ ["Yesterday I …","Clue word","Words like 'yesterday' or 'last week' tell us to use the past.","'yesterday' या 'last week' जैसे शब्द बताते हैं कि past लगाना है।"],
+ ["sing ➜ sang · fly ➜ flew","Special words","Some change fully: sing-sang, go-went, eat-ate, fly-flew. Learn them like tables.","कुछ पूरे बदल जाते हैं: sing-sang, go-went, eat-ate, fly-flew। इन्हें पहाड़े की तरह याद करो।"]]},
+'e.verb':{
+ s:[["I am · He is · We are","am, is, are","I am. He is, she is, it is. We are, you are, they are.","I के साथ am। He, she, it के साथ is। We, you, they के साथ are।"],
+  ["🐱 is · 🐱🐱 are","One or many","One thing uses is: The cat is small. Many use are: The cats are small.","एक चीज़ के साथ is: The cat is small। कई के साथ are: The cats are small।"],
+  ["He has · I have","has and have","He, she, it use has. I, we, you, they use have.","He, she, it के साथ has। I, we, you, they के साथ have।"]],
+ b:[["is ➜ was · are ➜ were","Past forms","In the past, is becomes was and are becomes were. The boys were late yesterday.","बीते समय में is बनता है was, और are बनता है were। The boys were late yesterday।"],
+  ["Each of the girls has","Each = one","'Each' talks about one at a time, so it uses has or is: Each of the girls has a pencil.","'Each' एक-एक की बात करता है, इसलिए has या is: Each of the girls has a pencil।"],
+  ["Who? ➜ one or many?","Find the doer","Ask: who is doing it? One or many? Now or before? Then pick the word.","पूछो: काम कौन कर रहा है? एक या कई? अभी या पहले? फिर शब्द चुनो।"]]},
+'e.syn':{b:[
+ ["start = begin","Same meaning","Synonyms are words that mean the same: start and begin, big and large.","समानार्थी शब्दों का मतलब एक जैसा होता है: start और begin, big और large।"],
+ ["rich = wealthy","Put it in a sentence","Try the word in a sentence: 'He is rich' and 'He is wealthy' say the same thing.","शब्द को वाक्य में रखकर देखो: 'He is rich' और 'He is wealthy' एक ही बात है।"],
+ ["tired = exhausted","Not the opposite","Do not pick the opposite. Tired is not 'fresh'. Tired means exhausted.","उल्टा शब्द मत चुनो। Tired का मतलब 'fresh' नहीं, exhausted है।"]]},
+'s.animal':{
+ s:[["🐄 🥛","Animals help us","Cows, goats and buffaloes give us milk. Sheep give us wool.","गाय, बकरी और भैंस हमें दूध देती हैं। भेड़ से ऊन मिलती है।"],
+  ["🐟 💧 · 🐦 🪺","Where they live","Fish live in water. Birds live in nests. Lions live in forests.","मछली पानी में रहती है। चिड़िया घोंसले में। शेर जंगल में।"],
+  ["🦜 🪶 · 🐘","How they look","Birds have wings to fly. An elephant has a long trunk. A baby dog is a puppy.","चिड़िया के पंख होते हैं, वह उड़ती है। हाथी की लंबी सूँड होती है। कुत्ते का बच्चा puppy कहलाता है।"]],
+ b:[["🐄 herbivore · 🦁 carnivore · 🐻 omnivore","What they eat","Herbivores eat only plants (cow). Carnivores eat meat (lion). Omnivores eat both (bear).","Herbivore सिर्फ़ पौधे खाते हैं (गाय)। Carnivore मांस (शेर)। Omnivore दोनों (भालू)।"],
+  ["🐸 amphibian · 🐟 gills","How they live","A frog lives on land and in water: an amphibian. Fish breathe through gills.","मेंढक ज़मीन और पानी दोनों में रहता है: amphibian। मछली gills से साँस लेती है।"],
+  ["🐳 mammal · 🐜 6 legs · 🕷️ 8 legs","Groups","Mammals feed milk to babies; a whale is a mammal. Insects have 6 legs, spiders 8.","Mammal अपने बच्चों को दूध पिलाते हैं; व्हेल mammal है। कीड़ों के 6 पैर, मकड़ी के 8।"]]},
+'s.plant':{
+ s:[["🌳 roots · stem · leaves","Parts of a plant","A plant has roots, a stem, leaves, flowers and fruits. Roots are under the soil.","पौधे के हिस्से: जड़, तना, पत्तियाँ, फूल और फल। जड़ मिट्टी के अंदर होती है।"],
+  ["🌱 💧 ☀️","Plants are living","Plants grow, need water, air and sunlight. So they are living things.","पौधे बढ़ते हैं, उन्हें पानी, हवा और धूप चाहिए। इसलिए वे सजीव हैं।"],
+  ["🌸 ➜ 🍎 · 🌰 ➜ 🌱","Flowers and seeds","Flowers turn into fruits. Most plants grow from seeds.","फूल से फल बनता है। ज़्यादातर पौधे बीज से उगते हैं।"]],
+ b:[["🍃 food factory","Leaves make food","Plants make their food in their leaves. This is called photosynthesis.","पौधे अपना खाना पत्तियों में बनाते हैं। इसे photosynthesis कहते हैं।"],
+  ["☀️ + 💧 + CO₂","What they need","They use sunlight, water and carbon dioxide gas. They give out oxygen.","इसके लिए धूप, पानी और carbon dioxide गैस चाहिए। पौधे oxygen छोड़ते हैं।"],
+  ["💚 chlorophyll","Why leaves are green","The green colour in leaves is chlorophyll. It catches sunlight.","पत्तियों का हरा रंग chlorophyll से होता है। यह धूप को पकड़ता है।"]]},
+'s.body':{
+ s:[["👀 👂 👃 👅 ✋","Sense organs","We see with eyes, hear with ears, smell with the nose, taste with the tongue and touch with skin.","आँख से देखते हैं, कान से सुनते हैं, नाक से सूँघते हैं, जीभ से स्वाद लेते हैं, त्वचा से छूते हैं।"],
+  ["🌬️ 👃","We breathe air","We need air to breathe. Put your hand near your nose and feel it.","हमें साँस के लिए हवा चाहिए। नाक के पास हाथ रखकर महसूस करो।"],
+  ["❤️ 🦷","Inside and outside","The heart pumps blood. Front teeth cut food. The skull keeps the brain safe.","दिल खून पंप करता है। आगे के दाँत खाना काटते हैं। खोपड़ी (skull) दिमाग़ को बचाती है।"]],
+ b:[["🫁 lungs · ❤️ heart","Organs work","Lungs fill with air. The heart pumps blood. Kidneys clean blood and make urine.","फेफड़ों में हवा भरती है। दिल खून पंप करता है। गुर्दे (kidneys) खून साफ़ करके पेशाब बनाते हैं।"],
+  ["🦴 206 bones","Bones","An adult has 206 bones. The skull protects the brain.","बड़े इंसान के शरीर में 206 हड्डियाँ होती हैं। खोपड़ी दिमाग़ की रक्षा करती है।"],
+  ["🍽️ ➜ digestion","Food to energy","Breaking food into small parts in the stomach is digestion.","पेट में खाने को छोटे हिस्सों में तोड़ना digestion (पाचन) कहलाता है।"]]},
+'s.matter':{
+ s:[["🧊 cold · 🔥 hot","Hot and cold","Ice is cold. Fire is hot. Ice is frozen water.","बर्फ़ ठंडी है, आग गरम। बर्फ़ जमा हुआ पानी है।"],
+  ["🧊 ➜ 💧 ➜ ♨️","Water changes","Ice melts into water. Heated water turns into steam.","बर्फ़ पिघलकर पानी बनती है। पानी को गरम करो तो भाप बनती है।"],
+  ["🍃 floats · 🪨 sinks","Float or sink","Light things like a dry leaf float. Heavy things like a stone sink. A magnet pulls an iron nail.","सूखा पत्ता जैसी हल्की चीज़ें तैरती हैं, पत्थर डूबता है। चुंबक लोहे की कील को खींचता है।"]],
+ b:[["melting · freezing","Changes of state","Ice to water is melting. Water to ice is freezing.","बर्फ़ से पानी = melting। पानी से बर्फ़ = freezing।"],
+  ["evaporation · condensation","Water and vapour","Water to vapour is evaporation. Vapour back to water is condensation.","पानी से भाप = evaporation। भाप से वापस पानी = condensation।"],
+  ["🔌 copper · ⬇️ gravity","Forces and electricity","Electricity passes easily through copper. Gravity pulls things down to the Earth.","बिजली copper (तांबे) से आसानी से गुज़रती है। Gravity चीज़ों को धरती की ओर खींचती है।"]]},
+'s.earth':{
+ s:[["☀️ day · 🌙 night","Sun and Moon","The Sun gives us light in the day. The Moon seems to change its shape at night.","सूरज दिन में रोशनी देता है। चाँद रात में अपना आकार बदलता दिखता है।"],
+  ["🧣 winter · ☔ monsoon","Seasons","We wear woollen clothes in winter. The monsoon brings a lot of rain.","सर्दी में ऊनी कपड़े पहनते हैं। बरसात (monsoon) में ख़ूब बारिश होती है।"],
+  ["🌅 East · ☁️ rain","Sky facts","The Sun rises in the East. Rain falls from clouds. We live on planet Earth.","सूरज पूरब में उगता है। बारिश बादलों से आती है। हम धरती (Earth) पर रहते हैं।"]],
+ b:[["🌍 spins ➜ day & night","Day and night","The Earth spins once in 24 hours. That makes day and night.","धरती 24 घंटे में एक बार घूमती है। इससे दिन और रात होते हैं।"],
+  ["🌍 ➜ ☀️ 365 days","A year","The Earth goes around the Sun once in about 365 days. That is one year.","धरती लगभग 365 दिन में सूरज का एक चक्कर लगाती है। यही एक साल है।"],
+  ["🪐 Jupiter · 🔴 Mars","Planets","Jupiter is the largest planet. Mars is called the Red Planet.","Jupiter (बृहस्पति) सबसे बड़ा ग्रह है। Mars (मंगल) को लाल ग्रह कहते हैं।"]]},
+'s.health':{
+ s:[["🍎 🥦 🥛","Healthy food","Fruits, vegetables and milk keep us strong. Chips and cold drinks are not healthy.","फल, सब्ज़ियाँ और दूध हमें ताकत देते हैं। चिप्स और ठंडे पेय सेहत के लिए अच्छे नहीं।"],
+  ["🧼 👐","Clean hands","Wash your hands before eating. Washing removes germs.","खाने से पहले हाथ धोओ। धोने से कीटाणु निकल जाते हैं।"],
+  ["🪥 2 times","Clean teeth","Brush your teeth two times a day: in the morning and before bed.","दिन में दो बार दाँत साफ़ करो: सुबह और सोने से पहले।"]],
+ b:[["🥛 bones · 🍲 dal","Food and its work","Milk keeps bones strong. Dal is rich in protein, which builds the body.","दूध से हड्डियाँ मज़बूत होती हैं। दाल में protein होता है, जो शरीर बनाता है।"],
+  ["☀️ vitamin D","Sunlight","Our skin makes vitamin D in sunlight. Carrots give vitamin A for the eyes.","धूप में हमारी त्वचा vitamin D बनाती है। गाजर से आँखों के लिए vitamin A मिलता है।"],
+  ["🦟 malaria","Stay safe","Mosquitoes spread malaria. Do not let water collect near the house.","मच्छर से malaria फैलता है। घर के पास पानी जमा न होने दो।"]]}
+};
+/* ---------- SPEAK ENGLISH (everyday sentences, then a short talk) ----------
+   s = Class 1–2, b = Class 3–5. A sentence is [picture, English, Hindi].
+   A talk turn is [question, Hindi meaning, a sample answer, words that show a good answer (| = or)]. */
+const SPK={
+hello:{n:['Hello and goodbye','नमस्ते और अलविदा'],p:'👋',
+ s:[['👋','Hello!','नमस्ते!'],['🌞','Good morning.','सुप्रभात।'],['🙂','How are you?','आप कैसे हैं?'],['😊','I am fine, thank you.','मैं ठीक हूँ, धन्यवाद।'],['👋','Bye bye! See you.','टाटा! फिर मिलेंगे।']],
+ b:[['🌞','Good morning, ma’am.','सुप्रभात, मैडम।'],['🙂','How are you today?','आज आप कैसे हैं?'],['😊','I am fine. How are you?','मैं ठीक हूँ। आप कैसे हैं?'],['🤝','Nice to meet you.','आपसे मिलकर अच्छा लगा।'],['🌙','Good night. Sweet dreams!','शुभ रात्रि। अच्छे सपने देखना!'],['👋','Goodbye. See you tomorrow.','अलविदा। कल मिलते हैं।']],
+ t:[['How are you?','आप कैसे हैं?','I am fine, thank you.','fine|good|well|ok|okay|great|happy'],['Good morning!','सुप्रभात!','Good morning!','morning|hello|hi']]},
+me:{n:['About me','मेरे बारे में'],p:'🧒',
+ s:[['🧒','My name is Riya.','मेरा नाम रिया है।'],['🎂','I am six years old.','मैं छह साल की/का हूँ।'],['🏫','I am in Class 1.','मैं कक्षा 1 में हूँ।'],['🏠','I live in Delhi.','मैं दिल्ली में रहती/रहता हूँ।'],['🎨','I like drawing.','मुझे चित्र बनाना पसंद है।']],
+ b:[['🧒','My name is Aman.','मेरा नाम अमन है।'],['🎂','I am eight years old.','मैं आठ साल का/की हूँ।'],['🏫','I study in Class 3.','मैं कक्षा 3 में पढ़ता/पढ़ती हूँ।'],['🏠','I live with my family in Delhi.','मैं अपने परिवार के साथ दिल्ली में रहता/रहती हूँ।'],['⚽','My favourite game is football.','मेरा पसंदीदा खेल फ़ुटबॉल है।'],['🎨','In my free time, I like to draw.','ख़ाली समय में मुझे चित्र बनाना अच्छा लगता है।']],
+ t:[['What is your name?','तुम्हारा नाम क्या है?','My name is …','name|i am|i m|myself'],['How old are you?','तुम्हारी उम्र कितनी है?','I am … years old.','years|old|\\d|one|two|three|four|five|six|seven|eight|nine|ten'],['What do you like?','तुम्हें क्या पसंद है?','I like …','like|love|favourite|favorite']]},
+family:{n:['My family','मेरा परिवार'],p:'👨‍👩‍👧',
+ s:[['👨','This is my father.','ये मेरे पापा हैं।'],['👩','This is my mother.','ये मेरी मम्मी हैं।'],['👧','This is my sister.','ये मेरी बहन है।'],['👦','This is my brother.','ये मेरा भाई है।'],['❤️','I love my family.','मैं अपने परिवार से प्यार करता/करती हूँ।']],
+ b:[['👨‍👩‍👧‍👦','There are four people in my family.','मेरे परिवार में चार लोग हैं।'],['👨‍🏫','My father is a teacher.','मेरे पापा अध्यापक हैं।'],['👩','My mother cooks tasty food.','मेरी मम्मी स्वादिष्ट खाना बनाती हैं।'],['👧','My sister is younger than me.','मेरी बहन मुझसे छोटी है।'],['👴','My grandfather tells me stories.','मेरे दादाजी मुझे कहानियाँ सुनाते हैं।'],['❤️','We help each other at home.','हम घर पर एक-दूसरे की मदद करते हैं।']],
+ t:[['Who is in your family?','तुम्हारे परिवार में कौन-कौन है?','My mother, my father and …','mother|father|mummy|papa|mom|dad|sister|brother|grand|family'],['Who do you love?','तुम किससे प्यार करते हो?','I love my family.','love|family|mother|father|sister|brother']]},
+school:{n:['At school','स्कूल में'],p:'🏫',
+ s:[['🙋','May I come in?','क्या मैं अंदर आ सकता/सकती हूँ?'],['✏️','This is my pencil.','यह मेरी पेंसिल है।'],['📖','Please open your book.','कृपया अपनी किताब खोलो।'],['🚻','May I go to the washroom?','क्या मैं washroom जा सकता/सकती हूँ?'],['🧑‍🏫','Thank you, ma’am.','धन्यवाद, मैडम।']],
+ b:[['🙋','May I come in, ma’am?','मैडम, क्या मैं अंदर आ सकता/सकती हूँ?'],['🤔','I did not understand. Please explain again.','मुझे समझ नहीं आया। कृपया फिर से समझाइए।'],['✏️','Can I borrow your eraser?','क्या मैं तुम्हारा रबर ले सकता/सकती हूँ?'],['📚','My favourite subject is maths.','मेरा पसंदीदा विषय गणित है।'],['📝','I have finished my work.','मैंने अपना काम पूरा कर लिया है।'],['🧑‍🏫','Sorry, I am late.','माफ़ कीजिए, मुझे देर हो गई।']],
+ t:[['Which class are you in?','तुम किस कक्षा में हो?','I am in Class …','class|one|two|three|four|five|\\d'],['What is your favourite subject?','तुम्हारा पसंदीदा विषय क्या है?','My favourite subject is …','maths|math|english|science|hindi|drawing|art|subject|like']]},
+polite:{n:['Please and thank you','Please और Thank you'],p:'🙏',
+ s:[['🙏','Please give me water.','कृपया मुझे पानी दो।'],['😊','Thank you.','धन्यवाद।'],['😔','Sorry.','माफ़ करना।'],['🚪','Excuse me.','सुनिए / माफ़ कीजिए।'],['🤗','You are welcome.','कोई बात नहीं / आपका स्वागत है।']],
+ b:[['🙏','Could you please help me?','क्या आप मेरी मदद कर सकते हैं?'],['😊','Thank you so much.','आपका बहुत-बहुत धन्यवाद।'],['😔','I am sorry. I will not do it again.','माफ़ कीजिए। मैं फिर ऐसा नहीं करूँगा/करूँगी।'],['🚪','Excuse me, may I pass?','माफ़ कीजिए, क्या मैं निकल सकता/सकती हूँ?'],['🤗','You are welcome.','आपका स्वागत है।'],['👂','Pardon? Please say it again.','माफ़ कीजिए? कृपया फिर से कहिए।']],
+ t:[['Here is your book.','यह रही तुम्हारी किताब।','Thank you.','thank|thanks'],['You bumped into me!','तुम मुझसे टकरा गए!','Sorry.','sorry']]},
+food:{n:['Food I like','मेरा पसंदीदा खाना'],p:'🍎',
+ s:[['🍎','I like apples.','मुझे सेब पसंद हैं।'],['🥛','I drink milk.','मैं दूध पीता/पीती हूँ।'],['😋','I am hungry.','मुझे भूख लगी है।'],['💧','I am thirsty.','मुझे प्यास लगी है।'],['🍽️','The food is tasty.','खाना स्वादिष्ट है।']],
+ b:[['🍳','I eat breakfast at seven o’clock.','मैं सात बजे नाश्ता करता/करती हूँ।'],['🥗','Vegetables are good for health.','सब्ज़ियाँ सेहत के लिए अच्छी हैं।'],['🍕','My favourite food is pizza.','मेरा पसंदीदा खाना पिज़्ज़ा है।'],['😋','Can I have some more, please?','क्या मुझे थोड़ा और मिल सकता है?'],['🙅','I do not like bitter gourd.','मुझे करेला पसंद नहीं है।'],['🧼','I wash my hands before eating.','मैं खाने से पहले हाथ धोता/धोती हूँ।']],
+ t:[['What is your favourite food?','तुम्हारा पसंदीदा खाना क्या है?','My favourite food is …','food|like|love|favourite|favorite|eat'],['Are you hungry?','क्या तुम्हें भूख लगी है?','Yes, I am hungry. / No, I am not.','yes|no|hungry|not']]},
+help:{n:['Asking for help','मदद माँगना'],p:'🙋',
+ s:[['🙋','Help me, please.','कृपया मेरी मदद करो।'],['❓','Where is my bag?','मेरा बैग कहाँ है?'],['🤕','I am hurt.','मुझे चोट लगी है।'],['🙂','Can you help me?','क्या आप मेरी मदद कर सकते हैं?'],['👍','Yes, I can.','हाँ, मैं कर सकता/सकती हूँ।']],
+ b:[['❓','Excuse me, where is the library?','माफ़ कीजिए, पुस्तकालय कहाँ है?'],['🤒','I am not feeling well.','मेरी तबीयत ठीक नहीं है।'],['📞','Please call my mother.','कृपया मेरी मम्मी को फ़ोन कीजिए।'],['🎒','I have lost my water bottle.','मेरी पानी की बोतल खो गई है।'],['🤔','How do I solve this?','इसे कैसे हल करूँ?'],['🙏','Thank you for helping me.','मेरी मदद करने के लिए धन्यवाद।']],
+ t:[['What do you say when you need help?','मदद चाहिए तो क्या बोलोगे?','Can you help me, please?','help|please|can you'],['Your friend helped you. What do you say?','दोस्त ने मदद की, तो क्या कहोगे?','Thank you for helping me.','thank|thanks']]},
+feel:{n:['My feelings','मेरी भावनाएँ'],p:'😊',
+ s:[['😊','I am happy.','मैं खुश हूँ।'],['😢','I am sad.','मैं उदास हूँ।'],['😴','I am sleepy.','मुझे नींद आ रही है।'],['😠','I am angry.','मुझे ग़ुस्सा आ रहा है।'],['😨','I am scared.','मुझे डर लग रहा है।']],
+ b:[['😊','I feel happy when I play with friends.','दोस्तों के साथ खेलकर मुझे ख़ुशी होती है।'],['😢','I feel sad when my toy breaks.','खिलौना टूटने पर मैं उदास हो जाता/जाती हूँ।'],['😴','I am tired. I want to rest.','मैं थक गया/गई हूँ। मैं आराम करना चाहता/चाहती हूँ।'],['😮','Wow! That is amazing!','वाह! यह तो कमाल है!'],['🤗','Do not worry. I am with you.','चिंता मत करो। मैं तुम्हारे साथ हूँ।'],['😌','I feel better now.','अब मैं बेहतर महसूस कर रहा/रही हूँ।']],
+ t:[['How do you feel today?','आज तुम कैसा महसूस कर रहे हो?','I feel happy.','happy|sad|good|fine|tired|sleepy|angry|great|ok|okay|feel'],['Your friend is sad. What do you say?','दोस्त उदास है, तो क्या कहोगे?','Do not worry. I am with you.','worry|with you|ok|okay|fine|friend|sorry|help|don']]},
+play:{n:['Play time','खेल का समय'],p:'⚽',
+ s:[['⚽','Let us play.','चलो खेलते हैं।'],['🙋','Can I play with you?','क्या मैं तुम्हारे साथ खेल सकता/सकती हूँ?'],['🎲','It is my turn.','मेरी बारी है।'],['🏃','Run fast!','तेज़ दौड़ो!'],['🏆','I won!','मैं जीत गया/गई!']],
+ b:[['⚽','Shall we play football?','क्या हम फ़ुटबॉल खेलें?'],['🎲','Wait, it is your turn now.','रुको, अब तुम्हारी बारी है।'],['🙈','Let us play hide and seek.','चलो लुका-छिपी खेलते हैं।'],['👏','Well played! Good game.','बहुत अच्छा खेले! अच्छा खेल था।'],['🤝','Let us share the toys.','चलो खिलौने बाँटकर खेलते हैं।'],['🧺','Let us put the toys back.','चलो खिलौने वापस रख देते हैं।']],
+ t:[['What game do you like?','तुम्हें कौन-सा खेल पसंद है?','I like cricket.','like|love|cricket|football|ludo|game|play|hide|chess|tag'],['Can I play with you?','क्या मैं तुम्हारे साथ खेल सकता हूँ?','Yes, come and play!','yes|sure|come|ok|okay|play']]},
+home:{n:['My day at home','घर पर मेरा दिन'],p:'🏠',
+ s:[['⏰','I wake up early.','मैं जल्दी उठता/उठती हूँ।'],['🪥','I brush my teeth.','मैं दाँत साफ़ करता/करती हूँ।'],['🛁','I take a bath.','मैं नहाता/नहाती हूँ।'],['📚','I do my homework.','मैं अपना गृहकार्य करता/करती हूँ।'],['🛏️','I go to bed at night.','मैं रात को सोने जाता/जाती हूँ।']],
+ b:[['⏰','I wake up at six in the morning.','मैं सुबह छह बजे उठता/उठती हूँ।'],['🎒','I get ready for school.','मैं स्कूल के लिए तैयार होता/होती हूँ।'],['📚','After lunch, I do my homework.','दोपहर के खाने के बाद मैं गृहकार्य करता/करती हूँ।'],['🧹','I help my mother at home.','मैं घर पर मम्मी की मदद करता/करती हूँ।'],['📺','I watch TV for a short time.','मैं थोड़ी देर टीवी देखता/देखती हूँ।'],['🛏️','I go to bed at nine o’clock.','मैं नौ बजे सोने जाता/जाती हूँ।']],
+ t:[['When do you wake up?','तुम कब उठते हो?','I wake up at six o’clock.','wake|up|clock|morning|\\d|six|seven|five|eight'],['What do you do after school?','स्कूल के बाद तुम क्या करते हो?','I do my homework and play.','homework|play|eat|sleep|watch|read|study|draw|lunch']]}
+};
 
 /* ---------- STATE ----------
    Version 2 storage: "2|number|time|checksum|data" in KEY, a full copy with daily snapshots in IndexedDB.
@@ -850,7 +1134,7 @@ function marks(){for(const b of document.querySelectorAll('button.on,button[aria
 document.addEventListener('click',()=>requestAnimationFrame(marks));
 /* anything unexpected: say it simply, keep the progress, offer a way out */
 addEventListener('error',e=>{if(!e.message||/ResizeObserver/.test(e.message))return;$('#oops').classList.remove('hide')});$('#oopsB').onclick=()=>location.reload();
-function show(id){if(!RESTFREE.has(id)&&restWhy())id='rest';if(id==='rest')renderRest();const go=moved(id);for(const s of['home','game','play','end','parent','ws','draw','ailab','mbook','voice','rest'])$('#'+s).classList.toggle('hide',s!==id);vStop();go()}
+function show(id){if(!RESTFREE.has(id)&&restWhy())id='rest';if(id==='rest')renderRest();const go=moved(id);for(const s of['home','game','play','end','parent','ws','draw','ailab','mbook','voice','rest','lesson'])$('#'+s).classList.toggle('hide',s!==id);vStop();go()}
 const SUBT={t:'Times tables',m:'Numbers & sums',l:'Patterns & puzzles',e:'Words & grammar',s:'World around us',a:'Learn how AI works'};
 function renderHome(){
   $('#kids').innerHTML=S.kids.map((k,i)=>`<button class="kid ${i===S.cur?'on':''}" data-k="${i}"><b>${esc(k.name)}</b><span>Class ${k.cls} · ${totalStars(i)}★</span></button>`).join('');
@@ -989,7 +1273,7 @@ $('#opts').addEventListener('click',e=>{
   if(ok){G.cor++;G.streak++;G.low=0;if(mNew)G.mast++}else{b.classList.add('no');G.streak=0;G.low=1;G.wrong.add(qid(q));if(G.mode==='quiz'){G.hearts--;if(q.c&&G.fixq.filter(f=>!f.k).length<2&&!G.fixq.some(f=>!f.k&&f.c===q.c)){G.fixq=G.fixq.filter(f=>f.c!==q.c);G.fixq.splice(G.fixq.filter(f=>!f.k).length,0,{c:q.c,at:G.i+1})}}}
   if(G.mode==='speed'){const g0=G;setTimeout(()=>{if(G===g0)next()},ok?350:900);return}
   const praise=pick(['Well done!','You got it!','Great thinking!','Super!','Yes, right!']);
-  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><span><b>${ok?praise:'Good try! The answer is '+esc(G.q.opts[G.q.a])}</b>${!ok&&lastTag&&DG[lastTag][0]?'<br><b>'+esc(DG[lastTag][0])+'</b>':''}${LOOK.lang==='hi'&&G.q.hi?'<br><span lang="hi">'+esc(G.q.hi)+'</span>':G.q.why?'<br>'+esc(G.q.why):''}</span><button id="nx">Next</button></div>`+ansBtns(G.q)+(mv>0?'<div class="lvm">3 right in a row! Harder questions now.</div>':mv<0?'<div class="lvm">Let us try some easier ones.</div>':'')+(mNew?'<div class="lvm">Mastered! It leaves your practice list.</div>':ok&&G.mode==='retry'&&en&&!en.m?'<div class="lvm">1 of 2 ticks done.<small>Get it right on another day to master it.</small></div>':!ok?'<div class="lvm"><small>Saved in your Mistake Book</small></div>':'')+(G.q.ai?'<button class="lk" id="aiBad" style="width:100%">This question looks wrong</button>':'')+hiBox(G.q);
+  $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><span><b>${ok?praise:'Good try! The answer is '+esc(G.q.opts[G.q.a])}</b>${!ok&&lastTag&&DG[lastTag][0]?'<br><b>'+esc(DG[lastTag][0])+'</b>':''}${LOOK.lang==='hi'&&G.q.hi?'<br><span lang="hi">'+esc(G.q.hi)+'</span>':G.q.why?'<br>'+esc(G.q.why):''}</span><button id="nx">Next</button></div>`+ansBtns(G.q)+(mv>0?'<div class="lvm">3 right in a row! Harder questions now.</div>':mv<0?'<div class="lvm">Let us try some easier ones.</div>':'')+(mNew?'<div class="lvm">Mastered! It leaves your practice list.</div>':ok&&G.mode==='retry'&&en&&!en.m?'<div class="lvm">1 of 2 ticks done.<small>Get it right on another day to master it.</small></div>':!ok?'<div class="lvm"><small>Saved in your Mistake Book</small></div>':'')+(G.q.ai?'<button class="lk" id="aiBad" style="width:100%">This question looks wrong</button>':'')+hiBox(G.q)+(!ok&&LES[q.c]&&G.mode!=='retry'&&!G.les?`<button class="lk lnLk" data-les="${q.c}">📖 Learn: ${esc(CN[q.c][0])}</button>`:'');
   gHead();runKeep();
   if(G.q.ai)$('#aiBad').onclick=()=>{/* take the answer back completely: log, level, Mistake Book, hearts */
     S=JSON.parse(G.snap);save();G.att--;G.i--;if(ok)G.cor--;else{G.wrong.delete(qid(q));if(G.mode==='quiz')G.hearts++}G.fixq=(G.fixq||[]).filter(f=>f.c!==q.c);if(!dayView(S.cur).done)G.goal=0;next()};
@@ -998,6 +1282,7 @@ $('#opts').addEventListener('click',e=>{
 function finish(){
   clearInterval(tick);if(!G||G.done)return;G.done=1;
   if(G.mode==='retry'||G.mode==='fix'){const r=G.cor/Math.max(G.att,1),st=Math.min(r>=.9?3:r>=.7?2:r>=.5?1:0,Math.ceil(G.att/3));
+    if(G.les)return endWith(st,`${G.cor} of ${G.att} correct · +${st} stars`);
     if(G.mode==='retry')return endWith(st,`${G.cor} of ${G.att} correct${G.mast?` · ${G.mast} mastered`:''} · +${st} stars`);
     const now=weakList(S.cur),good=G.weak.filter(c=>!now.includes(c)).map(c=>CN[c][0]);return endWith(st,`${G.cor} of ${G.att} correct · +${st} stars. ${good.length?'Getting better at: '+good.join(', ')+'!':'Keep practising '+CN[G.weak[0]][0]+'.'}`)}
   const st=G.mode==='quiz'?(G.cor>=9?3:G.cor>=7?2:G.cor>=5?1:0):(G.cor>=15?3:G.cor>=10?2:G.cor>=5?1:0);
@@ -1010,7 +1295,7 @@ function endWith(st,txt){runDrop();if(G.att>0)st=Math.max(1,st);txt=`You got ${G
   $('#eT').textContent=st===3?'Superstar!':st===2?'Great job!':'Good try!';
   $('#eP').textContent=txt+(G.goal?' Today\'s target is done!':'');show('end');}
 $('#quit').onclick=()=>{clearInterval(tick);$('#fb').innerHTML='';const bk=G&&G.mode==='retry';G=null;runDrop();if(bk)return openMb();renderHome();show('home')};
-$('#again').onclick=()=>G.mode==='retry'?openMb():G.mode==='listen'?listenStart():G.talk?startTalk(SUB):G.mode==='fix'?(weakList(S.cur).length?startFix():(renderHome(),show('home'))):['quiz','speed'].includes(G.mode)?start(G.mode):startX(G.mode);$('#eHome').onclick=()=>{renderHome();show('home')};
+$('#again').onclick=()=>G.mode==='retry'?openMb():G.mode==='listen'?listenStart():G.talk?startTalk(SUB):G.les?lesPractice(G.les):G.mode==='fix'?(weakList(S.cur).length?startFix():(renderHome(),show('home'))):['quiz','speed'].includes(G.mode)?start(G.mode):startX(G.mode);$('#eHome').onclick=()=>{renderHome();show('home')};
 
 /* ---------- HINDI EXPLAIN ---------- */
 let HQ=null;
@@ -1044,10 +1329,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)vStop()});
 const WX=[['beautiful','सुंदर'],['because','क्योंकि'],['friend','दोस्त'],['people','लोग'],['different','अलग'],['necessary','ज़रूरी'],['beginning','शुरुआत'],['neighbour','पड़ोसी'],['government','सरकार'],['February','फ़रवरी'],['Wednesday','बुधवार'],['vegetable','सब्ज़ी'],['library','पुस्तकालय'],['umbrella','छाता'],['science','विज्ञान'],['breakfast','नाश्ता'],['knife','चाकू'],['honest','ईमानदार'],['island','टापू'],['temperature','तापमान'],['favourite','पसंदीदा'],['school','विद्यालय'],['answer','जवाब'],['listen','सुनना']];
 const LSETS=[['cat','cap','car','cup'],['night','light','right','white'],['cake','lake','cage','case'],['ball','wall','bowl','bill'],['three','tree','free','four'],['moon','spoon','noon','soon'],['pen','pan','pin','ten'],['goat','boat','coat','goal'],['house','horse','mouse','hose'],['thin','then','ten','thick'],['ship','shop','sheep','chip'],['train','rain','drain','brain'],['snake','snack','shake','snow'],['leaf','loaf','leg','life'],['green','grain','queen','grin'],['plane','plant','plate','play']];
 const vWords=()=>kid().cls<=2?W1.map(w=>[w[1],HW[w[1]],w[0]]):WX;let vI=0,vL=[],vN=2,vRun=false,vLg='en',vGood=new Set();
-function vView(v){vStop();vRun=false;for(const x of['vMenu','vWord','vTab'])$('#'+x).classList.toggle('hide',x!==v);$('#vT').textContent={vMenu:'Listen & speak',vWord:'Say the word',vTab:'Say tables'}[v]}
+function vView(v){vStop();vRun=false;for(const x of['vMenu','vWord','vTab','vSpk'])$('#'+x).classList.toggle('hide',x!==v);$('#vT').textContent={vMenu:'Listen & speak',vWord:'Say the word',vTab:'Say tables',vSpk:'Speak English'}[v]}
 function openVoice(){if(!vOn())return;vView('vMenu');show('voice')}
 $('#vQuit').onclick=()=>{if($('#vMenu').classList.contains('hide'))vView('vMenu');else{renderHome();show('home')}};
-$('#vMenu').addEventListener('click',e=>{const b=e.target.closest('[data-vm]'),t=e.target.closest('[data-vq]');if(t)return startTalk(t.dataset.vq);if(!b)return;const m=b.dataset.vm;if(m==='word'){vL=shuf(vWords());vI=0;vGood=new Set();vView('vWord');wordShow(1)}else if(m==='listen')listenStart();else{vView('vTab');tabShow()}});
+$('#vMenu').addEventListener('click',e=>{const b=e.target.closest('[data-vm]'),t=e.target.closest('[data-vq]');if(t)return startTalk(t.dataset.vq);if(!b)return;const m=b.dataset.vm;if(m==='spk')return spkList();if(m==='word'){vL=shuf(vWords());vI=0;vGood=new Set();vView('vWord');wordShow(1)}else if(m==='listen')listenStart();else{vView('vTab');tabShow()}});
 function wordShow(sp){const[w,h,p]=vL[vI];$('#wdP').textContent=p||'';$('#wdP').classList.toggle('hide',!p);$('#wdW').textContent=w;$('#wdH').textContent=h;$('#wdN').textContent=`${vI+1} of ${vL.length}`+(vGood.size?` · ${vGood.size} said well`:'');$('#wdM').textContent=micOn()?'Listen first, then tap "Say it".':'Listen, then say it loudly 3 times.';if(sp)say([[w,'en',.9]])}
 $('#vWord').addEventListener('click',e=>{const b=e.target.closest('[data-wd]');if(!b)return;const[w,h]=vL[vI],k=b.dataset.wd;if(k==='say')say([[w,'en',.9]]);else if(k==='slow')say([[w,'en',.5]]);else if(k==='let')say(letters(w).concat([[w,'en']]));else if(k==='hi')say([[w,'en',.9,250],[spHi(h),'hi']]);else if(k==='next'||k==='prev'){vI=(vI+(k==='next'?1:vL.length-1))%vL.length;wordShow(1)}
   else if(k==='mic'){$('#wdM').innerHTML='<b class="lis">Listening…</b>';const n=vI;hear('en-IN',(a,err)=>{if(vI!==n||$('#vWord').classList.contains('hide'))return;if(!a){$('#wdM').textContent=hearErr(err);return}const ok=a.some(x=>norm(x)===norm(w)||norm(x).split(' ').includes(norm(w)));if(ok){vGood.add(w);beep(1);wordShow();$('#wdM').textContent=`Great! I heard "${w}".`}else{$('#wdM').textContent=`I heard "${a[0]}". Listen again and try once more.`;say([[w,'en',.6]])}})}});
@@ -1550,6 +1835,8 @@ function readBackup(txt){const bad=m=>{throw{bk:m}},obj=(v,n)=>v&&typeof v==='ob
     for(const[a,b]of Object.entries(obj(x.st,nm))){if(!SUBS.includes(a))bad(nm);r.st[a]=int(b,nm,1,8)}
     for(const[a,b]of Object.entries(obj(x.c,nm))){if(!Object.hasOwn(CN,a)||arr(b,nm,4).length!==4)bad(nm);int(b[0],nm,0,1e5);int(b[1],nm,0,b[0]);int(b[2],nm,0,b[0]);int(b[3],nm,0,b[2]);r.c[a]=b.slice()}
     for(const[a,b]of Object.entries(obj(x.e,nm))){const[c,g]=a.split('|');if(!Object.hasOwn(CN,c)||!Object.hasOwn(DG,g))bad(nm);r.e[c+'|'+g]=int(b,nm,1,1e5)}N.log[i][k]=r}});
+  if(s.les!=null)N.les=arr(s.les,'lessons',K).map(l=>{if(l==null)return{};obj(l,'lessons');const o={};for(const[k,v]of Object.entries(l)){if(!Object.hasOwn(LES,k))bad('lessons');o[k]=day(v,'lessons')}return o});
+  if(s.spk!=null)N.spk=arr(s.spk,'speak',K).map(l=>{if(l==null)return{};obj(l,'speak');const o={};for(const[k,v]of Object.entries(l)){if(!Object.hasOwn(SPK,k))bad('speak');o[k]=day(v,'speak')}return o});
   const g=(d.gallery==null?[]:arr(d.gallery,'gallery',9)).map(x=>{obj(x,'gallery');if(typeof x.d!=='string'||x.d.length>2e6||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(x.d))bad('gallery की फ़ोटो');return{k:int(x.k,'gallery',0,K-1),d:x.d}});
   return{state:N,gallery:g,date:typeof d.date==='string'?d.date.slice(0,20):''}}
 /* writes both parts, or puts the old ones back */
@@ -1625,9 +1912,9 @@ const TR={'Parents':'माता-पिता','Tables':'पहाड़े','M
 'Time for a rest':'अब आराम का समय','A short break':'छोटा सा break','It is not play time now':'अभी खेलने का समय नहीं है','Try one of these':'इनमें से कुछ करो','I am ready':'मैं तैयार हूँ','A new version is ready. Progress stays safe.':'नया version तैयार है। Stars सुरक्षित रहेंगे।','Later':'बाद में','Update':'Update','OK':'ठीक है'};
 const TRP=[[/^Your last game is waiting: (\d+) of (\d+) done\.$/,(a,b)=>`पिछला खेल बाकी है: ${b} में से ${a} हुए।`],[/^(\d+)★$/,a=>a+'★'],[/^Good try\. The answer is (.+)$/,a=>`अच्छी कोशिश। सही जवाब है ${a}`],[/^Yes! (".+")$/,a=>`हाँ! ${a}`],[/^Good try! It was (".+")\. You chose (".+")\.$/,(a,b)=>`अच्छी कोशिश! यह ${a} था। तुमने ${b} चुना।`],[/^Class (\d) · (\d+)★$/,(a,b)=>`Class ${a} · ${b}★`],[/^Level (\d+) · (.+)$/,(a,b)=>`Level ${a} · ${{Starter:'शुरुआत',Explorer:'खोजी',Thinker:'सोचने वाला','Smart Star':'चमकता तारा',Champion:'Champion',Genius:'Genius',Legend:'Legend'}[b]||b}`],[/^(\d+) stars? to next level$/,a=>`अगले level तक ${a} stars`],[/^Today: (\d+) of (\d+)$/,(a,b)=>`आज: ${b} में से ${a}`],[/^(\d+) days? in a row$/,a=>`लगातार ${a} दिन`],[/^Try old ones again: (\d+) of (\d+)$/,(a,b)=>`पुराने सवाल: ${b} में से ${a}`],[/^(\d+)★ · (\d+)% right$/,(a,b)=>`${a}★ · ${b}% सही`],[/^(\d+) to fix( · (\d+) (repeated|mastered))?$/,(a,b,c,d)=>`${a} बाकी${c?` · ${c} ${d==='repeated'?'बार-बार':'पक्के'}`:''}`],[/^Good try! The answer is (.+)$/,a=>`अच्छी कोशिश! सही जवाब है ${a}`],[/^(\d+) in a row!$/,a=>`लगातार ${a} सही!`],[/^(\d+) of (\d+) right$/,(a,b)=>`${b} में से ${a} सही`],[/^Try (\d+) again$/,a=>`${a} सवाल फिर से करो`],[/^(Extra practice|Practice): (.+)$/,(a,b)=>`अभ्यास: ${(Object.values(CN).find(x=>x[0]===b)||[b,b])[1]}`],[/^Round (\d) of 3\. (.+)$/,(a,b)=>`${a}/3 · ${TR[b]||b}`],[/^(\d+) cards left\. Tap the card to turn it\.$/,a=>`${a} cards बाकी। Card छूकर पलटो।`],[/^Moves: (\d+)$/,a=>`चालें: ${a}`],[/^Practise all mistakes · (\d+)$/,a=>`सब दोहराओ · ${a}`],[/^Only (.+)$/,a=>`सिर्फ़ ${TR[a]||a}`],[/^(\d+) questions?$/,a=>`${a} सवाल`],[/^(To fix|Repeated|Mastered) · (\d+)$/,(a,b)=>`${{'To fix':'बाकी',Repeated:'बार-बार',Mastered:'पक्के'}[a]} · ${b}`],[/^Missed (\d+) times$/,a=>`${a} बार छूटा`],[/^Mastered (.+)$/,a=>`पक्का ${a}`],[/^(\d+) of (\d+) · Listen, then tap the right (word|picture)$/,(a,b,c)=>`${a}/${b} · सुनो, फिर सही ${c==='word'?'शब्द':'चित्र'} छुओ`],[/^You got (\d+) right and (\d+) stars?\.(.*)$/,(a,b,c)=>`${a} सही किए और ${b} star मिले।${/target is done/.test(c)?' आज का काम पूरा!':''}`],[/^Table of (\d+)$/,a=>`${a} का पहाड़ा`],[/^(\d+) minutes? left\. Finish this one\.$/,a=>`${a} मिनट बचे हैं। इसे पूरा कर लो।`],[/^(.+)'s turn$/,a=>`अब ${a} की बारी`],[/^Today: (\d+) right answers in (\d+) minutes?\. Well done!$/,(a,b)=>`आज ${b} मिनट में ${a} जवाब सही। शाबाश!`],[/^Ready in (\d+)$/,a=>`${a} सेकंड रुको`],[/^Come back after (.+)\.$/,a=>`${a} के बाद आना।`]];
 function trText(t){const k=t.trim().replace(/\s+/g,' ');if(!k||!/[A-Za-z]/.test(k))return null;if(Object.hasOwn(TR,k))return TR[k]===k?null:TR[k];for(const c in CN)if(CN[c][0]===k)return CN[c][1];for(const[r,f]of TRP){const m=r.exec(k);if(m)return f(...m.slice(1))}return null}
-const TRNO='.q,.pic,.opt,.mt,.mp,.mo,.mr b,.my,.mw b,.hit,.fbk b,.fbk p,.tg,.chip,.mc,.wdc .w,.tl2,.prompt,.pr button,#qHiT,#kids b,[lang=hi],#prOut,#dFb,#stTxt,svg,style,script';
+const TRNO='.spS,.lnEn,.lnPic,.lnTi,.lnT b,.q,.pic,.opt,.mt,.mp,.mo,.mr b,.my,.mw b,.hit,.fbk b,.fbk p,.tg,.chip,.mc,.wdc .w,.tl2,.prompt,.pr button,#qHiT,#kids b,[lang=hi],#prOut,#dFb,#stTxt,svg,style,script';
 function trTree(r){if(r.nodeType===3){const p=r.parentElement;if(p&&!p.closest(TRNO)){const n=trText(r.data);if(n&&n!==r.data.trim())r.data=r.data.replace(r.data.trim(),n)}return}if(r.nodeType!==1||r.closest(TRNO))return;const w=document.createTreeWalker(r,4),l=[];while(w.nextNode())l.push(w.currentNode);l.forEach(trTree)}
-function hindiOn(){for(const id of['live','home','sheet','game','play','end','mbook','voice','draw','ailab','rest','toast']){const e=$('#'+id);trTree(e);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trTree(m.target);else m.addedNodes.forEach(trTree)}}).observe(e,{childList:true,subtree:true,characterData:true})}}
+function hindiOn(){for(const id of['live','home','sheet','game','play','end','mbook','voice','draw','ailab','rest','toast','lesson']){const e=$('#'+id);trTree(e);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trTree(m.target);else m.addedNodes.forEach(trTree)}}).observe(e,{childList:true,subtree:true,characterData:true})}}
 /* ---------- SCREEN TIME (set by a parent for each child; everything is off until then) ----------
    S.lim[i] = {m minutes a day, b minutes before a break, f-t play hours}; the day log keeps tm seconds used, xt extra seconds, xu free until */
 const limOf=i=>Object.assign({m:0,b:0,f:0,t:24},(S.lim&&S.lim[i])||{}),usedToday=i=>{const x=LG(i)[today()];return x&&x.tm||0};let act=Date.now(),sess=0,late=0,warned='',brkAt=0,brkT=0;
@@ -1698,7 +1985,7 @@ function salvage(st){const lost=[],n=v=>{v=Math.floor(Number(v));return Number.i
     const B0=O(O(st.brain)[i]),b=out.brain[i]={lv:{},c:{}};for(const part of['lv','c'])for(const[k,v]of Object.entries(O(B0[part])))if(fits({brain:[{lv:{},c:{},[part]:{[k]:v}}]}))b[part][k]=v;else lost.push(k);
     const ids=new Set(),M0=O(st.mb)[i];out.mb[i]=[];for(const e of Array.isArray(M0)?M0.slice(0,250):[]){const r=valid({kids:kids.slice(0,1),cur:0,prog:[],mb:[[e]]});if(r&&!ids.has(r.state.mb[0][0].id)){ids.add(r.state.mb[0][0].id);out.mb[i].push(r.state.mb[0][0])}else lost.push('mb')}
     out.log[i]={};for(const[k,v]of Object.entries(O(O(st.log)[i])).slice(-62))if(fits({log:[{[k]:v}]}))out.log[i][k]=v;else lost.push(k)}
-  if(Array.isArray(st.goal)&&st.goal.length===K&&st.goal.every(x=>Number.isInteger(x)&&x>=5&&x<=100))out.goal=st.goal.slice();if(valid(Object.assign({},out,{lim:st.lim}))&&st.lim)out.lim=st.lim;const r=valid(out);return r?{state:r.state,lost:lost.length}:null}
+  if(Array.isArray(st.goal)&&st.goal.length===K&&st.goal.every(x=>Number.isInteger(x)&&x>=5&&x<=100))out.goal=st.goal.slice();if(valid(Object.assign({},out,{lim:st.lim}))&&st.lim)out.lim=st.lim;if(st.les&&valid(Object.assign({},out,{les:st.les})))out.les=st.les;if(st.spk&&valid(Object.assign({},out,{spk:st.spk})))out.spk=st.spk;const r=valid(out);return r?{state:r.state,lost:lost.length}:null}
 async function copies(){const out=[];try{for(const k of await idbKeys()){if(k==='bad'||String(k).startsWith('draft:'))continue;const c=await idbGet(k),u=c&&unpack(c.raw);if(!u||!u.ok||!looks(u.st))continue;let r=valid(u.st,c.gal)||valid(u.st);if(!r){const s=salvage(u.st);if(!s)continue;r={state:s.state,gallery:[]}}out.push({k,t:c.t||u.t,seq:u.seq,state:r.state,gallery:r.gallery,stars:starsOf(r.state).reduce((a,b)=>a+b,0)})}}catch(e){}return out.sort((a,b)=>b.t-a.t)}
 const tellHome=t=>{$('#recT').textContent=t;$('#recB').classList.toggle('hide',!t)};$('#recX').onclick=()=>tellHome('');
 /* Version 1 -> Version 2: write, read back, compare, and only then use it */
@@ -1763,6 +2050,100 @@ function storyOff([h,p,r,s]){const H=PR[0][1][h],P2=PR[1][1][p],name=['Tara','Bo
   end=['Everyone laughed so much that even the crows giggled.','What an adventure! What will happen tomorrow?','Then the stars came out, and everyone slept peacefully. Good night!','The day was bright, the heart was light, and everything turned out just right.'][s];return`${T[0]}\nOnce there was ${H} named ${name}, who lived ${P2}.\n${T.slice(1).join(' ')}\n${end}`}
 const ARTTIP=['Try colouring the background too.','Add a big sun or a moon in one corner.','Draw someone next to your picture so it has a friend.','Use a thick line for the outside and thin lines for small parts.','Try the Mirror button and make a pattern.'];
 
+/* ---------- LESSON SCREEN ----------
+   Learn first: a few short cards, one try, then 10 questions on the same topic.
+   S.les[child][topic] = the day the lesson was finished. Opening a lesson from a wrong answer brings the child back to the same game. */
+const LSUB=['m','l','e','s'];
+const LT=(i,c)=>{if(!S.les)S.les=[];const o=S.les[i]||(S.les[i]={});return c?o[c]:o};
+const lesFor=s=>Object.keys(LES).filter(c=>c[0]===s&&!(LATER[kid().cls]||[]).includes(c));
+const lesCards=c=>{const L=LES[c];return kid().cls<=2?(L.s||L.a||L.b):(L.b||L.a||L.s)};
+const lesDone=s=>lesFor(s).filter(c=>LT(S.cur,c)).length;
+let LN=null;
+function lesBar(){barTo('#lnBar',LN&&LN.c?Math.min(100,(LN.i+1)/(LN.cards.length+1)*100):0)}
+function openLessons(s){if(gate())return;$('#sheet').classList.add('hide');LN={s,c:'',i:0,from:''};show('lesson');lesList()}
+function lesList(){const s=LN.s,list=lesFor(s),first=list.find(c=>!LT(S.cur,c));LN.c='';lesBar();
+  $('#lnBody').innerHTML=`<div class="lnHead"><span class="tag" style="background:${COL[s]}">${NAMES[s]}</span><h2>Learn first</h2><p>${lesDone(s)} of ${list.length} lessons done</p></div>`+
+  `<div class="lnList">${list.map(c=>`<button class="lnT${LT(S.cur,c)?' done':''}${c===first?' next':''}" data-lc="${c}"><b>${esc(CN[c][0])}</b><small lang="hi">${esc(CN[c][1])}</small><i>${LT(S.cur,c)?'✓':c===first?'Start here':''}</i></button>`).join('')}</div>`;
+  const f=$('#lnBody .next')||$('#lnBody .lnT');if(f)f.focus({preventScroll:true})}
+function openLesson(c,from){if(!LES[c])return;if(gate())return;LN={s:c[0],c,i:0,from:from||(LN&&LN.c===''?'list':''),cards:lesCards(c)};show('lesson');lesCard()}
+function lesCard(){const L=LN,k=L.cards[L.i];lesBar();vStop();
+  $('#lnBody').innerHTML=`<div class="qcard lnC"><span class="tag" style="background:${COL[L.s]}">${esc(CN[L.c][0])}</span> <span class="lnStep">Lesson · ${L.i+1} of ${L.cards.length}</span>
+    <div class="lnPic">${esc(k[0])}</div><h3 class="lnTi">${esc(k[1])}</h3><p class="lnEn">${esc(k[2])}</p><p class="lnHi" lang="hi">${esc(k[3])}</p>
+    <div class="vr"><button class="say von" data-lsay="en">Hear</button><button class="say von" data-lsay="hi" lang="hi">हिंदी में सुनो</button></div></div>
+    <div class="lnNav"><button class="alt" data-lgo="-1">${L.i?'Back':'All lessons'}</button><button class="go" data-lgo="1">${L.i<L.cards.length-1?'Next':'Try one'}</button></div>`;
+  $('#lnBody .lnTi').tabIndex=-1;$('#lnBody .lnTi').focus({preventScroll:true});if(scrollY>8)scrollTo(0,0);
+  if(V.auto&&vOn())say(cut(spEn(k[2]),'en'))}
+/* one easy question on the same topic, with the answer explained */
+function lesTry(){const L=LN,cls=kid().cls;let q,g=0;do{q=genFor(L.c,clampD(S.cur,RNG[cls][0]))}while(tooBig(q,cls)&&g++<40);L.q=q;L.i=L.cards.length;lesBar();
+  $('#lnBody').innerHTML=`<div class="qcard"><span class="tag" style="background:${COL[L.s]}">${esc(CN[L.c][0])}</span> <span class="lnStep">Try one</span>
+    <div class="pic${q.pic?'':' hide'}">${esc(q.pic)}</div><div class="q" tabindex="-1">${esc(q.q)}</div>
+    <div class="opts${q.opts.some(o=>[...o].length>15)?' lg':''}" id="lnOpts">${q.opts.map((o,i)=>`<button class="opt" data-li="${i}">${esc(o)}</button>`).join('')}</div></div><div id="lnFb"></div>`;
+  $('#lnBody .q').focus({preventScroll:true});if(vOn()&&V.auto)say(qParts(q,V.opts))}
+function lesAnswer(i){const L=LN,q=L.q;if(!q||L.ans!=null&&L.ans===q)return;L.ans=q;const ok=i===q.a,all=[...document.querySelectorAll('#lnOpts .opt')];all[q.a].classList.add('ok');if(!ok)all[i].classList.add('no');all.forEach(b=>b.disabled=true);beep(ok);
+  const day=today();LT(S.cur)[L.c]=day;save();const back=L.from==='game'&&G&&!G.done;
+  $('#lnFb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><span><b>${ok?'Well done!':'Good try! The answer is '+esc(q.opts[q.a])}</b>${q.why?'<br>'+esc(q.why):''}${q.hi?'<br><span lang="hi">'+esc(q.hi)+'</span>':''}</span></div>
+    <div class="lvm">Lesson done ✓</div>
+    <div class="lnNav">${back?`<button class="go" data-lend="game">Back to my game</button>`:`<button class="go" data-lend="play">Practise 10 questions</button>`}<button class="alt" data-lend="again">Read again</button></div>${back?'':'<button class="alt lnAll" data-lend="list">All lessons</button>'}`;
+  tellAll(ok?'Correct!':'Good try. The answer is '+q.opts[q.a]);glide($('#lnFb .fb'));if(vOn())say(cut(ok?'Well done!':spEn(ansText(q)||('The answer is '+q.opts[q.a])),'en'))}
+function lesPractice(c){begin({mode:'fix',n:10,weak:[c],due:mbDue(S.cur).filter(e=>e.c===c).slice(0,2),les:c})}
+function lesLeave(){vStop();const L=LN;if(L&&L.from==='game'&&G&&!G.done){show('game');return}if(L&&L.c&&L.from==='list')return lesList();renderHome();show('home')}
+$('#lnX').onclick=()=>{if(LN&&LN.c&&LN.from==='list'){vStop();return lesList()}lesLeave()};
+$('#lnBody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!LN)return;
+  if(t.dataset.lc)return openLesson(t.dataset.lc,'list');
+  if(t.dataset.lsay){const k=LN.cards[LN.i];return t.dataset.lsay==='hi'?speakHi(k[3]):speak(k[2])}
+  if(t.dataset.lgo){const d=+t.dataset.lgo;if(d<0&&!LN.i){if(LN.from==='list')return lesList();return lesLeave()}LN.i+=d;return LN.i>=LN.cards.length?lesTry():lesCard()}
+  if(t.dataset.li!=null)return lesAnswer(+t.dataset.li);
+  const x=t.dataset.lend;if(!x)return;vStop();LN.ans=null;
+  if(x==='game')return lesLeave();if(x==='play')return lesPractice(LN.c);if(x==='again'){LN.i=0;return lesCard()}if(x==='list'){LN.from='list';return lesList()}});
+/* the subject sheet gets "Learn first"; a wrong answer can open the lesson for its topic */
+$('#goL').onclick=()=>openLessons(SUB);
+function lesSheet(){const on=LSUB.includes(SUB);$('#goL').classList.toggle('hide',!on);if(!on)return;$('#goLt').textContent='Learn first · Lessons';const n=lesFor(SUB).length,d=lesDone(SUB);$('#goLn').textContent=`${d} of ${n} lessons done`}
+document.querySelectorAll('.world').forEach(b=>b.addEventListener('click',()=>{if(!['d','v'].includes(b.dataset.s))lesSheet()}));
+$('#fb').addEventListener('click',e=>{const b=e.target.closest('[data-les]');if(b)openLesson(b.dataset.les,'game')});
+Object.assign(TR,{'Learn first':'पहले सीखो','Learn first · Lessons':'पहले सीखो · Lesson','Start here':'यहाँ से शुरू','Try one':'एक करके देखो','Practise 10 questions':'10 सवाल करो','Read again':'फिर से पढ़ो','All lessons':'सारे lesson','Lesson done ✓':'Lesson पूरा ✓','Back to my game':'अपने खेल पर वापस'});
+TRP.push([/^Lesson · (\d+) of (\d+)$/,(a,b)=>`Lesson · ${b} में से ${a}`],[/^(\d+) of (\d+) lessons done$/,(a,b)=>`${b} में से ${a} lesson पूरे`],[/^Learn: (.+)$/,a=>`सीखो: ${(Object.values(CN).find(x=>x[0]===a)||[a,a])[1]}`]);
+/* ---------- SPEAK ENGLISH SCREEN ----------
+   Inside Listen & speak. Hear a sentence, see what it means, say it; then answer a few questions out loud.
+   Speaking is checked word by word. Without a microphone the child says it aloud and taps on. S.spk[child][topic] = day finished. */
+const SPT=Object.keys(SPK);let SP=null;
+const spkT=(i,k)=>{if(!S.spk)S.spk=[];const o=S.spk[i]||(S.spk[i]={});return k?o[k]:o};
+const spkSet=k=>{const T=SPK[k];return kid().cls<=2?T.s:T.b};
+const spW=s=>norm(s).replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(Boolean).map(w=>/^\d+$/.test(w)&&+w<20?EN1[+w]:w);
+/* share of the sentence's words that were heard (any order, each once) */
+function spScore(target,alts){const T=spW(target);let best=0,miss=T;for(const a of alts||[]){const H=spW(a),left=H.slice(),m=[];let hit=0;for(const w of T){const j=left.findIndex(x=>x===w||(w.length>3&&lev(x,w)<=1));if(j>=0){hit++;left.splice(j,1)}else m.push(w)}const sc=hit/Math.max(T.length,1);if(sc>best){best=sc;miss=m}}return{sc:best,miss}}
+function spkList(){vView('vSpk');$('#vT').textContent='Speak English';SP=null;
+  $('#vSpk').innerHTML=`<p class="sub">Hear a sentence, then say it. At the end, I ask you questions. Answer out loud!</p><div class="lnList">${SPT.map(k=>`<button class="lnT${spkT(S.cur,k)?' done':''}" data-sk="${k}"><span class="spP">${SPK[k].p}</span><b>${esc(SPK[k].n[0])}</b><small lang="hi">${esc(SPK[k].n[1])}</small><i>${spkT(S.cur,k)?'✓':''}</i></button>`).join('')}</div>`}
+function spkOpen(k){if(gate())return;SP={k,mode:'say',i:0,good:new Set(),talk:0,set:spkSet(k)};spkSay(1)}
+const spkMic=()=>micOn()?`<button class="go mic" data-sp="mic" style="width:100%;margin-top:14px;background:#6b3fe0">${SP.mode==='say'?'Say it':'Speak your answer'}</button>`:`<p class="msg">${SP.mode==='say'?'Say it loudly 3 times.':'Say your answer out loud.'}</p>`;
+function spkSay(sp){const s=SP.set[SP.i];$('#vT').textContent=SPK[SP.k].n[0];
+  $('#vSpk').innerHTML=`<p class="hint">${SP.i+1} of ${SP.set.length} · Learn</p><div class="wdc"><div class="pic">${s[0]}</div><div class="spS">${esc(s[1])}</div><div class="h" lang="hi">${esc(s[2])}</div>
+    <div class="vr"><button class="tb" data-sp="hear">Hear</button><button class="tb" data-sp="slow">Slowly</button><button class="tb" data-sp="hi">हिंदी</button></div>${spkMic()}<p class="msg" id="spM" aria-live="polite"></p></div>
+    <div class="btns"><button class="alt" data-sp="prev">Back</button><button class="alt" data-sp="next">Next</button></div>`;
+  if(sp)say([[s[1],'en',.85]])}
+function spkTalk(sp){const t=SPK[SP.k].t[SP.talk];SP.mode='talk';
+  $('#vSpk').innerHTML=`<p class="hint">${SP.talk+1} of ${SPK[SP.k].t.length} · Talk with me</p><div class="wdc"><div class="pic">💬</div><div class="spS spQ">${esc(t[0])}</div><div class="h" lang="hi">${esc(t[1])}</div>
+    <div class="vr"><button class="tb" data-sp="ask">Hear</button><button class="tb" data-sp="hint">Answer like this</button></div><p class="msg spA hide" id="spA"></p>${spkMic()}<p class="msg" id="spM" aria-live="polite"></p></div>
+    <div class="btns"><button class="alt" data-sp="prev">Back</button><button class="alt" data-sp="next">Next</button></div>`;
+  if(sp)say([[t[0],'en',.9]])}
+function spkEnd(){const n=SP.set.length+SPK[SP.k].t.length,g=SP.good.size,mic=micOn(),st=mic?(g>=n-1?3:g>=Math.ceil(n/2)?2:1):2;SP.mode='end';
+  const first=!spkT(S.cur,SP.k);spkT(S.cur)[SP.k]=today();const p=P(S.cur,'x');p.stars+=st;p.rounds++;save();beep(1);
+  const nx=SPT[(SPT.indexOf(SP.k)+1)%SPT.length];
+  $('#vSpk').innerHTML=`<div class="wdc"><div class="pic">🌟</div><div class="spS">${mic?`You said ${g} of ${n} well.`:'Well done!'}</div><p class="msg">+${st} stars${first?' · Topic done ✓':''}</p></div>
+    <div class="btns"><button class="go" data-sp="nextk" data-k="${nx}" style="background:#6b3fe0">Next topic</button><button class="alt" data-sp="again">Do it again</button></div><button class="alt lnAll" data-sp="list">All topics</button>`;
+  if(vOn())say([[mic?`Well done! You said ${g} of ${n} well.`:'Well done!','en']])}
+function spkMicGo(){const m=$('#spM');m.innerHTML='<b class="lis">Listening…</b>';const me=SP,mode=SP.mode,idx=mode==='say'?SP.i:SP.talk;
+  hear('en-IN',(a,err)=>{if(SP!==me||SP.mode!==mode||(mode==='say'?SP.i:SP.talk)!==idx||$('#vSpk').classList.contains('hide'))return;if(!a){m.textContent=hearErr(err);return}
+    if(mode==='say'){const s=SP.set[SP.i],r=spScore(s[1],a);if(r.sc>=.7){SP.good.add('s'+SP.i);beep(1);m.textContent=pick(['Great!','Super!','Very good!','Well said!'])+` I heard "${a[0]}".`}else{m.textContent=`I heard "${a[0]}". Say it again${r.miss.length?': '+r.miss.slice(0,3).join(', '):''}.`;say([[s[1],'en',.6]])}}
+    else{const t=SPK[SP.k].t[SP.talk],re=new RegExp('(^| )('+t[3]+')','i'),ok=a.some(x=>re.test(spW(x).join(' ')));if(ok){SP.good.add('t'+SP.talk);beep(1);m.textContent=`Great answer! I heard "${a[0]}".`}else{m.textContent=`I heard "${a[0]}". Try: "${t[2]}"`;say([[t[2],'en',.8]])}}})}
+$('#vSpk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sk)return spkOpen(b.dataset.sk);const k=b.dataset.sp;if(!k||!SP&&k!=='list')return;
+  if(k==='list')return spkList();if(k==='nextk')return spkOpen(b.dataset.k);if(k==='again')return spkOpen(SP.k);if(k==='mic')return spkMicGo();
+  if(SP.mode==='say'){const s=SP.set[SP.i];if(k==='hear')return say([[s[1],'en',.85]]);if(k==='slow')return say([[s[1],'en',.5]]);if(k==='hi')return say([[s[1],'en',.85,300],[spHi(s[2]),'hi']]);
+    if(k==='prev'){if(SP.i>0){SP.i--;return spkSay(1)}return spkList()}if(k==='next'){if(SP.i<SP.set.length-1){SP.i++;return spkSay(1)}SP.talk=0;return spkTalk(1)}}
+  if(SP.mode==='talk'){const t=SPK[SP.k].t[SP.talk];if(k==='ask')return say([[t[0],'en',.9]]);if(k==='hint'){$('#spA').textContent='Answer like this: '+t[2];$('#spA').classList.remove('hide');return say([[t[2],'en',.85]])}
+    if(k==='prev'){if(SP.talk>0){SP.talk--;return spkTalk(1)}SP.mode='say';SP.i=SP.set.length-1;return spkSay(1)}if(k==='next'){if(SP.talk<SPK[SP.k].t.length-1){SP.talk++;return spkTalk(1)}return spkEnd()}}});
+$('#vQuit').onclick=()=>{if(!$('#vSpk').classList.contains('hide')){vStop();if(SP)return spkList();return vView('vMenu')}if($('#vMenu').classList.contains('hide'))vView('vMenu');else{renderHome();show('home')}};
+Object.assign(TR,{'Speak English':'English बोलो','Everyday sentences, then talk with me':'रोज़ के वाक्य, फिर मुझसे बात','Speak English, words and tables':'English बोलो, शब्द और पहाड़े','Hear a sentence, then say it. At the end, I ask you questions. Answer out loud!':'वाक्य सुनो, फिर बोलो। आख़िर में मैं सवाल पूछूँगा, बोलकर जवाब देना!','Speak your answer':'जवाब बोलो','Answer like this':'ऐसे जवाब दो','Say it loudly 3 times.':'3 बार ज़ोर से बोलो।','Say your answer out loud.':'अपना जवाब ज़ोर से बोलो।','Next topic':'अगला topic','Do it again':'फिर से करो','All topics':'सारे topic','Topic done ✓':'Topic पूरा ✓','Great!':'शाबाश!','Very good!':'बहुत अच्छा!','Well said!':'बहुत अच्छा बोला!'});
+TRP.push([/^(\d+) of (\d+) · Learn$/,(a,b)=>`${b} में से ${a} · सीखो`],[/^(\d+) of (\d+) · Talk with me$/,(a,b)=>`${b} में से ${a} · मुझसे बात करो`],[/^You said (\d+) of (\d+) well\.$/,(a,b)=>`${b} में से ${a} अच्छे से बोले।`],[/^\+(\d+) stars?( · Topic done ✓)?$/,(a,b)=>`+${a} stars${b?' · Topic पूरा ✓':''}`]);
 /* never draw unchecked data */{const r=BOOT.from==='none'?null:valid(S);BOOT.good=!!r;S=r?r.state:FRESH();if(BOOT.from==='main'&&!r)hold=true}
 aiqLoad();renderHome();netUI();instUI();bootData().catch(()=>{hold=false}).then(()=>{aiqLoad();pwaStart();gate()});
 }
