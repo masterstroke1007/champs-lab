@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Champs Lab</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mCo++e5SbJbVkXZk64E5Ju3HPdETkgR9f5Ucz9Sc/3E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OsQxd6apLL4g8qAIuHco3vi7ZPVK0fqOlUd/PYiDZq8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="app-version" content="2.6.0">
+<meta name="app-version" content="2.9.0">
 <meta name="theme-color" content="#0f8f8c">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -84,6 +84,8 @@ h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
   <div class="worlds">
     <button class="world wt" data-s="t"><span><h2>Tables</h2><small id="pt">Times tables</small></span><span class="g">7×8</span></button>
     <button class="world wt wv von" data-s="v"><span><h2>Listen &amp; speak</h2><small>Speak English, words and tables</small></span><span class="g">🔊</span></button>
+    <button class="world wt wr" data-s="r"><span><h2>Reading</h2><small>Word families, sight words, stories</small></span><span class="g">📖</span></button>
+    <button class="world wt wy" data-s="y"><span><h2>Story Time</h2><small>Learn through stories</small></span><span class="g">📚</span></button>
     <button class="world wm" data-s="m"><span class="g">1+2</span><span><h2>Maths</h2><small id="pm">Numbers &amp; sums</small></span></button>
     <button class="world wl" data-s="l"><span class="g">●▲?</span><span><h2>Logic</h2><small id="pl">Patterns &amp; puzzles</small></span></button>
     <button class="world we" data-s="e"><span class="g">Aa</span><span><h2>English</h2><small id="pe">Words &amp; grammar</small></span></button>
@@ -113,6 +115,7 @@ h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
   <h2 id="shT">Maths</h2><div class="stp" id="shLv"></div>
   <div id="tPick" class="hide"><div class="tsel" id="tSel"></div><div class="tchart" id="tChart"></div></div>
   <button class="go lnGo hide" id="goL" style="background:var(--t)"><span id="goLt">Learn first · Lessons</span><small id="goLn"></small></button>
+  <button class="go hide" id="goTS" style="background:#c2410c">Table stories &amp; tricks</button>
   <button class="go" id="goQ">Play · 10 questions</button>
   <div class="modes">
     <button class="alt" id="goS">Speed run<small>60 seconds</small></button>
@@ -206,6 +209,9 @@ h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
 </section>
 
 <style>
+.dch{background:light-dark(#e3f4ff,#1f3140)}.glv{font-size:12px;color:var(--soft);font-weight:600}.crow{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}.crow b{font-size:26px}.cgap{width:14px}.csw{display:inline-block;width:46px;height:46px;border-radius:50%;border:3px solid var(--line)}.csw.big{width:66px;height:66px}.mixb{text-align:center;margin:8px 0}.mixr{width:150px;height:150px;border-radius:50%;margin:0 auto;border:4px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--soft)}.mixn{font-size:22px;font-weight:800;margin:8px 0}.mixn small{font-size:16px;color:var(--soft);font-weight:600}.paints{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.paint{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px}.paint small{color:var(--soft);font-size:11px;letter-spacing:-1px;min-height:14px}.pdot{width:42px;height:42px;border-radius:50%;border:3px solid var(--line)}.mtg{display:flex;align-items:center;gap:14px;justify-content:center;font-size:22px;margin:6px 0 10px}.mtg small{display:block;font-size:15px;color:var(--soft)}.swp{position:relative;width:40px;height:40px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--line);background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);display:grid;place-items:center;font-weight:900;color:#fff}.swp input{position:absolute;inset:0;opacity:0;width:100%;height:100%}.stl{font-weight:700;color:var(--soft)}#dSt .tb{font-size:20px;padding:0 10px}
+.wy{background:#c2410c;min-height:84px}.syPic{font-size:clamp(44px,12vw,64px)}.tsRow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 10px;margin:6px 0;opacity:.45;transition:opacity .3s}.tsRow.on{opacity:1}.tsRow.now{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}.tsE{flex:1 1 45%;font-size:20px;line-height:1.15;overflow-wrap:anywhere}.tsTx{flex:1 1 55%;display:flex;flex-direction:column}.tsTx b{font-size:21px}.tsTx small{font-size:14px;color:var(--soft)}
+.wr{background:#0e7c86;min-height:84px}.rdH{margin:18px 0 8px}.rdW{font-size:clamp(44px,13vw,64px);font-weight:800;line-height:1.1;letter-spacing:2px}.rdSplit{font-size:20px;color:var(--soft);margin:4px 0}.rdSen{font-size:22px;margin:8px 0}.rdSen b{color:var(--rd);font-size:26px}.rdHide{filter:blur(16px);opacity:.35}.rdStory h3{margin:4px 0 10px}.rdLine{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:transparent;border:2px solid var(--line);border-radius:16px;padding:8px 12px;margin:6px 0;font-size:clamp(20px,5.4vw,25px);font-weight:700;line-height:1.3}.rdLine.on{border-color:var(--gold);background:light-dark(#fff6d6,#3a3320)}.rdE{font-size:28px;flex:none}
 .spS{font-size:clamp(22px,6vw,30px);font-weight:800;line-height:1.25;margin:6px 0;overflow-wrap:anywhere}.spA{font-weight:700}.spP{font-size:28px;line-height:1}
 .pico{display:inline-grid;place-items:center;padding:0;min-width:48px}.pico svg{display:block}
 .lnGo small{display:block;font-size:14px;font-weight:600;opacity:.92;margin-top:2px}
@@ -224,6 +230,14 @@ h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
 .lnLk{width:100%;margin-top:8px}
 </style>
 
+<section id="story" class="hide" style="--sy:#c2410c;--rd:#c2410c;--c:#c2410c">
+  <div class="gh"><button class="x" id="syX" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="syT" style="flex:1;font-size:26px">Story Time</h2><button class="x vs" data-vt></button></div>
+  <div id="syB"></div>
+</section>
+<section id="read" class="hide" style="--rd:#0e7c86;--c:#0e7c86">
+  <div class="gh"><button class="x" id="rdX" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="rdT" style="flex:1;font-size:26px">Reading</h2><button class="x vs" data-vt></button></div>
+  <div id="rdB"></div>
+</section>
 <section id="end" class="hide end">
   <div class="st" id="eSt" role="img"></div><h2 id="eT">Great job!</h2><p id="eP"></p>
   <div class="row"><button class="go" id="eFix" style="background:var(--t)">Fix my mistakes</button><button class="go" id="again">Play again</button><button class="alt" id="eHome">Home</button></div>
@@ -387,11 +401,14 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:6px 4px;b
 </style>
 <section id="draw" class="hide" style="--dk:#c2410c">
   <div class="gh"><button class="x" id="dQuit" aria-label="Home"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9.5h4.5V14h3v5.5H18V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 style="flex:1;font-size:28px">Draw</h2></div>
-  <div class="tabs" id="dTabs"><button data-v="free" class="on">Free draw</button><button data-v="learn">Learn to draw</button><button data-v="gal">My gallery</button></div>
+  <div class="tabs" id="dTabs"><button data-v="free" class="on">Free draw</button><button data-v="learn">Learn to draw</button><button data-v="col">Colours</button><button data-v="page">Colouring</button><button data-v="gal">My gallery</button></div>
   <div id="dFree">
+    <div class="idea dch"><span id="dChT"></span><button id="dChB">I finished!</button></div>
     <div class="idea"><span id="dIdea">Draw anything you like!</span><button id="dIdeaB">New idea</button></div>
     <div class="dwrap" id="dWrap"><canvas id="dBg"></canvas><canvas id="dTop"></canvas></div>
     <div class="tools" id="dCols"></div>
+    <div class="tools" id="dBr"><button class="tb on" data-br="pen"><span aria-hidden="true">✏️</span> Pen</button><button class="tb" data-br="crayon"><span aria-hidden="true">🖍️</span> Crayon</button><button class="tb" data-br="marker"><span aria-hidden="true">🖊️</span> Marker</button><button class="tb" data-br="spray"><span aria-hidden="true">💨</span> Spray</button><button class="tb" data-br="glitter"><span aria-hidden="true">✨</span> Glitter</button><button class="tb" data-br="rainbow"><span aria-hidden="true">🌈</span> Rainbow</button><button class="tb" data-br="fill"><span aria-hidden="true">🪣</span> Fill</button><button class="tb" id="dSym">Rangoli: off</button></div>
+    <div class="tools" id="dSt"><span class="stl">Stamps</span><button class="tb" data-st="⭐">⭐</button><button class="tb" data-st="❤️">❤️</button><button class="tb" data-st="🌸">🌸</button><button class="tb" data-st="🦋">🦋</button><button class="tb" data-st="☀️">☀️</button><button class="tb" data-st="🌈">🌈</button><button class="tb" data-st="🐱">🐱</button><button class="tb" data-st="🌳">🌳</button></div>
     <div class="tools">
       <button class="tb on" data-sz="4">Thin</button><button class="tb" data-sz="10">Medium</button><button class="tb" data-sz="22">Thick</button>
       <button class="tb" id="dEr">Eraser</button><button class="tb" id="dMir">Mirror</button><button class="tb" id="dUndo">Undo</button><button class="tb" id="dClr">Clear</button>
@@ -410,6 +427,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:6px 4px;b
     </div>
   </div>
   <div id="dGal" class="hide"><p class="sub">Your last drawings on this phone.</p><div class="gal" id="gal"></div></div>
+  <div id="dCol" class="hide"></div>
+  <div id="dPages" class="hide"></div>
 </section>
 
 <style>
@@ -1004,6 +1023,126 @@ home:{n:['My day at home','घर पर मेरा दिन'],p:'🏠',
  b:[['⏰','I wake up at six in the morning.','मैं सुबह छह बजे उठता/उठती हूँ।'],['🎒','I get ready for school.','मैं स्कूल के लिए तैयार होता/होती हूँ।'],['📚','After lunch, I do my homework.','दोपहर के खाने के बाद मैं गृहकार्य करता/करती हूँ।'],['🧹','I help my mother at home.','मैं घर पर मम्मी की मदद करता/करती हूँ।'],['📺','I watch TV for a short time.','मैं थोड़ी देर टीवी देखता/देखती हूँ।'],['🛏️','I go to bed at nine o’clock.','मैं नौ बजे सोने जाता/जाती हूँ।']],
  t:[['When do you wake up?','तुम कब उठते हो?','I wake up at six o’clock.','wake|up|clock|morning|\\d|six|seven|five|eight'],['What do you do after school?','स्कूल के बाद तुम क्या करते हो?','I do my homework and play.','homework|play|eat|sleep|watch|read|study|draw|lunch']]}
 };
+/* ---------- READING (word families, sight words, short stories) ----------
+   Made for Class 1, fine for anyone starting to read. Done items: S.rd[child][key] = day. */
+const RF=[
+['at',[['cat','🐱'],['bat','🦇'],['hat','🎩'],['rat','🐀']]],
+['an',[['man','👨'],['van','🚐'],['pan','🍳'],['can','🥫'],['ran','🏃']]],
+['ap',[['cap','🧢'],['map','🗺️'],['tap','🚰'],['nap','😴']]],
+['en',[['pen','🖊️'],['hen','🐔'],['ten','🔟'],['men','👬']]],
+['et',[['net','🥅'],['jet','✈️'],['wet','💧'],['pet','🐶']]],
+['ig',[['pig','🐷'],['dig','⛏️'],['big','🐘'],['twig','🌿']]],
+['in',[['pin','📌'],['bin','🗑️'],['tin','🥫'],['win','🏆']]],
+['op',[['mop','🧹'],['top','🔝'],['hop','🐇'],['pop','🎈']]],
+['ot',[['pot','🍲'],['hot','🔥'],['dot','⚫'],['cot','🛏️']]],
+['ug',[['bug','🐛'],['mug','☕'],['hug','🤗'],['jug','🏺']]],
+['un',[['sun','☀️'],['run','🏃'],['bun','🥯'],['fun','🎉']]],
+['og',[['dog','🐶'],['log','🪵'],['fog','🌫️'],['frog','🐸']]]];
+const RS=[
+[['I','I can run.','मैं'],['a','I see a cat.','एक'],['the','Look at the sun.','वह / यह'],['is','The dog is big.','है'],['see','I see a bus.','देखना'],['can','I can jump.','सकता/सकती हूँ']],
+[['my','This is my bag.','मेरा'],['go','We go to school.','जाना'],['we','We play.','हम'],['you','I like you.','तुम / आप'],['it','It is red.','यह'],['in','The cat is in the box.','अंदर']],
+[['on','The cup is on the bed.','ऊपर'],['and','I see a cat and a dog.','और'],['he','He is my friend.','वह (लड़का)'],['she','She is my sister.','वह (लड़की)'],['to','I go to the park.','की ओर / को'],['look','Look at me!','देखो']],
+[['come','Come here.','आओ'],['here','Here is my pen.','यहाँ'],['like','I like milk.','पसंद'],['play','Let us play.','खेलना'],['this','This is a hat.','यह'],['big','The elephant is big.','बड़ा']],
+[['little','The ant is little.','छोटा'],['red','The apple is red.','लाल'],['yes','Yes, I can.','हाँ'],['no','No, thank you.','नहीं'],['up','Look up.','ऊपर'],['down','Sit down.','नीचे']]];
+const RT=[
+['The Cat','🐱',[['🐱','This is a cat.'],['😺','The cat is big.'],['🐈','The cat can sit on a mat.'],['❤️','I like the cat.']],[['What is big?','The cat',['The dog','The hen','The pig']],['Where can the cat sit?','On a mat',['In a pot','On a bus','In a van']]]],
+['The Sun','☀️',[['👆','Look up!'],['☀️','I can see the sun.'],['🔥','The sun is hot.'],['🎉','It is a fun day.']],[['What can I see?','The sun',['The moon','A bus','A cat']],['The sun is …','Hot',['Cold','Wet','Little']]]],
+['A Big Pig','🐷',[['🐷','Look at the pig.'],['🩷','The pig is big and pink.'],['🟤','The pig can dig in the mud.'],['😊','The pig is happy.']],[['What colour is the pig?','Pink',['Red','Green','Black']],['Where can the pig dig?','In the mud',['In a cup','On a bed','In a bus']]]],
+['My Hen','🐔',[['🐔','I have a hen.'],['🔴','The hen is red.'],['☀️','The hen sat in the sun.'],['🥚','The hen has ten eggs.']],[['What colour is the hen?','Red',['Blue','Pink','Black']],['How many eggs?','Ten',['Two','Six','One']]]],
+['The Red Bus','🚌',[['🚌','Here is a bus.'],['🔴','The bus is red.'],['👨‍👩‍👧','We go in the bus.'],['💨','The bus can go fast.']],[['What colour is the bus?','Red',['Yellow','Green','Blue']],['The bus can go …','Fast',['Up a tree','In a box','To sleep']]]],
+['My Pet Dog','🐶',[['🐶','I have a pet dog.'],['🏷️','His name is Tom.'],['🏃','Tom can run and jump.'],['⚽','I play with Tom.']],[['What is the dog’s name?','Tom',['Sam','Raj','Bob']],['What can Tom do?','Run and jump',['Fly','Swim and sing','Read']]]],
+['The Little Bug','🐛',[['🐛','A little bug sat on a rug.'],['💚','The bug is green.'],['🍃','The bug likes to eat a leaf.'],['😴','Then the bug had a nap.']],[['Where did the bug sit?','On a rug',['On a cup','In a pot','On a bus']],['What does the bug eat?','A leaf',['A bun','An egg','A fish']]]],
+['Fun at the Park','🛝',[['🏞️','We go to the park.'],['🌳','I see a big tree.'],['🛝','We play on the slide.'],['😄','It is so much fun!']],[['Where do we go?','To the park',['To the shop','To school','To bed']],['What is big?','The tree',['The slide','The ant','The ball']]]],
+['Rain, Rain','🌧️',[['🌧️','Look, it is rain!'],['☂️','I have a big umbrella.'],['💦','I jump in the water.'],['🦶','My feet get wet.']],[['What do I have?','An umbrella',['A hat','A cat','A bus']],['My feet get …','Wet',['Hot','Big','Red']]]],
+['Lunch Time','🍎',[['🕛','It is lunch time.'],['🍎','I have an apple and a bun.'],['🍚','My friend has rice.'],['😋','We eat and talk. Yum!']],[['What does my friend have?','Rice',['An apple','A bun','Milk']],['What time is it?','Lunch time',['Bed time','Bath time','Play time']]]]];
+/* ---------- STORY TIME (learn tables and topics through stories) ----------
+   Table stories: [n, owner emoji, owner (one), owners (many), thing, Hindi owner, Hindi thing, the story line, Hindi line, trick, Hindi trick].
+   Stories: pages are ['p', picture, English, Hindi] or ['q', picture, question, answer, wrong answers, why, harder version for Class 3–5].
+   Done: S.sy[child]['t7'] (table of 7) or ['s2'] (third story) = day. */
+const TS=[
+[2,'🧒','child','children','shoes','बच्चे','जूते','Every child has 2 shoes. Let us count the shoes!','हर बच्चे के 2 जूते होते हैं। चलो जूते गिनें!','The table of 2 is just doubling. 2 × 7 = 7 + 7 = 14.','2 का पहाड़ा मतलब दुगना। 2 × 7 = 7 + 7 = 14।'],
+[3,'🛺','auto','autos','wheels','ऑटो','पहिये','An auto has 3 wheels. A line of autos is coming!','ऑटो के 3 पहिये होते हैं। ऑटो की लाइन आ रही है!','Count in 3s: jump over two numbers each time: 3, 6, 9, 12.','3-3 करके गिनो: हर बार दो संख्याएँ छोड़ो: 3, 6, 9, 12।'],
+[4,'🐄','cow','cows','legs','गाय','पैर','A cow has 4 legs. The cows are walking to the field.','गाय के 4 पैर होते हैं। गायें खेत की ओर जा रही हैं।','Double, then double again: 4 × 6 → 6 + 6 = 12 → 12 + 12 = 24.','दुगना करो, फिर दोबारा दुगना: 4 × 6 → 12 → 24।'],
+[5,'✋','hand','hands','fingers','हाथ','उँगलियाँ','One hand has 5 fingers. Let us count the fingers of many hands!','एक हाथ में 5 उँगलियाँ होती हैं। कई हाथों की उँगलियाँ गिनें!','Every answer ends in 5 or 0: 5, 10, 15, 20, 25.','हर जवाब के आख़िर में 5 या 0 आता है: 5, 10, 15, 20, 25।'],
+[6,'🐜','ant','ants','legs','चींटी','पैर','An ant has 6 legs. Here comes a line of ants!','चींटी के 6 पैर होते हैं। चींटियों की लाइन आ रही है!','6 times an even number ends with that number: 6 × 4 = 24, 6 × 8 = 48.','6 को सम संख्या से गुणा करो तो जवाब उसी अंक पर ख़त्म: 6 × 4 = 24, 6 × 8 = 48।'],
+[7,'📅','week','weeks','days','हफ़्ते','दिन','A week has 7 days. How many days are in many weeks?','एक हफ़्ते में 7 दिन होते हैं। कई हफ़्तों में कितने दिन?','Remember 7 × 8 = 56 with 5, 6, 7, 8: fifty-six is seven times eight!','7 × 8 = 56 ऐसे याद करो: 5, 6, 7, 8 क्रम में!'],
+[8,'🕷️','spider','spiders','legs','मकड़ी','पैर','A spider has 8 legs. The spiders are making webs!','मकड़ी के 8 पैर होते हैं। मकड़ियाँ जाल बना रही हैं!','Double three times: 8 × 3 → 3 → 6 → 12 → 24.','तीन बार दुगना करो: 8 × 3 → 6 → 12 → 24।'],
+[9,'📦','box','boxes','laddoos','डिब्बे','लड्डू','Each box has 9 laddoos. The sweet shop is packing boxes!','हर डिब्बे में 9 लड्डू हैं। मिठाई की दुकान डिब्बे भर रही है!','Tens go up, ones go down: 09, 18, 27, 36, 45. The digits always add up to 9.','दहाई बढ़ती है, इकाई घटती है: 09, 18, 27, 36, 45। दोनों अंकों का जोड़ हमेशा 9।'],
+[10,'🧒','child','children','toes','बच्चे','उँगलियाँ (पैर की)','Every child has 10 toes. Shoes off, let us count toes!','हर बच्चे के पैरों में 10 उँगलियाँ होती हैं। जूते उतारो, गिनो!','Just put a 0 at the end: 10 × 6 = 60.','बस आख़िर में 0 लगा दो: 10 × 6 = 60।'],
+[11,'⚽','team','teams','players','टीम','खिलाड़ी','A football team has 11 players. The teams are coming to play!','फ़ुटबॉल टीम में 11 खिलाड़ी होते हैं। टीमें खेलने आ रही हैं!','Up to 9, write the number twice: 11 × 4 = 44, 11 × 7 = 77.','9 तक, संख्या को दो बार लिखो: 11 × 4 = 44, 11 × 7 = 77।'],
+[12,'🥚','tray','trays','eggs','ट्रे','अंडे','One tray holds 12 eggs. That is called a dozen!','एक ट्रे में 12 अंडे आते हैं। इसे दर्जन कहते हैं!','Break 12 into 10 and 2: 12 × 6 = 60 + 12 = 72.','12 को 10 और 2 में तोड़ो: 12 × 6 = 60 + 12 = 72।']];
+const STS=[
+['Raju’s Mango Tree','🥭','Plants · Adding · Sharing',[
+ ['p','🌰','Raju put a mango seed in the soil.','राजू ने मिट्टी में आम की गुठली बोई।'],
+ ['p','💧☀️','Every day he gave it water. The sun gave it light.','वह रोज़ पानी देता था। सूरज उसे रोशनी देता था।'],
+ ['p','🌱','One day, a little plant came out! Its roots went down and its stem came up.','एक दिन छोटा-सा पौधा निकला! जड़ें नीचे गईं और तना ऊपर आया।'],
+ ['q','🌱','Which part of the plant goes down into the soil?','Roots',['Leaves','Flower','Fruit'],'Roots go down and drink water from the soil.'],
+ ['p','🌳','Years later, it was a big tree full of mangoes.','कुछ सालों बाद वह आमों से भरा बड़ा पेड़ बन गया।'],
+ ['q','🥭🥭🥭 + 🥭🥭','Raju picked 3 mangoes. Then he picked 2 more. How many mangoes?','5',['4','6','7'],'3 + 2 = 5.',['Raju picked 24 mangoes. Then he picked 18 more. How many mangoes?','42',['32','41','52'],'24 + 18 = 42.']],
+ ['p','👦👧','His friends came to play. Raju shared his mangoes.','उसके दोस्त खेलने आए। राजू ने आम बाँटे।'],
+ ['q','🥭','Raju had 5 mangoes. He gave 2 to Meena. How many are left?','3',['2','4','7'],'5 − 2 = 3.',['Raju shared 42 mangoes equally among 6 friends. How many did each get?','7',['6','8','9'],'42 ÷ 6 = 7.']],
+ ['p','😊','Sharing made everyone happy, and the tree gave shade to all.','बाँटने से सब ख़ुश हुए, और पेड़ ने सबको छाया दी।']]],
+['Momo’s Banana Party','🐒','Table of 3 · Animals · English',[
+ ['p','🐒','Momo the monkey had a birthday party.','मोमो बंदर की जन्मदिन की पार्टी थी।'],
+ ['p','🐒🐒🐒','3 friends came. Momo gave each friend 3 bananas.','3 दोस्त आए। मोमो ने हर दोस्त को 3 केले दिए।'],
+ ['q','🍌🍌🍌  🍌🍌🍌  🍌🍌🍌','3 friends got 3 bananas each. How many bananas in all?','9',['6','12','8'],'3 groups of 3: 3 × 3 = 9.',['Then 4 more friends came. Now 7 friends got 3 bananas each. How many bananas?','21',['18','24','10'],'7 × 3 = 21.']],
+ ['p','🐘','Ellie the elephant came too. She is big and has a long trunk.','एली हाथी भी आई। वह बड़ी है और उसकी लंबी सूँड है।'],
+ ['q','🐘','Which animal has a long trunk?','Elephant',['Monkey','Lion','Cat'],'An elephant has a long trunk.'],
+ ['p','🎂','They cut a big cake. It was so yummy!','उन्होंने बड़ा केक काटा। वह बहुत स्वादिष्ट था!'],
+ ['q','🎂','Choose the right word: The cake ___ yummy.','is',['are','am','be'],'One cake, so we say "is": The cake is yummy.'],
+ ['p','🎉','Everyone sang and danced. What a fun party!','सबने गाना गाया और नाचे। कितनी मज़ेदार पार्टी थी!']]],
+['Little Ant’s Long Walk','🐜','Insects · Counting · Teamwork',[
+ ['p','🐜','Little Ant wanted to find some food.','नन्ही चींटी खाना ढूँढने निकली।'],
+ ['q','🐜','How many legs does an ant have?','6',['4','8','2'],'All insects have 6 legs.'],
+ ['p','🪨🪨🪨','She walked past 1 stone, 2 stones, 3 stones…','वह 1 पत्थर, 2 पत्थर, 3 पत्थर पार करती गई…'],
+ ['q','🪨','What number comes after 3?','4',['2','5','6'],'Counting: 3, 4, 5.',['Stone 49, stone 50, then stone ___?','51',['52','60','40'],'After 50 comes 51.']],
+ ['p','🍬','She found a big sweet! It was too heavy for her.','उसे एक बड़ी मिठाई मिली! वह उसके लिए बहुत भारी थी।'],
+ ['p','🐜🐜🐜🐜🐜','She called her friends. 5 ants came to help.','उसने दोस्तों को बुलाया। 5 चींटियाँ मदद करने आईं।'],
+ ['q','🐜🐜🐜🐜🐜 + 🐜','5 friends and Little Ant. How many ants in all?','6',['5','7','4'],'5 + 1 = 6.',['10 ants carry the sweet. Each ant has 6 legs. How many legs in all?','60',['16','50','66'],'10 × 6 = 60.']],
+ ['p','🏠','Together they carried it home. Teamwork makes us strong!','सबने मिलकर उसे घर पहुँचाया। मिलकर काम करने से हम ताकतवर बनते हैं!']]],
+['Priya’s Little Shop','🏪','Money · Polite words',[
+ ['p','🏪','Priya set up a little toy shop at home.','प्रिया ने घर पर खिलौनों की छोटी दुकान लगाई।'],
+ ['p','🖍️ ₹5   🎈 ₹3','A crayon costs ₹5. A balloon costs ₹3.','एक crayon ₹5 का है। एक गुब्बारा ₹3 का।'],
+ ['q','🖍️ 🎈','Aman buys a crayon and a balloon. How much does he pay?','₹8',['₹7','₹9','₹2'],'₹5 + ₹3 = ₹8.',['Aman buys 4 balloons. How much does he pay?','₹12',['₹7','₹15','₹10'],'4 × ₹3 = ₹12.']],
+ ['q','💵','Aman gives ₹10 for things that cost ₹8. How much money comes back?','₹2',['₹3','₹1','₹8'],'₹10 − ₹8 = ₹2.',['Aman gives ₹20 for balloons that cost ₹12. How much comes back?','₹8',['₹12','₹7','₹10'],'₹20 − ₹12 = ₹8.']],
+ ['p','🙏','Aman said, "Thank you!" Priya smiled.','अमन ने कहा, "Thank you!" प्रिया मुस्कुराई।'],
+ ['q','😊','What do we say when someone says "Thank you"?','You are welcome.',['Sorry.','Good night.','Go home.'],'We say "You are welcome."'],
+ ['p','🐷','Priya saved her coins in her piggy bank.','प्रिया ने सिक्के अपनी गुल्लक में बचा लिए।']]],
+['The Water Drop’s Trip','💧','Water cycle · Weather · Rhyme',[
+ ['p','☀️💧','The sun was hot. A little water drop in the pond got warm.','धूप तेज़ थी। तालाब की एक नन्ही बूँद गरम हो गई।'],
+ ['p','☁️','It went up into the sky as vapour and joined a cloud.','वह भाप बनकर आसमान में गई और बादल में मिल गई।'],
+ ['q','☁️','Water goes up into the sky when the sun makes it ___.','warm',['cold','hard','red'],'Warm water turns into vapour and rises.',['Water turning into vapour is called ___.','Evaporation',['Melting','Freezing','Condensation'],'Water to vapour is evaporation.']],
+ ['p','🌧️','The cloud got heavy with drops. Down came the rain!','बादल बूँदों से भारी हो गया। बारिश होने लगी!'],
+ ['q','🌧️','Rain falls from ___.','Clouds',['Trees','Stones','Houses'],'Rain comes from clouds.'],
+ ['p','🌈','Then the sun came out again. Look, a rainbow!','फिर धूप निकली। देखो, इंद्रधनुष!'],
+ ['q','🌂','Finish the rhyme: "Rain, rain, go ___."','away',['up','on','in'],'"Rain, rain, go away."'],
+ ['p','💧','The drop fell back into the pond. Soon its trip will start again!','बूँद फिर तालाब में आ गिरी। जल्दी ही उसकी यात्रा फिर शुरू होगी!']]],
+['Grandpa’s Clock','🕰️','Time · Days of the week',[
+ ['p','🕰️','Grandpa has an old clock. Tick, tock, tick, tock!','दादाजी के पास पुरानी घड़ी है। टिक, टॉक, टिक, टॉक!'],
+ ['p','🕖','Tara wakes up at 7 o’clock.','तारा 7 बजे उठती है।'],
+ ['q','🕘','School starts 2 hours after 7 o’clock. What time is that?','9 o’clock',['8 o’clock','10 o’clock','5 o’clock'],'7 + 2 = 9, so 9 o’clock.',['Tara leaves at 7:30. The bus takes 30 minutes. When does she reach school?','8:00',['7:45','8:30','7:00'],'7:30 + 30 minutes = 8:00.']],
+ ['p','📅','Today is Monday. Grandpa’s birthday is on Wednesday.','आज सोमवार है। दादाजी का जन्मदिन बुधवार को है।'],
+ ['q','📅','Today is Monday. Which day comes next?','Tuesday',['Sunday','Friday','Wednesday'],'Monday, then Tuesday.',['Today is Monday. The birthday is on Wednesday. How many days to wait?','2',['1','3','7'],'Tuesday, Wednesday: 2 days.']],
+ ['p','🎂','On Wednesday, Tara made a card for Grandpa.','बुधवार को तारा ने दादाजी के लिए card बनाया।'],
+ ['p','❤️','Grandpa smiled. "Time with you is my best time!"','दादाजी मुस्कुराए। "तुम्हारे साथ बिताया समय सबसे अच्छा है!"']]],
+['Bunny’s Pattern Garden','🐰','Patterns · Number series · Plants',[
+ ['p','🐰','Bunny planted flowers in a long row.','बनी ने एक लंबी लाइन में फूल लगाए।'],
+ ['p','🌷🌼🌷🌼','Red, yellow, red, yellow…','लाल, पीला, लाल, पीला…'],
+ ['q','🌷 🌼 🌷 🌼 🌷 ?','What comes next?','🌼',['🌷','🌻','🍎'],'Red and yellow take turns.'],
+ ['p','🥕','Then she planted carrots in groups: 2, 4, 6…','फिर उसने गाजर ऐसे लगाईं: 2, 4, 6…'],
+ ['q','🥕','2, 4, 6, ? What comes next?','8',['7','9','10'],'Add 2 each time.',['5, 10, 15, 20, ? What comes next?','25',['21','30','24'],'Add 5 each time.']],
+ ['p','💧☀️','Bunny knows plants need water, air and sunlight.','बनी जानती है कि पौधों को पानी, हवा और धूप चाहिए।'],
+ ['q','🌱','What do plants need to grow?','Water and sunlight',['Toys and games','Only stones','Chips and candy'],'Plants need water, air and sunlight.'],
+ ['p','😊','Bunny’s garden was the prettiest in the forest!','बनी का बगीचा जंगल में सबसे सुंदर था!']]],
+['Tia the Healthy Hero','🦸','Food & health · English',[
+ ['p','🦸','Tia wants to be strong like a hero.','टिया हीरो जैसी ताकतवर बनना चाहती है।'],
+ ['p','🍎🥛','She eats fruits and drinks milk.','वह फल खाती है और दूध पीती है।'],
+ ['q','💪','Which food helps Tia grow strong?','Fruits',['Chips','Candy','Cold drink'],'Fruits give us vitamins.'],
+ ['p','🧼','Before eating, she washes her hands with soap.','खाने से पहले वह साबुन से हाथ धोती है।'],
+ ['q','🧼','Why do we wash our hands?','To remove germs',['To get wet','To play','To sleep'],'Soap removes germs.'],
+ ['p','🏃','She plays outside and runs every day.','वह रोज़ बाहर खेलती और दौड़ती है।'],
+ ['q','🏃','Choose the right word: Tia ___ every day.','runs',['run','running','runned'],'Tia is one person, so we say "runs".'],
+ ['p','😴','At night, she sleeps early. Tia is a happy hero!','रात को वह जल्दी सोती है। टिया एक ख़ुश हीरो है!']]]];
 
 /* ---------- STATE ----------
    Version 2 storage: "2|number|time|checksum|data" in KEY, a full copy with daily snapshots in IndexedDB.
@@ -1134,7 +1273,7 @@ function marks(){for(const b of document.querySelectorAll('button.on,button[aria
 document.addEventListener('click',()=>requestAnimationFrame(marks));
 /* anything unexpected: say it simply, keep the progress, offer a way out */
 addEventListener('error',e=>{if(!e.message||/ResizeObserver/.test(e.message))return;$('#oops').classList.remove('hide')});$('#oopsB').onclick=()=>location.reload();
-function show(id){if(!RESTFREE.has(id)&&restWhy())id='rest';if(id==='rest')renderRest();const go=moved(id);for(const s of['home','game','play','end','parent','ws','draw','ailab','mbook','voice','rest','lesson'])$('#'+s).classList.toggle('hide',s!==id);vStop();go()}
+function show(id){if(!RESTFREE.has(id)&&restWhy())id='rest';if(id==='rest')renderRest();const go=moved(id);for(const s of['home','game','play','end','parent','ws','draw','ailab','mbook','voice','rest','lesson','read','story'])$('#'+s).classList.toggle('hide',s!==id);vStop();go()}
 const SUBT={t:'Times tables',m:'Numbers & sums',l:'Patterns & puzzles',e:'Words & grammar',s:'World around us',a:'Learn how AI works'};
 function renderHome(){
   $('#kids').innerHTML=S.kids.map((k,i)=>`<button class="kid ${i===S.cur?'on':''}" data-k="${i}"><b>${esc(k.name)}</b><span>Class ${k.cls} · ${totalStars(i)}★</span></button>`).join('');
@@ -1154,7 +1293,7 @@ $('#kids').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(
 /* ---------- SHEET + AI ---------- */
 const dots=s=>{const [a,b]=stepOf(S.cur,s);return `<span class="dots" role="img" aria-label="Difficulty step ${a} of ${b}">${Array.from({length:b},(_,i)=>`<i class="${i<a?'f':''}"></i>`).join('')}</span>`};
 let SUB='m',sampleFn=null;const AIB={};
-document.querySelectorAll('.world').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.s==='d')return openDraw();if(b.dataset.s==='v')return openVoice();SUB=b.dataset.s;$('#aiX').classList.toggle('hide',SUB!=='a');$('#shT').textContent=NAMES[SUB];$('.sh').style.setProperty('--c',COL[SUB]);$('#tPick').classList.toggle('hide',SUB!=='t');if(SUB==='t')renderPick();$('#shLv').innerHTML=SUB==='a'?'':`${dots(SUB)} <span>Questions change to suit you</span>`;const n=(AIB[aiK()]||[]).length;$('#aiMsg').textContent=n?`${n} AI questions ready — they will be mixed into the next rounds.`:'';$('#sheet').classList.remove('hide')}));
+document.querySelectorAll('.world').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.s==='d')return openDraw();if(b.dataset.s==='v')return openVoice();if(b.dataset.s==='r')return openRead();if(b.dataset.s==='y')return openStory();SUB=b.dataset.s;$('#aiX').classList.toggle('hide',SUB!=='a');$('#shT').textContent=NAMES[SUB];$('.sh').style.setProperty('--c',COL[SUB]);$('#tPick').classList.toggle('hide',SUB!=='t');if(SUB==='t')renderPick();$('#shLv').innerHTML=SUB==='a'?'':`${dots(SUB)} <span>Questions change to suit you</span>`;const n=(AIB[aiK()]||[]).length;$('#aiMsg').textContent=n?`${n} AI questions ready — they will be mixed into the next rounds.`:'';$('#sheet').classList.remove('hide')}));
 $('#shX').onclick=()=>$('#sheet').classList.add('hide');
 function renderPick(){const L2=lvl(kid().cls),list=L2===1?[2,3,4,5,6,7,8,9,10]:[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];if(TBL&&!list.includes(TBL))TBL=0;
   $('#tSel').innerHTML=`<button data-t="0" class="${TBL?'':'on'}">Mix</button>`+list.map(n=>`<button data-t="${n}" class="${TBL===n?'on':''}">${n}</button>`).join('');
@@ -1837,6 +1976,9 @@ function readBackup(txt){const bad=m=>{throw{bk:m}},obj=(v,n)=>v&&typeof v==='ob
     for(const[a,b]of Object.entries(obj(x.e,nm))){const[c,g]=a.split('|');if(!Object.hasOwn(CN,c)||!Object.hasOwn(DG,g))bad(nm);r.e[c+'|'+g]=int(b,nm,1,1e5)}N.log[i][k]=r}});
   if(s.les!=null)N.les=arr(s.les,'lessons',K).map(l=>{if(l==null)return{};obj(l,'lessons');const o={};for(const[k,v]of Object.entries(l)){if(!Object.hasOwn(LES,k))bad('lessons');o[k]=day(v,'lessons')}return o});
   if(s.spk!=null)N.spk=arr(s.spk,'speak',K).map(l=>{if(l==null)return{};obj(l,'speak');const o={};for(const[k,v]of Object.entries(l)){if(!Object.hasOwn(SPK,k))bad('speak');o[k]=day(v,'speak')}return o});
+  if(s.rd!=null)N.rd=arr(s.rd,'reading',K).map(l=>{if(l==null)return{};obj(l,'reading');const o={};for(const[k,v]of Object.entries(l)){if(!rdKeys().includes(k))bad('reading');o[k]=day(v,'reading')}return o});
+  if(s.sy!=null)N.sy=arr(s.sy,'stories',K).map(l=>{if(l==null)return{};obj(l,'stories');const o={};for(const[k,v]of Object.entries(l)){if(!syKeys().includes(k))bad('stories');o[k]=day(v,'stories')}return o});
+  if(s.art!=null)N.art=arr(s.art,'drawing days',K).map(l=>{if(l==null)return{};obj(l,'drawing days');if(Object.keys(l).length>70)bad('drawing days');const o={};for(const[k,v]of Object.entries(l)){if(day(k,'drawing days')!==k||v!==1)bad('drawing days');o[k]=1}return o});
   const g=(d.gallery==null?[]:arr(d.gallery,'gallery',9)).map(x=>{obj(x,'gallery');if(typeof x.d!=='string'||x.d.length>2e6||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(x.d))bad('gallery की फ़ोटो');return{k:int(x.k,'gallery',0,K-1),d:x.d}});
   return{state:N,gallery:g,date:typeof d.date==='string'?d.date.slice(0,20):''}}
 /* writes both parts, or puts the old ones back */
@@ -1912,9 +2054,9 @@ const TR={'Parents':'माता-पिता','Tables':'पहाड़े','M
 'Time for a rest':'अब आराम का समय','A short break':'छोटा सा break','It is not play time now':'अभी खेलने का समय नहीं है','Try one of these':'इनमें से कुछ करो','I am ready':'मैं तैयार हूँ','A new version is ready. Progress stays safe.':'नया version तैयार है। Stars सुरक्षित रहेंगे।','Later':'बाद में','Update':'Update','OK':'ठीक है'};
 const TRP=[[/^Your last game is waiting: (\d+) of (\d+) done\.$/,(a,b)=>`पिछला खेल बाकी है: ${b} में से ${a} हुए।`],[/^(\d+)★$/,a=>a+'★'],[/^Good try\. The answer is (.+)$/,a=>`अच्छी कोशिश। सही जवाब है ${a}`],[/^Yes! (".+")$/,a=>`हाँ! ${a}`],[/^Good try! It was (".+")\. You chose (".+")\.$/,(a,b)=>`अच्छी कोशिश! यह ${a} था। तुमने ${b} चुना।`],[/^Class (\d) · (\d+)★$/,(a,b)=>`Class ${a} · ${b}★`],[/^Level (\d+) · (.+)$/,(a,b)=>`Level ${a} · ${{Starter:'शुरुआत',Explorer:'खोजी',Thinker:'सोचने वाला','Smart Star':'चमकता तारा',Champion:'Champion',Genius:'Genius',Legend:'Legend'}[b]||b}`],[/^(\d+) stars? to next level$/,a=>`अगले level तक ${a} stars`],[/^Today: (\d+) of (\d+)$/,(a,b)=>`आज: ${b} में से ${a}`],[/^(\d+) days? in a row$/,a=>`लगातार ${a} दिन`],[/^Try old ones again: (\d+) of (\d+)$/,(a,b)=>`पुराने सवाल: ${b} में से ${a}`],[/^(\d+)★ · (\d+)% right$/,(a,b)=>`${a}★ · ${b}% सही`],[/^(\d+) to fix( · (\d+) (repeated|mastered))?$/,(a,b,c,d)=>`${a} बाकी${c?` · ${c} ${d==='repeated'?'बार-बार':'पक्के'}`:''}`],[/^Good try! The answer is (.+)$/,a=>`अच्छी कोशिश! सही जवाब है ${a}`],[/^(\d+) in a row!$/,a=>`लगातार ${a} सही!`],[/^(\d+) of (\d+) right$/,(a,b)=>`${b} में से ${a} सही`],[/^Try (\d+) again$/,a=>`${a} सवाल फिर से करो`],[/^(Extra practice|Practice): (.+)$/,(a,b)=>`अभ्यास: ${(Object.values(CN).find(x=>x[0]===b)||[b,b])[1]}`],[/^Round (\d) of 3\. (.+)$/,(a,b)=>`${a}/3 · ${TR[b]||b}`],[/^(\d+) cards left\. Tap the card to turn it\.$/,a=>`${a} cards बाकी। Card छूकर पलटो।`],[/^Moves: (\d+)$/,a=>`चालें: ${a}`],[/^Practise all mistakes · (\d+)$/,a=>`सब दोहराओ · ${a}`],[/^Only (.+)$/,a=>`सिर्फ़ ${TR[a]||a}`],[/^(\d+) questions?$/,a=>`${a} सवाल`],[/^(To fix|Repeated|Mastered) · (\d+)$/,(a,b)=>`${{'To fix':'बाकी',Repeated:'बार-बार',Mastered:'पक्के'}[a]} · ${b}`],[/^Missed (\d+) times$/,a=>`${a} बार छूटा`],[/^Mastered (.+)$/,a=>`पक्का ${a}`],[/^(\d+) of (\d+) · Listen, then tap the right (word|picture)$/,(a,b,c)=>`${a}/${b} · सुनो, फिर सही ${c==='word'?'शब्द':'चित्र'} छुओ`],[/^You got (\d+) right and (\d+) stars?\.(.*)$/,(a,b,c)=>`${a} सही किए और ${b} star मिले।${/target is done/.test(c)?' आज का काम पूरा!':''}`],[/^Table of (\d+)$/,a=>`${a} का पहाड़ा`],[/^(\d+) minutes? left\. Finish this one\.$/,a=>`${a} मिनट बचे हैं। इसे पूरा कर लो।`],[/^(.+)'s turn$/,a=>`अब ${a} की बारी`],[/^Today: (\d+) right answers in (\d+) minutes?\. Well done!$/,(a,b)=>`आज ${b} मिनट में ${a} जवाब सही। शाबाश!`],[/^Ready in (\d+)$/,a=>`${a} सेकंड रुको`],[/^Come back after (.+)\.$/,a=>`${a} के बाद आना।`]];
 function trText(t){const k=t.trim().replace(/\s+/g,' ');if(!k||!/[A-Za-z]/.test(k))return null;if(Object.hasOwn(TR,k))return TR[k]===k?null:TR[k];for(const c in CN)if(CN[c][0]===k)return CN[c][1];for(const[r,f]of TRP){const m=r.exec(k);if(m)return f(...m.slice(1))}return null}
-const TRNO='.spS,.lnEn,.lnPic,.lnTi,.lnT b,.q,.pic,.opt,.mt,.mp,.mo,.mr b,.my,.mw b,.hit,.fbk b,.fbk p,.tg,.chip,.mc,.wdc .w,.tl2,.prompt,.pr button,#qHiT,#kids b,[lang=hi],#prOut,#dFb,#stTxt,svg,style,script';
+const TRNO='.mixn,.tsTx b,.rdW,.rdSplit,.rdSen,.rdTx,.spS,.lnEn,.lnPic,.lnTi,.lnT b,.q,.pic,.opt,.mt,.mp,.mo,.mr b,.my,.mw b,.hit,.fbk b,.fbk p,.tg,.chip,.mc,.wdc .w,.tl2,.prompt,.pr button,#qHiT,#kids b,[lang=hi],#prOut,#dFb,#stTxt,svg,style,script';
 function trTree(r){if(r.nodeType===3){const p=r.parentElement;if(p&&!p.closest(TRNO)){const n=trText(r.data);if(n&&n!==r.data.trim())r.data=r.data.replace(r.data.trim(),n)}return}if(r.nodeType!==1||r.closest(TRNO))return;const w=document.createTreeWalker(r,4),l=[];while(w.nextNode())l.push(w.currentNode);l.forEach(trTree)}
-function hindiOn(){for(const id of['live','home','sheet','game','play','end','mbook','voice','draw','ailab','rest','toast','lesson']){const e=$('#'+id);trTree(e);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trTree(m.target);else m.addedNodes.forEach(trTree)}}).observe(e,{childList:true,subtree:true,characterData:true})}}
+function hindiOn(){for(const id of['live','home','sheet','game','play','end','mbook','voice','draw','ailab','rest','toast','lesson','read','story']){const e=$('#'+id);trTree(e);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trTree(m.target);else m.addedNodes.forEach(trTree)}}).observe(e,{childList:true,subtree:true,characterData:true})}}
 /* ---------- SCREEN TIME (set by a parent for each child; everything is off until then) ----------
    S.lim[i] = {m minutes a day, b minutes before a break, f-t play hours}; the day log keeps tm seconds used, xt extra seconds, xu free until */
 const limOf=i=>Object.assign({m:0,b:0,f:0,t:24},(S.lim&&S.lim[i])||{}),usedToday=i=>{const x=LG(i)[today()];return x&&x.tm||0};let act=Date.now(),sess=0,late=0,warned='',brkAt=0,brkT=0;
@@ -1985,7 +2127,7 @@ function salvage(st){const lost=[],n=v=>{v=Math.floor(Number(v));return Number.i
     const B0=O(O(st.brain)[i]),b=out.brain[i]={lv:{},c:{}};for(const part of['lv','c'])for(const[k,v]of Object.entries(O(B0[part])))if(fits({brain:[{lv:{},c:{},[part]:{[k]:v}}]}))b[part][k]=v;else lost.push(k);
     const ids=new Set(),M0=O(st.mb)[i];out.mb[i]=[];for(const e of Array.isArray(M0)?M0.slice(0,250):[]){const r=valid({kids:kids.slice(0,1),cur:0,prog:[],mb:[[e]]});if(r&&!ids.has(r.state.mb[0][0].id)){ids.add(r.state.mb[0][0].id);out.mb[i].push(r.state.mb[0][0])}else lost.push('mb')}
     out.log[i]={};for(const[k,v]of Object.entries(O(O(st.log)[i])).slice(-62))if(fits({log:[{[k]:v}]}))out.log[i][k]=v;else lost.push(k)}
-  if(Array.isArray(st.goal)&&st.goal.length===K&&st.goal.every(x=>Number.isInteger(x)&&x>=5&&x<=100))out.goal=st.goal.slice();if(valid(Object.assign({},out,{lim:st.lim}))&&st.lim)out.lim=st.lim;if(st.les&&valid(Object.assign({},out,{les:st.les})))out.les=st.les;if(st.spk&&valid(Object.assign({},out,{spk:st.spk})))out.spk=st.spk;const r=valid(out);return r?{state:r.state,lost:lost.length}:null}
+  if(Array.isArray(st.goal)&&st.goal.length===K&&st.goal.every(x=>Number.isInteger(x)&&x>=5&&x<=100))out.goal=st.goal.slice();if(valid(Object.assign({},out,{lim:st.lim}))&&st.lim)out.lim=st.lim;if(st.les&&valid(Object.assign({},out,{les:st.les})))out.les=st.les;if(st.spk&&valid(Object.assign({},out,{spk:st.spk})))out.spk=st.spk;if(st.rd&&valid(Object.assign({},out,{rd:st.rd})))out.rd=st.rd;if(st.sy&&valid(Object.assign({},out,{sy:st.sy})))out.sy=st.sy;if(st.art&&valid(Object.assign({},out,{art:st.art})))out.art=st.art;const r=valid(out);return r?{state:r.state,lost:lost.length}:null}
 async function copies(){const out=[];try{for(const k of await idbKeys()){if(k==='bad'||String(k).startsWith('draft:'))continue;const c=await idbGet(k),u=c&&unpack(c.raw);if(!u||!u.ok||!looks(u.st))continue;let r=valid(u.st,c.gal)||valid(u.st);if(!r){const s=salvage(u.st);if(!s)continue;r={state:s.state,gallery:[]}}out.push({k,t:c.t||u.t,seq:u.seq,state:r.state,gallery:r.gallery,stars:starsOf(r.state).reduce((a,b)=>a+b,0)})}}catch(e){}return out.sort((a,b)=>b.t-a.t)}
 const tellHome=t=>{$('#recT').textContent=t;$('#recB').classList.toggle('hide',!t)};$('#recX').onclick=()=>tellHome('');
 /* Version 1 -> Version 2: write, read back, compare, and only then use it */
@@ -2098,7 +2240,7 @@ $('#lnBody').addEventListener('click',e=>{const t=e.target.closest('button');if(
 /* the subject sheet gets "Learn first"; a wrong answer can open the lesson for its topic */
 $('#goL').onclick=()=>openLessons(SUB);
 function lesSheet(){const on=LSUB.includes(SUB);$('#goL').classList.toggle('hide',!on);if(!on)return;$('#goLt').textContent='Learn first · Lessons';const n=lesFor(SUB).length,d=lesDone(SUB);$('#goLn').textContent=`${d} of ${n} lessons done`}
-document.querySelectorAll('.world').forEach(b=>b.addEventListener('click',()=>{if(!['d','v'].includes(b.dataset.s))lesSheet()}));
+document.querySelectorAll('.world').forEach(b=>b.addEventListener('click',()=>{if(!['d','v','r','y'].includes(b.dataset.s))lesSheet()}));
 $('#fb').addEventListener('click',e=>{const b=e.target.closest('[data-les]');if(b)openLesson(b.dataset.les,'game')});
 Object.assign(TR,{'Learn first':'पहले सीखो','Learn first · Lessons':'पहले सीखो · Lesson','Start here':'यहाँ से शुरू','Try one':'एक करके देखो','Practise 10 questions':'10 सवाल करो','Read again':'फिर से पढ़ो','All lessons':'सारे lesson','Lesson done ✓':'Lesson पूरा ✓','Back to my game':'अपने खेल पर वापस'});
 TRP.push([/^Lesson · (\d+) of (\d+)$/,(a,b)=>`Lesson · ${b} में से ${a}`],[/^(\d+) of (\d+) lessons done$/,(a,b)=>`${b} में से ${a} lesson पूरे`],[/^Learn: (.+)$/,a=>`सीखो: ${(Object.values(CN).find(x=>x[0]===a)||[a,a])[1]}`]);
@@ -2144,6 +2286,285 @@ $('#vSpk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#vQuit').onclick=()=>{if(!$('#vSpk').classList.contains('hide')){vStop();if(SP)return spkList();return vView('vMenu')}if($('#vMenu').classList.contains('hide'))vView('vMenu');else{renderHome();show('home')}};
 Object.assign(TR,{'Speak English':'English बोलो','Everyday sentences, then talk with me':'रोज़ के वाक्य, फिर मुझसे बात','Speak English, words and tables':'English बोलो, शब्द और पहाड़े','Hear a sentence, then say it. At the end, I ask you questions. Answer out loud!':'वाक्य सुनो, फिर बोलो। आख़िर में मैं सवाल पूछूँगा, बोलकर जवाब देना!','Speak your answer':'जवाब बोलो','Answer like this':'ऐसे जवाब दो','Say it loudly 3 times.':'3 बार ज़ोर से बोलो।','Say your answer out loud.':'अपना जवाब ज़ोर से बोलो।','Next topic':'अगला topic','Do it again':'फिर से करो','All topics':'सारे topic','Topic done ✓':'Topic पूरा ✓','Great!':'शाबाश!','Very good!':'बहुत अच्छा!','Well said!':'बहुत अच्छा बोला!'});
 TRP.push([/^(\d+) of (\d+) · Learn$/,(a,b)=>`${b} में से ${a} · सीखो`],[/^(\d+) of (\d+) · Talk with me$/,(a,b)=>`${b} में से ${a} · मुझसे बात करो`],[/^You said (\d+) of (\d+) well\.$/,(a,b)=>`${b} में से ${a} अच्छे से बोले।`],[/^\+(\d+) stars?( · Topic done ✓)?$/,(a,b)=>`+${a} stars${b?' · Topic पूरा ✓':''}`]);
+/* ---------- READING SCREEN ---------- */
+let RD=null;
+const rdT=(i,k)=>{if(!S.rd)S.rd=[];const o=S.rd[i]||(S.rd[i]={});return k?o[k]:o};
+const rdKeys=()=>[...RF.map((_,i)=>'f'+i),...RS.map((_,i)=>'w'+i),...RT.map((_,i)=>'t'+i)];
+function rdTile(k,big,small,pic){return `<button class="lnT${rdT(S.cur,k)?' done':''}" data-rk="${k}">${pic?`<span class="spP">${pic}</span>`:''}<b>${esc(big)}</b>${small?`<small>${esc(small)}</small>`:''}<i>${rdT(S.cur,k)?'✓':''}</i></button>`}
+function openRead(){if(gate())return;RD=null;show('read');rdMenu()}
+function rdMenu(){RD=null;vStop();$('#rdT').textContent='Reading';const n=rdKeys().filter(k=>rdT(S.cur,k)).length;
+  $('#rdB').innerHTML=`<p class="sub">${n} of ${rdKeys().length} done. Start with word families, then sight words, then stories.</p>
+  <h3 class="rdH">Word families</h3><div class="lnList">${RF.map((f,i)=>rdTile('f'+i,'-'+f[0],f[1].map(x=>x[0]).join(', '),f[1][0][1])).join('')}</div>
+  <h3 class="rdH">Sight words</h3><div class="lnList">${RS.map((s,i)=>rdTile('w'+i,'Set '+(i+1),s.map(x=>x[0]).join(', '))).join('')}</div>
+  <h3 class="rdH">Stories</h3><div class="lnList">${RT.map((t,i)=>rdTile('t'+i,t[0],'',t[1])).join('')}</div>`;if(scrollY>8)scrollTo(0,0)}
+const rdFam=()=>RF[RD.n],rdSet=()=>RS[RD.n],rdSt=()=>RT[RD.n];
+function rdOpen(k){const n=+k.slice(1);RD={k,kind:k[0],n,i:0,ph:'learn',good:0,q:0,cor:0};if(RD.kind==='t')return rdStory(1);rdCard(1)}
+const rdMic=()=>micOn()?`<button class="go mic" data-rd="mic" style="width:100%;margin-top:12px;background:var(--rd)">Read it aloud</button>`:'<p class="msg">Read it aloud.</p>';
+function rdCard(sp){const total=RD.kind==='f'?rdFam()[1].length:rdSet().length;let h,word;
+  if(RD.kind==='f'){const f=rdFam(),w=f[1][RD.i];word=w[0];const on=word.slice(0,word.length-f[0].length);$('#rdT').textContent='-'+f[0]+' words';
+    h=`<div class="pic rdPic${RD.show?'':' rdHide'}" aria-hidden="${RD.show?'false':'true'}">${w[1]}</div><div class="rdW">${esc(word)}</div><div class="rdSplit">${esc(on)} + ${esc(f[0])} = ${esc(word)}</div>
+      <div class="vr"><button class="tb" data-rd="hear">Hear</button><button class="tb" data-rd="slow">Slowly</button><button class="tb" data-rd="pic">${RD.show?'Hide picture':'Show picture'}</button></div>`}
+  else{const s=rdSet()[RD.i];word=s[0];$('#rdT').textContent='Sight words · Set '+(RD.n+1);
+    h=`<div class="rdW">${esc(word)}</div><div class="h" lang="hi">${esc(s[2])}</div><p class="rdSen">${esc(s[1]).replace(new RegExp('\\b('+word+')\\b','i'),'<b>$1</b>')}</p>
+      <div class="vr"><button class="tb" data-rd="hear">Hear</button><button class="tb" data-rd="sen">Hear sentence</button></div>`}
+  $('#rdB').innerHTML=`<p class="hint">${RD.i+1} of ${total} · Read</p><div class="wdc">${h}${rdMic()}<p class="msg" id="rdM" aria-live="polite"></p></div>
+    <div class="btns"><button class="alt" data-rd="prev">Back</button><button class="alt" data-rd="next">${RD.i<total-1?'Next':'Quiz'}</button></div>`;
+  if(sp&&RD.kind==='w')say([[word,'en',.8]])}
+/* quiz: picture -> word for families, heard word -> word for sight words */
+function rdQuizMake(){const L=[];if(RD.kind==='f'){const f=rdFam(),all=RF.flatMap(x=>x[1].map(y=>y[0]));for(const w of shuf(f[1]))L.push({pic:w[1],a:w[0],o:shuf([w[0],...shuf(f[1].map(x=>x[0]).filter(x=>x!==w[0])).slice(0,2),...shuf(all.filter(x=>!f[1].some(y=>y[0]===x))).slice(0,1)])})}
+  else{const s=rdSet();for(const w of shuf(s))L.push({say:w[0],a:w[0],o:shuf([w[0],...shuf(s.map(x=>x[0]).filter(x=>x!==w[0])).slice(0,3)])})}return L}
+function rdQuiz(){RD.ph='quiz';const q=RD.list[RD.q];RD.lock=false;
+  $('#rdB').innerHTML=`<p class="hint">${RD.q+1} of ${RD.list.length} · ${q.pic?'Which word is this?':'Listen, then tap the word'}</p><div class="qcard">${q.pic?`<div class="pic">${q.pic}</div>`:`<button class="go" data-rd="qhear" style="background:var(--rd)">Hear it</button>`}
+    <div class="opts">${q.o.map((o,i)=>`<button class="opt" data-ro="${i}">${esc(o)}</button>`).join('')}</div></div><p class="msg" id="rdM" aria-live="polite"></p>`;
+  if(q.say)say([[q.say,'en',.85]])}
+function rdAns(i){const q=RD.list[RD.q];if(RD.lock)return;RD.lock=true;const ok=q.o[i]===q.a,b=[...document.querySelectorAll('[data-ro]')];b[q.o.indexOf(q.a)].classList.add('ok');if(!ok)b[i].classList.add('no');beep(ok);if(ok)RD.cor++;
+  $('#rdM').textContent=ok?pick(['Well done!','You got it!','Super!']):`Good try! The word is "${q.a}".`;say([[q.a,'en',.85]]);
+  const r=RD;setTimeout(()=>{if(RD!==r||RD.ph!=='quiz')return;RD.q++;RD.q<RD.list.length?rdQuiz():rdEnd(RD.cor,RD.list.length)},ok?1100:2200)}
+function rdStory(sp){const t=rdSt();RD.ph='story';$('#rdT').textContent=t[0];
+  $('#rdB').innerHTML=`<div class="wdc rdStory"><div class="pic">${t[1]}</div><h3>${esc(t[0])}</h3>${t[2].map((s,i)=>`<button class="rdLine" data-rl="${i}"><span class="rdE">${s[0]}</span><span class="rdTx">${esc(s[1])}</span></button>`).join('')}
+    <div class="vr"><button class="tb" data-rd="all">Read to me</button><button class="tb" data-rd="slowall">Slowly</button></div><p class="msg">Tap a line to hear it. Then read it yourself.</p></div>
+    <button class="go" data-rd="qs" style="width:100%;background:var(--rd);margin-top:12px">Answer questions</button>`;if(sp&&V.auto)rdReadAll(.85)}
+function rdReadAll(r){const t=rdSt(),L=document.querySelectorAll('.rdLine');say(t[2].map(s=>[s[1],'en',r,500]),()=>L.forEach(x=>x.classList.remove('on')),n=>L.forEach((x,j)=>x.classList.toggle('on',j===n)))}
+function rdStoryQ(){const t=rdSt(),q=t[3][RD.q];RD.ph='squiz';RD.lock=false;const o=shuf([q[1],...q[2]]);RD.o=o;
+  $('#rdB').innerHTML=`<p class="hint">${RD.q+1} of ${t[3].length} · ${esc(t[0])}</p><div class="qcard"><div class="q">${esc(q[0])}</div><div class="opts lg">${o.map((x,i)=>`<button class="opt" data-rq="${i}">${esc(x)}</button>`).join('')}</div></div>
+    <button class="alt lnAll" data-rd="back2">Read the story again</button><p class="msg" id="rdM" aria-live="polite"></p>`;if(V.auto)say(cut(spEn(q[0]),'en'))}
+function rdSAns(i){const t=rdSt(),q=t[3][RD.q];if(RD.lock)return;RD.lock=true;const ok=RD.o[i]===q[1],b=[...document.querySelectorAll('[data-rq]')];b[RD.o.indexOf(q[1])].classList.add('ok');if(!ok)b[i].classList.add('no');beep(ok);if(ok)RD.cor++;
+  $('#rdM').textContent=ok?'Well done!':`Good try! The answer is "${q[1]}".`;const r=RD;setTimeout(()=>{if(RD!==r||RD.ph!=='squiz')return;RD.q++;RD.q<t[3].length?rdStoryQ():rdEnd(RD.cor,t[3].length)},ok?1100:2400)}
+function rdEnd(c,n){const st=c>=n?3:c>=Math.ceil(n*.6)?2:1,first=!rdT(S.cur,RD.k);rdT(S.cur)[RD.k]=today();const p=P(S.cur,'x');p.stars+=st;p.rounds++;save();RD.ph='end';
+  const ks=rdKeys(),nx=ks[(ks.indexOf(RD.k)+1)%ks.length];
+  $('#rdB').innerHTML=`<div class="wdc"><div class="pic">🌟</div><div class="spS">${c} of ${n} right</div><p class="msg">+${st} stars${first?' · Done ✓':''}</p></div>
+    <div class="btns"><button class="go" data-rd="nx" data-k="${nx}" style="background:var(--rd)">Next</button><button class="alt" data-rd="again">Do it again</button></div><button class="alt lnAll" data-rd="menu">All reading</button>`;
+  if(vOn())say([[`Well done! ${c} of ${n} right.`,'en']])}
+function rdMicGo(){const word=RD.kind==='f'?rdFam()[1][RD.i][0]:rdSet()[RD.i][0],m=$('#rdM'),me=RD,at=RD.i;m.innerHTML='<b class="lis">Listening…</b>';
+  hear('en-IN',(a,err)=>{if(RD!==me||RD.i!==at||RD.ph!=='learn')return;if(!a){m.textContent=hearErr(err);return}const w=word.toLowerCase(),ok=a.some(x=>spW(x).some(y=>y===w||(w.length>3&&lev(y,w)<=1)));
+    if(ok){RD.good++;beep(1);m.textContent=`Great reading! I heard "${word}".`}else{m.textContent=`I heard "${a[0]}". Listen and read again.`;say([[word,'en',.6]])}})}
+$('#rdB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rk)return rdOpen(b.dataset.rk);if(!RD)return;
+  if(b.dataset.ro!=null)return rdAns(+b.dataset.ro);if(b.dataset.rq!=null)return rdSAns(+b.dataset.rq);if(b.dataset.rl!=null)return say([[rdSt()[2][+b.dataset.rl][1],'en',.85]]);
+  const k=b.dataset.rd;if(!k)return;
+  if(k==='menu')return rdMenu();if(k==='again')return rdOpen(RD.k);if(k==='nx')return rdOpen(b.dataset.k);if(k==='mic')return rdMicGo();
+  if(k==='all')return rdReadAll(.85);if(k==='slowall')return rdReadAll(.55);if(k==='qs'){RD.q=0;RD.cor=0;return rdStoryQ()}if(k==='back2'){vStop();return rdStory()}
+  if(k==='qhear')return say([[RD.list[RD.q].say,'en',.85]]);
+  if(RD.ph==='learn'){const word=RD.kind==='f'?rdFam()[1][RD.i][0]:rdSet()[RD.i][0],total=RD.kind==='f'?rdFam()[1].length:rdSet().length;
+    if(k==='hear')return say([[word,'en',.8]]);if(k==='slow')return say([[word,'en',.45]]);if(k==='sen')return say(cut(spEn(rdSet()[RD.i][1]),'en'));if(k==='pic'){RD.show=!RD.show;return rdCard()}
+    if(k==='prev'){if(RD.i>0){RD.i--;RD.show=false;return rdCard(1)}return rdMenu()}
+    if(k==='next'){if(RD.i<total-1){RD.i++;RD.show=false;return rdCard(1)}RD.list=rdQuizMake();RD.q=0;RD.cor=0;return rdQuiz()}}});
+$('#rdX').onclick=()=>{vStop();if(RD&&RD.ph!=='end'&&RD.ph!=='learn'&&RD.ph!=='story'){RD.ph='learn';RD.i=0;return RD.kind==='t'?rdStory():rdCard()}if(RD)return rdMenu();renderHome();show('home')};
+Object.assign(TR,{'Reading':'पढ़ना','Word families, sight words, stories':'शब्द परिवार, ज़रूरी शब्द, कहानियाँ','Word families':'शब्द परिवार','Sight words':'ज़रूरी शब्द','Stories':'कहानियाँ','Read it aloud':'ज़ोर से पढ़ो','Read it aloud.':'ज़ोर से पढ़ो।','Show picture':'चित्र देखो','Hide picture':'चित्र छिपाओ','Hear sentence':'वाक्य सुनो','Quiz':'Quiz','Read to me':'पढ़कर सुनाओ','Tap a line to hear it. Then read it yourself.':'लाइन छूकर सुनो, फिर ख़ुद पढ़ो।','Answer questions':'सवालों के जवाब दो','Read the story again':'कहानी फिर पढ़ो','All reading':'सारी पढ़ाई','Which word is this?':'यह कौन-सा शब्द है?','Listen, then tap the word':'सुनो, फिर शब्द छुओ','Done ✓':'पूरा ✓'});
+TRP.push([/^(\d+) of (\d+) done\. Start with word families, then sight words, then stories\.$/,(a,b)=>`${b} में से ${a} पूरे। पहले शब्द परिवार, फिर ज़रूरी शब्द, फिर कहानियाँ।`],[/^(\d+) of (\d+) · Read$/,(a,b)=>`${b} में से ${a} · पढ़ो`],[/^(\d+) of (\d+) right$/,(a,b)=>`${b} में से ${a} सही`],[/^Set (\d+)$/,a=>`Set ${a}`],[/^(\d+) of (\d+) · (Which word is this\?|Listen, then tap the word)$/,(a,b,c)=>`${b} में से ${a} · ${TR[c]}`]);
+if(LOOK.lang==='hi')for(const id of['home','voice','sheet','lesson','read'])trTree($('#'+id));
+/* ---------- STORY TIME SCREEN ---------- */
+let SY=null;
+const syT=(i,k)=>{if(!S.sy)S.sy=[];const o=S.sy[i]||(S.sy[i]={});return k?o[k]:o};
+const syKeys=()=>[...TS.map(t=>'t'+t[0]),...STS.map((_,i)=>'s'+i)];
+const tsOf=n=>TS.find(t=>t[0]===n);
+const tsMax=()=>kid().cls<=2?10:12;
+function sTile(k,big,small,pic){return `<button class="lnT${syT(S.cur,k)?' done':''}" data-yk="${k}">${pic?`<span class="spP">${pic}</span>`:''}<b>${esc(big)}</b>${small?`<small>${esc(small)}</small>`:''}<i>${syT(S.cur,k)?'✓':''}</i></button>`}
+function openStory(k){if(gate())return;$('#sheet').classList.add('hide');show('story');if(k)return syOpen(k);syMenu()}
+function syMenu(){SY=null;vStop();$('#syT').textContent='Story Time';const ts=TS.filter(t=>t[0]<=tsMax());
+  $('#syB').innerHTML=`<p class="sub">Learn through stories. Stop, think and answer inside the story!</p>
+  <h3 class="rdH">Stories that teach</h3><div class="lnList">${STS.map((s,i)=>sTile('s'+i,s[0],s[2],s[1])).join('')}</div>
+  <h3 class="rdH">Table stories</h3><div class="lnList">${ts.map(t=>sTile('t'+t[0],'Table of '+t[0],t[2]+' & '+t[4],t[1])).join('')}</div>`;if(scrollY>8)scrollTo(0,0)}
+function syOpen(k){if(k[0]==='t'){const t=tsOf(+k.slice(1));if(!t)return syMenu();SY={k,kind:'t',t,ph:'story',shown:0};return tsStory()}SY={k,kind:'s',n:+k.slice(1),p:0,cor:0,att:0};syPage()}
+/* table story: the groups grow line by line, then a trick, then a quick check */
+const tsLine=(t,k)=>`${k} ${k>1?t[3]:t[2]} ${k>1?'have':'has'} ${t[0]*k} ${t[4]}`;
+function tsStory(){const t=SY.t;$('#syT').textContent='Table of '+t[0];
+  $('#syB').innerHTML=`<div class="wdc"><div class="pic">${t[1]}</div><p class="rdSen">${esc(t[7])}</p><p class="h" lang="hi">${esc(t[8])}</p>
+    <div class="vr"><button class="tb" data-sy="play">Play the story</button><button class="tb" data-sy="hi">हिंदी में</button></div></div>
+    <div id="tsL">${Array.from({length:10},(_,i)=>{const k=i+1;return `<button class="tsRow${k<=SY.shown?' on':''}" data-tk="${k}"><span class="tsE">${t[1].repeat(k)}</span><span class="tsTx"><b>${t[0]} × ${k} = ${t[0]*k}</b><small>${esc(tsLine(t,k))}</small><small lang="hi">${k} ${t[5]} = ${t[0]*k} ${t[6]}</small></span></button>`}).join('')}</div>
+    <div class="btns"><button class="alt" data-sy="menu">All stories</button><button class="go" data-sy="trick" style="background:var(--sy)">Trick</button></div>`}
+function tsPlay(lang){const t=SY.t,rows=[...document.querySelectorAll('.tsRow')];SY.shown=0;rows.forEach(r=>r.classList.remove('on','now'));
+  const parts=Array.from({length:10},(_,i)=>lang==='hi'?[`${i+1} ${t[5]}, ${t[0]*(i+1)} ${t[6]}`,'hi',1,350]:[`${tsLine(t,i+1)}. ${t[0]} times ${i+1} is ${t[0]*(i+1)}.`,'en',.95,350]);
+  if(!vOn()){SY.shown=10;rows.forEach(r=>r.classList.add('on'));return}
+  say(parts,()=>rows.forEach(r=>r.classList.remove('now')),n=>{SY.shown=n+1;rows.forEach((r,j)=>{r.classList.toggle('on',j<=n);r.classList.toggle('now',j===n)});if(rows[n])rows[n].scrollIntoView({block:'nearest'})})}
+function tsTrick(){const t=SY.t;SY.ph='trick';vStop();
+  $('#syB').innerHTML=`<div class="wdc"><div class="pic">💡</div><h3>Trick for the table of ${t[0]}</h3><p class="rdSen">${esc(t[9])}</p><p class="h" lang="hi">${esc(t[10])}</p>
+    <div class="vr"><button class="tb" data-sy="thear">Hear</button><button class="tb" data-sy="thi">हिंदी में</button></div></div>
+    <div class="btns"><button class="alt" data-sy="back">Back to the story</button><button class="go" data-sy="check" style="background:var(--sy)">Check yourself</button></div>`;if(vOn())say(cut(spEn(t[9]),'en'))}
+function tsCheck(){const n=SY.t[0],ks=shuf([1,2,3,4,5,6,7,8,9,10]).slice(0,5);SY.ph='check';SY.list=ks.map(k=>mk(`${n} × ${k} = ?`,n*k,[n*(k+1),n*(k-1)||n+1,n*k+1,n*k-1].filter(x=>x>0),{why:`${n} × ${k} = ${n*k}`,s:'t',c:'t.T'+n,tb:n,d:1}));SY.q=0;SY.cor=0;syQ()}
+function syQ(){const q=SY.list[SY.q];SY.lock=false;
+  $('#syB').innerHTML=`<p class="hint">${SY.q+1} of ${SY.list.length} · Check yourself</p><div class="qcard"><div class="pic">${SY.t[1].repeat(Math.min(SY.t[0],6))}</div><div class="q">${esc(q.q)}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-yo="${i}">${esc(o)}</button>`).join('')}</div></div><p class="msg" id="syM" aria-live="polite"></p>`;if(V.auto)say(qParts(q,false))}
+function syQAns(i){const q=SY.list[SY.q];if(SY.lock)return;SY.lock=true;const ok=i===q.a,b=[...document.querySelectorAll('[data-yo]')];b[q.a].classList.add('ok');if(!ok)b[i].classList.add('no');beep(ok);if(ok)SY.cor++;note(q,ok,q.opts[i],false);
+  $('#syM').textContent=ok?pick(['Well done!','You got it!','Super!']):`Good try! ${q.why}.`;const r=SY;setTimeout(()=>{if(SY!==r||SY.ph!=='check')return;SY.q++;SY.q<SY.list.length?syQ():syEnd(SY.cor,SY.list.length)},ok?1000:2300)}
+/* stories with questions inside: a Class 3–5 child gets the harder version where there is one */
+function syPage(){const s=STS[SY.n],pg=s[3][SY.p],last=SY.p===s[3].length-1;$('#syT').textContent=s[0];SY.lock=false;SY.done=pg[0]!=='q';
+  const top=`<p class="hint">Page ${SY.p+1} of ${s[3].length} · ${esc(s[2])}</p>`;
+  if(pg[0]==='p'){$('#syB').innerHTML=top+`<div class="wdc"><div class="pic syPic">${pg[1]}</div><p class="rdSen">${esc(pg[2])}</p><p class="h" lang="hi">${esc(pg[3])}</p>
+      <div class="vr"><button class="tb" data-sy="phear">Hear</button><button class="tb" data-sy="phi">हिंदी में</button></div></div>${syNav(last)}`;if(vOn())say(cut(spEn(pg[2]),'en'))}
+  else{const Q=syQOf(pg),o=shuf([Q[1],...Q[2]]);SY.o=o;SY.Q=Q;
+    $('#syB').innerHTML=top+`<div class="qcard"><span class="tag" style="background:var(--sy)">Think!</span><div class="pic">${pg[1]}</div><div class="q">${esc(Q[0])}</div><div class="opts${o.some(x=>[...x].length>12)?' lg':''}">${o.map((x,i)=>`<button class="opt" data-sq="${i}">${esc(x)}</button>`).join('')}</div></div><p class="msg" id="syM" aria-live="polite"></p><div id="syNv"></div>`;if(vOn())say(cut(spEn(Q[0]),'en'))}}
+const syQOf=pg=>kid().cls>=3&&pg[6]?pg[6]:[pg[2],pg[3],pg[4],pg[5]];
+const syNav=last=>`<div class="btns"><button class="alt" data-sy="prev">Back</button><button class="go" data-sy="${last?'fin':'next'}" style="background:var(--sy)">${last?'The end':'Next'}</button></div>`;
+function sySAns(i){const s=STS[SY.n],Q=SY.Q;if(SY.lock)return;SY.lock=true;SY.done=true;const ok=SY.o[i]===Q[1],b=[...document.querySelectorAll('[data-sq]')];b[SY.o.indexOf(Q[1])].classList.add('ok');if(!ok)b[i].classList.add('no');beep(ok);SY.att++;if(ok)SY.cor++;
+  $('#syM').textContent=(ok?pick(['Well done!','You got it!','Super!']):`Good try! The answer is "${Q[1]}".`)+' '+Q[3];$('#syNv').innerHTML=syNav(SY.p===s[3].length-1);if(vOn())say(cut(spEn((ok?'Well done! ':'')+Q[3]),'en'))}
+function syEnd(c,n){const st=c>=n?3:c>=Math.ceil(n*.6)?2:1,first=!syT(S.cur,SY.k);syT(S.cur)[SY.k]=today();const p=P(S.cur,'x');p.stars+=st;p.rounds++;save();SY.ph='end';beep(1);
+  const ks=syKeys().filter(k=>k[0]!=='t'||+k.slice(1)<=tsMax()),nx=ks[(ks.indexOf(SY.k)+1)%ks.length];
+  $('#syB').innerHTML=`<div class="wdc"><div class="pic">🌟</div><div class="spS">${n?`${c} of ${n} right`:'The end!'}</div><p class="msg">+${st} stars${first?' · Done ✓':''}</p></div>
+    <div class="btns"><button class="go" data-sy="nx" data-k="${nx}" style="background:var(--sy)">Next story</button><button class="alt" data-sy="again">Do it again</button></div><button class="alt lnAll" data-sy="menu">All stories</button>`;if(vOn())say([[n?`Well done! ${c} of ${n} right.`:'The end!','en']])}
+$('#syB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.yk)return syOpen(b.dataset.yk);if(!SY)return;
+  if(b.dataset.yo!=null)return syQAns(+b.dataset.yo);if(b.dataset.sq!=null)return sySAns(+b.dataset.sq);
+  if(b.dataset.tk){const t=SY.t,k=+b.dataset.tk;b.classList.add('on');return say([[`${tsLine(t,k)}. ${t[0]} times ${k} is ${t[0]*k}.`,'en',.95]])}
+  const k=b.dataset.sy;if(!k)return;
+  if(k==='menu')return syMenu();if(k==='again')return syOpen(SY.k);if(k==='nx')return syOpen(b.dataset.k);
+  if(k==='play')return tsPlay('en');if(k==='hi')return tsPlay('hi');if(k==='trick')return tsTrick();if(k==='back'){SY.ph='story';vStop();return tsStory()}if(k==='check')return tsCheck();
+  if(k==='thear')return say(cut(spEn(SY.t[9]),'en'));if(k==='thi')return say(cut(spHi(SY.t[10]),'hi'));
+  const s=STS[SY.n],pg=s&&s[3][SY.p];if(k==='phear')return say(cut(spEn(pg[2]),'en'));if(k==='phi')return say(cut(spHi(pg[3]),'hi'));
+  if(k==='prev'){vStop();if(SY.p>0){SY.p--;return syPage()}return syMenu()}if(k==='next'){vStop();SY.p++;return syPage()}if(k==='fin')return syEnd(SY.cor,SY.att)});
+$('#syX').onclick=()=>{vStop();if(SY&&SY.kind==='t'&&SY.ph!=='story'&&SY.ph!=='end'){SY.ph='story';return tsStory()}if(SY)return syMenu();renderHome();show('home')};
+$('#goTS').onclick=()=>openStory(TBL&&tsOf(TBL)?'t'+TBL:'');
+document.querySelectorAll('.world').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.s==='t')$('#goTS').classList.remove('hide');else $('#goTS').classList.add('hide')}));
+Object.assign(TR,{'Story Time':'कहानी का समय','Learn through stories':'कहानियों से सीखो','Learn through stories. Stop, think and answer inside the story!':'कहानियों से सीखो। कहानी के बीच रुककर सोचो और जवाब दो!','Stories that teach':'सिखाने वाली कहानियाँ','Table stories':'पहाड़ों की कहानियाँ','Table stories & tricks':'पहाड़ों की कहानियाँ और tricks','Play the story':'कहानी चलाओ','Trick':'Trick','Back to the story':'कहानी पर वापस','Check yourself':'ख़ुद को जाँचो','All stories':'सारी कहानियाँ','Think!':'सोचो!','The end':'कहानी ख़त्म','The end!':'कहानी ख़त्म!','Next story':'अगली कहानी'});
+TRP.push([/^Page (\d+) of (\d+) · (.+)$/,(a,b,c)=>`पन्ना ${a} / ${b} · ${c}`],[/^(\d+) of (\d+) · Check yourself$/,(a,b)=>`${b} में से ${a} · ख़ुद को जाँचो`],[/^Trick for the table of (\d+)$/,a=>`${a} के पहाड़े की trick`]);
+if(LOOK.lang==='hi')for(const id of['home','sheet','story'])trTree($('#'+id));
+/* ---------- DRAW 2.9: colours, mixing, fill, brushes, rangoli, more guides, colouring pages, daily challenge ---------- */
+/* paint mixing works like real paint (red + yellow = orange), using the red-yellow-blue colour cube */
+const RYB=[[1,1,1],[1,0,0],[1,1,0],[1,.5,0],[.163,.373,.6],[.5,0,.5],[0,.66,.2],[.2,.094,0]];
+function rybRgb(r,y,b){const c=[0,0,0];for(let i=0;i<8;i++){const w=(i&1?r:1-r)*(i&2?y:1-y)*(i&4?b:1-b);for(let j=0;j<3;j++)c[j]+=w*RYB[i][j]}return c}
+function mixDrops(d){const R=d.R||0,Y=d.Y||0,B=d.B||0,W=d.W||0,K=d.K||0,t=R+Y+B+W+K;if(!t)return null;const m=Math.max(R,Y,B);let c=m?rybRgb(R/m,Y/m,B/m):[1,1,1];
+  if(m&&W){const f=W/t;c=c.map(v=>v+(1-v)*f)}if(K){const f=1-K/t;c=c.map(v=>v*f)}return c}
+const hexOf=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('');
+const MIXN=[['red',{R:1},'लाल'],['yellow',{Y:1},'पीला'],['blue',{B:1},'नीला'],['orange',{R:1,Y:1},'नारंगी'],['green',{Y:1,B:1},'हरा'],['purple',{R:1,B:1},'बैंगनी'],['pink',{R:1,W:2},'गुलाबी'],['sky blue',{B:1,W:2},'आसमानी'],['brown',{R:1,Y:1,B:1},'भूरा'],['grey',{W:2,K:1},'स्लेटी'],['black',{K:1},'काला'],['white',{W:1},'सफ़ेद'],['dark green',{Y:1,B:1,K:1},'गहरा हरा'],['light green',{Y:1,B:1,W:2},'हल्का हरा'],['peach',{R:1,Y:1,W:3},'हल्का नारंगी'],['lavender',{R:1,B:1,W:2},'हल्का बैंगनी'],['maroon',{R:2,K:1},'कत्थई लाल'],['dark blue',{B:2,K:1},'गहरा नीला']].map(x=>({n:x[0],r:x[1],h:x[2],c:mixDrops(x[1])}));
+const cDist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+const nameOf=c=>MIXN.reduce((b,x)=>cDist(x.c,c)<cDist(b.c,c)?x:b,MIXN[0]);
+const PAINT={R:['#e5383b','Red','लाल'],Y:['#ffd000','Yellow','पीला'],B:['#1e5fd7','Blue','नीला'],W:['#ffffff','White','सफ़ेद'],K:['#111111','Black','काला']};
+/* colour lessons: a card is [swatches, title, English, Hindi]; swatches: 'a+b=c' or a list */
+const CLES=[
+ [['#e5383b','#ffd000','#1e5fd7'],'The three main colours','Red, yellow and blue are the main (primary) colours. We cannot make them by mixing. Almost every other colour comes from them!','लाल, पीला और नीला मुख्य (primary) रंग हैं। इन्हें मिलाकर नहीं बना सकते। बाकी लगभग सारे रंग इन्हीं से बनते हैं!'],
+ ['#e5383b+#ffd000=#ff8c1a','Red + yellow = orange','Mix red and yellow to make orange, like an orange or a marigold flower.','लाल और पीला मिलाओ तो नारंगी बनता है, जैसे संतरा या गेंदे का फूल।'],
+ ['#ffd000+#1e5fd7=#2fa84f','Yellow + blue = green','Mix yellow and blue to make green, like leaves and a parrot.','पीला और नीला मिलाओ तो हरा बनता है, जैसे पत्तियाँ और तोता।'],
+ ['#1e5fd7+#e5383b=#7b3fb0','Blue + red = purple','Mix blue and red to make purple, like a brinjal or grapes.','नीला और लाल मिलाओ तो बैंगनी बनता है, जैसे बैंगन या अंगूर।'],
+ ['#e5383b+#ffffff=#ffa8b5','Add white: lighter','Add white to make a colour lighter. Red + white = pink. Blue + white = sky blue.','सफ़ेद मिलाने से रंग हल्का होता है। लाल + सफ़ेद = गुलाबी। नीला + सफ़ेद = आसमानी।'],
+ ['#2fa84f+#111111=#1b5e20','Add black: darker','Add a tiny bit of black to make a colour darker. Green + black = dark green. Use only a little!','थोड़ा-सा काला मिलाने से रंग गहरा होता है। हरा + काला = गहरा हरा। काला बहुत कम डालो!'],
+ [['#e5383b','#ffd000','#1e5fd7','#8b5a2b'],'All three make brown','Mix red, yellow and blue together to make brown, like tree trunks, soil and chocolate.','लाल, पीला और नीला तीनों मिलाओ तो भूरा बनता है, जैसे पेड़ का तना, मिट्टी और चॉकलेट।'],
+ [['#e5383b','#ff7a1a','#ffd000','|','#1e8fd7','#2fa84f','#7b4dff'],'Warm and cool colours','Red, orange and yellow are warm, like the sun and fire. Blue, green and purple are cool, like water, trees and the night.','लाल, नारंगी, पीला गरम रंग हैं, जैसे सूरज और आग। नीला, हरा, बैंगनी ठंडे रंग हैं, जैसे पानी, पेड़ और रात।'],
+ [['#8fd3ff','#2fa84f','#ffd000','#8b5a2b'],'Which colour goes where','The sky is blue, grass is green, the sun is yellow and tree trunks are brown. In a fairy tale, you can paint a purple tree too!','आसमान नीला, घास हरी, सूरज पीला और तना भूरा होता है। परियों की कहानी में बैंगनी पेड़ भी बना सकते हो!'],
+ [['#ffd000','#d9a400','#a87d00'],'Shadows','For a shadow, use a darker shade of the same colour, not black. The side away from the light is darker.','परछाईं के लिए उसी रंग का गहरा shade लगाओ, काला नहीं। रोशनी से दूर वाला हिस्सा गहरा होता है।'],
+ [['#e5383b','#2fa84f','|','#1e8fd7','#ff7a1a','|','#ffd000','#7b4dff'],'Opposite colours','Opposite colours make each other look bright: red and green, blue and orange, yellow and purple. A red flower on green leaves really shines!','उल्टे रंग एक-दूसरे को चमकाते हैं: लाल-हरा, नीला-नारंगी, पीला-बैंगनी। हरी पत्तियों पर लाल फूल ख़ूब चमकता है!'],
+ [['#f6d1b0','#d9a066','#a86b3c','#6b3e1f'],'Skin colours','People have many beautiful skin colours. Mix white with a little orange and a little brown to make a skin colour. Add more brown for a darker skin.','लोगों की त्वचा के कई सुंदर रंग होते हैं। सफ़ेद में थोड़ा नारंगी और थोड़ा भूरा मिलाओ। गहरे रंग के लिए भूरा ज़्यादा डालो।']];
+/* things to make in the mixing game */
+const MIXT=['orange','green','purple','pink','sky blue','brown','light green','grey','dark green','lavender','peach','maroon'];
+/* 20 more step-by-step guides (Easy / Medium / Hard) */
+const GLV={Cat:'Medium',Fish:'Easy',House:'Easy',Flower:'Easy',Owl:'Medium',Butterfly:'Medium'};
+[['Tree','Easy',['<path d="M88 190 L92 120 L108 120 L112 190 Z"/>','<circle cx="100" cy="85" r="45"/>','<circle cx="65" cy="100" r="28"/><circle cx="135" cy="100" r="28"/>','<circle cx="85" cy="80" r="6"/><circle cx="115" cy="95" r="6"/><circle cx="100" cy="60" r="6"/>','<path d="M40 190 H160 M50 190 L55 180 M70 190 L74 181 M130 190 L134 180 M150 190 L153 181"/>']],
+ ['Sun','Easy',['<circle cx="70" cy="70" r="28"/>','<path d="M70 28 V14 M70 112 V126 M28 70 H14 M112 70 H126 M40 40 L30 30 M100 40 L110 30 M40 100 L30 110 M100 100 L110 110"/>','<path d="M110 150 Q110 128 132 130 Q140 112 160 120 Q182 116 184 138 Q198 142 192 158 Z"/>','<circle cx="61" cy="64" r="3"/><circle cx="79" cy="64" r="3"/><path d="M60 78 Q70 88 80 78"/>']],
+ ['Apple','Easy',['<path d="M100 60 Q60 40 45 80 Q35 130 75 170 Q90 180 100 170 Q110 180 125 170 Q165 130 155 80 Q140 40 100 60 Z"/>','<path d="M100 60 Q98 40 104 28"/>','<path d="M104 40 Q124 24 140 34 Q124 50 104 40 Z"/>','<path d="M70 85 Q64 100 68 115"/>']],
+ ['Ice cream','Easy',['<path d="M70 100 L100 190 L130 100 Z"/>','<path d="M64 100 Q60 66 100 62 Q140 66 136 100 Z"/>','<path d="M78 66 Q76 36 100 34 Q124 36 122 66"/>','<circle cx="100" cy="24" r="9"/><path d="M100 15 Q104 6 112 4"/>','<path d="M80 120 L120 120 M86 140 L114 140 M92 160 L108 160"/>']],
+ ['Umbrella','Easy',['<path d="M30 100 Q100 20 170 100 Z"/>','<path d="M30 100 Q47 88 64 100 Q82 88 100 100 Q118 88 136 100 Q153 88 170 100"/>','<path d="M100 100 V170 Q100 185 86 182"/>','<path d="M100 38 V100 M64 100 Q76 60 100 38 M136 100 Q124 60 100 38"/>','<path d="M150 140 L148 150 M160 160 L158 170 M40 140 L38 150 M52 162 L50 172"/>']],
+ ['Boat','Easy',['<path d="M35 140 L165 140 L145 170 L55 170 Z"/>','<path d="M100 140 V40"/>','<path d="M104 46 L104 130 L160 130 Z"/>','<path d="M96 52 L96 120 L48 120 Z"/>','<path d="M100 40 L120 34 L100 28"/><path d="M20 184 Q35 176 50 184 Q65 192 80 184 Q95 176 110 184 Q125 192 140 184 Q155 176 170 184"/>']],
+ ['Bird','Easy',['<ellipse cx="100" cy="110" rx="45" ry="32"/>','<circle cx="140" cy="78" r="20"/>','<path d="M158 74 L176 80 L158 86 Z"/><circle cx="144" cy="74" r="3"/>','<path d="M80 100 Q100 80 120 104 Q100 124 80 100 Z"/>','<path d="M56 104 L22 90 L30 116 L56 116"/>','<path d="M92 140 L88 160 M108 140 L112 160 M40 162 H170"/>']],
+ ['Turtle','Easy',['<path d="M40 130 Q50 60 110 60 Q170 60 180 130 Z"/>','<path d="M110 60 V130 M75 70 L80 130 M145 70 L140 130 M48 100 H172"/>','<path d="M40 122 Q14 118 16 100 Q20 84 38 96"/><circle cx="24" cy="100" r="3"/>','<path d="M56 130 L50 150 L70 150 L72 130 M150 130 L148 150 L168 150 L164 130"/>','<path d="M180 126 L196 134 L180 132"/>']],
+ ['Diya','Easy',['<path d="M40 120 Q100 180 160 120 Z"/>','<path d="M140 120 Q160 110 170 116 L160 124"/>','<path d="M100 120 Q84 96 100 70 Q116 96 100 120 Z"/>','<circle cx="70" cy="134" r="4"/><circle cx="100" cy="142" r="4"/><circle cx="130" cy="134" r="4"/>','<path d="M100 56 V44 M78 66 L70 58 M122 66 L130 58"/>']],
+ ['Car','Medium',['<path d="M25 140 L25 115 Q25 105 35 105 L170 105 Q180 105 180 115 L180 140 Z"/>','<path d="M55 105 L72 75 L135 75 L152 105"/>','<circle cx="60" cy="145" r="17"/><circle cx="145" cy="145" r="17"/>','<path d="M78 80 L66 102 L100 102 L100 80 Z M106 80 L106 102 L142 102 L130 80 Z"/>','<circle cx="60" cy="145" r="6"/><circle cx="145" cy="145" r="6"/><rect x="170" y="115" width="10" height="8"/><path d="M98 118 H112"/>']],
+ ['Rocket','Medium',['<path d="M100 20 Q130 50 130 110 L130 150 L70 150 L70 110 Q70 50 100 20 Z"/>','<circle cx="100" cy="85" r="14"/>','<path d="M70 120 L46 150 L70 150 M130 120 L154 150 L130 150"/>','<path d="M80 150 L86 180 L100 168 L114 180 L120 150"/>','<path d="M84 50 H116"/><circle cx="35" cy="40" r="3"/><circle cx="165" cy="60" r="3"/><circle cx="150" cy="25" r="2"/>']],
+ ['Rabbit','Medium',['<circle cx="100" cy="80" r="32"/>','<path d="M86 52 Q72 6 88 10 Q100 16 96 50 M114 52 Q128 6 112 10 Q100 16 104 50"/>','<ellipse cx="100" cy="150" rx="40" ry="42"/>','<circle cx="89" cy="76" r="4"/><circle cx="111" cy="76" r="4"/><path d="M96 88 L104 88 L100 93 Z M100 93 Q94 100 88 96 M100 93 Q106 100 112 96"/>','<circle cx="140" cy="165" r="9"/><ellipse cx="82" cy="190" rx="14" ry="6"/><ellipse cx="118" cy="190" rx="14" ry="6"/>']],
+ ['Dog','Medium',['<circle cx="80" cy="75" r="35"/>','<path d="M50 55 Q30 60 34 100 Q48 96 54 70 M110 55 Q130 60 126 100 Q112 96 106 70"/>','<ellipse cx="80" cy="92" rx="18" ry="13"/>','<circle cx="68" cy="68" r="4"/><circle cx="92" cy="68" r="4"/><circle cx="80" cy="86" r="5"/><path d="M80 91 V98 Q74 104 70 100 M80 98 Q86 104 90 100"/>','<path d="M100 105 Q150 100 165 120 L165 170 L150 170 L148 145 L110 145 L108 170 L94 170 L92 120"/>','<path d="M165 125 Q185 110 178 92"/>']],
+ ['Lion','Medium',['<circle cx="100" cy="100" r="40"/>','<path d="M100 40 L112 52 L128 46 L132 62 L148 66 L144 82 L158 92 L148 104 L156 118 L140 124 L140 140 L124 140 L116 154 L100 146 L84 154 L76 140 L60 140 L60 124 L44 118 L52 104 L42 92 L56 82 L52 66 L68 62 L72 46 L88 52 Z"/>','<circle cx="72" cy="72" r="9"/><circle cx="128" cy="72" r="9"/>','<circle cx="86" cy="94" r="4"/><circle cx="114" cy="94" r="4"/><path d="M93 108 L107 108 L100 116 Z M100 116 Q92 126 84 120 M100 116 Q108 126 116 120"/>','<path d="M70 112 L50 108 M70 118 L50 120 M130 112 L150 108 M130 118 L150 120"/>']],
+ ['Elephant','Medium',['<circle cx="70" cy="80" r="32"/>','<path d="M70 52 Q30 40 26 80 Q30 116 66 106"/>','<path d="M48 96 Q40 140 26 150 Q20 156 30 158 Q50 150 62 108"/>','<path d="M90 70 Q150 50 172 90 Q182 120 170 140 L90 140 Q78 120 90 70"/>','<path d="M98 140 V180 H114 V140 M150 140 V180 H166 V140"/>','<circle cx="78" cy="74" r="4"/><path d="M174 104 Q188 112 184 126"/>']],
+ ['Teddy bear','Medium',['<circle cx="100" cy="70" r="36"/>','<circle cx="70" cy="40" r="14"/><circle cx="130" cy="40" r="14"/>','<ellipse cx="100" cy="84" rx="16" ry="12"/><circle cx="88" cy="64" r="4"/><circle cx="112" cy="64" r="4"/><path d="M95 80 L105 80 L100 86 Z"/>','<ellipse cx="100" cy="145" rx="38" ry="44"/>','<ellipse cx="58" cy="130" rx="12" ry="22"/><ellipse cx="142" cy="130" rx="12" ry="22"/><ellipse cx="76" cy="186" rx="18" ry="10"/><ellipse cx="124" cy="186" rx="18" ry="10"/>','<ellipse cx="100" cy="148" rx="20" ry="24"/>']],
+ ['Girl','Medium',['<circle cx="100" cy="60" r="28"/>','<path d="M72 60 Q70 28 100 26 Q130 28 128 60 Q132 90 140 96 M72 60 Q68 90 60 96 M74 46 Q100 40 126 46"/>','<circle cx="90" cy="60" r="3"/><circle cx="110" cy="60" r="3"/><path d="M90 72 Q100 80 110 72"/>','<path d="M100 88 L60 160 L140 160 Z"/>','<path d="M84 110 L56 130 M116 110 L144 130"/>','<path d="M86 160 V190 H76 M114 160 V190 H124"/>']],
+ ['Boy','Medium',['<circle cx="100" cy="58" r="28"/>','<path d="M72 54 Q74 26 100 26 Q126 26 128 54 Q114 40 100 42 Q86 40 72 54 Z"/>','<circle cx="90" cy="58" r="3"/><circle cx="110" cy="58" r="3"/><path d="M90 70 Q100 78 110 70"/>','<rect x="74" y="90" width="52" height="50" rx="8"/>','<path d="M74 96 L52 126 M126 96 L148 126"/>','<path d="M76 140 H124 L120 160 H104 L100 150 L96 160 H80 Z"/><path d="M88 160 V190 M112 160 V190"/>']],
+ ['Sunflower','Medium',['<circle cx="100" cy="70" r="18"/>','<path d="M100 52 Q90 30 100 18 Q110 30 100 52 M118 70 Q140 60 152 70 Q140 80 118 70 M100 88 Q110 110 100 122 Q90 110 100 88 M82 70 Q60 80 48 70 Q60 60 82 70 M113 57 Q122 38 136 34 Q132 48 113 57 M113 83 Q132 92 136 106 Q122 102 113 83 M87 83 Q78 102 64 106 Q68 92 87 83 M87 57 Q68 48 64 34 Q78 38 87 57"/>','<path d="M100 122 V170"/>','<path d="M100 150 Q120 130 140 140 Q124 156 100 150 Z"/>','<path d="M70 170 H130 L122 196 H78 Z"/>']],
+ ['Peacock','Hard',['<path d="M100 150 Q20 140 20 80 M100 150 Q40 100 52 40 M100 150 Q100 80 100 20 M100 150 Q160 100 148 40 M100 150 Q180 140 180 80"/>','<path d="M20 80 Q30 30 52 40 Q76 10 100 20 Q124 10 148 40 Q170 30 180 80"/>','<circle cx="32" cy="78" r="7"/><circle cx="58" cy="48" r="7"/><circle cx="100" cy="30" r="7"/><circle cx="142" cy="48" r="7"/><circle cx="168" cy="78" r="7"/>','<path d="M100 150 Q80 140 86 110 Q90 90 98 70 Q100 56 110 56 Q118 58 116 70 Q108 90 112 112 Q120 140 100 150 Z"/>','<circle cx="109" cy="62" r="2.5"/><path d="M116 64 L126 66 L116 68 M106 56 L102 42 M110 56 L110 40 M114 56 L118 42"/><circle cx="102" cy="40" r="2.5"/><circle cx="110" cy="38" r="2.5"/><circle cx="118" cy="40" r="2.5"/>','<path d="M94 150 L90 180 M106 150 L110 180 M84 180 H96 M104 180 H116"/>']]
+].forEach(g=>{GUIDES.push([g[0],g[2]]);GLV[g[0]]=g[1]});
+const GORD={Easy:0,Medium:1,Hard:2};
+function guideList(){const L=GUIDES.map((g,i)=>[g,i]).sort((a,b)=>(GORD[GLV[a[0][0]]]||0)-(GORD[GLV[b[0][0]]]||0));
+  $('#guides').innerHTML=L.map(([g,i])=>`<button class="gd" data-g="${i}">${gSvg(g[1],g[1].length-1,1)}${esc(g[0])}<small class="glv">${GLV[g[0]]||''}</small></button>`).join('')}
+guideList();
+/* colouring pages: every guide plus three patterns, drawn with thick lines so a shape can be filled */
+const ring=(n,r1,r2)=>Array.from({length:n},(_,k)=>{const a=k*2*Math.PI/n,b=Math.PI/n,p=(r,t)=>`${(100+r*Math.cos(t)).toFixed(1)} ${(100+r*Math.sin(t)).toFixed(1)}`;return `<path d="M${p(r1,a)} Q${p(r2*1.08,a-b*.9)} ${p(r2,a)} Q${p(r2*1.08,a+b*.9)} ${p(r1,a)} Z"/>`}).join('');
+const PAGES=[['Mandala',['<circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="22"/>'+ring(8,22,58)+ring(16,58,88)]],
+ ['Rangoli',['<path d="M100 8 L192 100 L100 192 L8 100 Z"/><circle cx="100" cy="100" r="16"/>'+ring(6,16,50)+'<circle cx="100" cy="36" r="9"/><circle cx="164" cy="100" r="9"/><circle cx="100" cy="164" r="9"/><circle cx="36" cy="100" r="9"/>']],
+ ['Shapes',['<circle cx="55" cy="55" r="38"/><rect x="110" y="18" width="74" height="74"/><path d="M55 110 L95 186 L15 186 Z"/><path d="M147 108 L158 138 L190 138 L164 156 L174 188 L147 168 L120 188 L130 156 L104 138 L136 138 Z"/>']]];
+const pageSvg=steps=>`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#222" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${steps.join('')}</g></svg>`;
+let dTraceFull=false;
+paintBg=function(){const c=dBg.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,dBg.width,dBg.height);if(dTrace){const s=Math.min(dBg.width,dBg.height)*.9;c.globalAlpha=dTraceFull?1:.22;c.drawImage(dTrace,(dBg.width-s)/2,(dBg.height-s)/2,s,s);c.globalAlpha=1}};
+flat=function(max){const w=dTop.width,h=dTop.height,s=max?Math.min(1,max/Math.max(w,h)):1,c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);if(dTrace&&dTraceFull)x.drawImage(dBg,0,0,c.width,c.height);x.drawImage(dTop,0,0,c.width,c.height);return c};
+$('#gTrace').addEventListener('click',()=>{dTraceFull=false});
+function openPage(steps,name){const im=new Image();im.onload=()=>{dTrace=im;dTraceFull=true;dTab('free');paintBg();toolSet('fill');$('#dIdea').textContent=`Colour the ${name.toLowerCase()}! Tap Fill, then touch a shape.`};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(pageSvg(steps))}
+/* tabs: two more */
+const _dTab=dTab;
+dTab=function(v){['col','page'].forEach(x=>$('#d'+(x==='col'?'Col':'Pages')).classList.toggle('hide',x!==v));if(v==='col'||v==='page'){document.querySelectorAll('#dTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));for(const id of['#dFree','#dLearn','#dGal'])$(id).classList.add('hide');return v==='col'?colMenu():pageList()}_dTab(v)};
+function pageList(){const all=[...PAGES,...GUIDES.map(g=>[g[0],g[1]])];$('#dPages').innerHTML=`<p class="sub">Pick a picture to colour. Use Fill to colour a shape with one touch.</p><div class="guides">${all.map((p,i)=>`<button class="gd" data-pg="${i}">${pageSvg(p[1]).replace('stroke-width="3.2"','stroke-width="5"')}${esc(p[0])}</button>`).join('')}</div>`;$('#dPages').onclick=e=>{const b=e.target.closest('[data-pg]');if(!b)return;const p=all[+b.dataset.pg];openPage(p[1],p[0])}}
+/* ----- colours tab: lessons, mixing lab, mixing challenge ----- */
+let CI=0,MX={R:0,Y:0,B:0,W:0,K:0},MT=null;
+const swHtml=v=>{if(typeof v==='string'){const[a,b2]=v.split('=');const[x,y]=a.split('+');return `<span class="csw" style="background:${x}"></span><b>+</b><span class="csw" style="background:${y}"></span><b>=</b><span class="csw big" style="background:${b2}"></span>`}return v.map(c=>c==='|'?'<b class="cgap"></b>':`<span class="csw" style="background:${c}"></span>`).join('')};
+function colMenu(){vStop();$('#dCol').innerHTML=`<p class="sub">Learn how colours work, then mix your own!</p><div class="lnList"><button class="lnT" data-cm="les"><span class="spP">🎨</span><b>Colour lessons</b><small>12 short cards</small></button><button class="lnT" data-cm="lab"><span class="spP">🧪</span><b>Mixing lab</b><small>Mix paint drops</small></button><button class="lnT" data-cm="game"><span class="spP">🎯</span><b>Mixing challenge</b><small>Make the colour shown</small></button></div>`}
+function colCard(){const k=CLES[CI];$('#dCol').innerHTML=`<p class="hint">${CI+1} of ${CLES.length} · Colour lessons</p><div class="wdc"><div class="crow">${swHtml(k[0])}</div><h3 class="lnTi">${esc(k[1])}</h3><p class="lnEn">${esc(k[2])}</p><p class="lnHi" lang="hi">${esc(k[3])}</p><div class="vr"><button class="tb" data-cm="hear">Hear</button><button class="tb" data-cm="hi" lang="hi">हिंदी में सुनो</button></div></div>
+  <div class="btns"><button class="alt" data-cm="cprev">${CI?'Back':'All colours'}</button><button class="go" data-cm="cnext" style="background:var(--dk)">${CI<CLES.length-1?'Next':'Try mixing'}</button></div>`;if(V.auto&&vOn())say(cut(spEn(k[2]),'en'))}
+function mixUI(game){const c=mixDrops(MX),nm=c&&nameOf(c),t=MT&&MIXN.find(x=>x.n===MT);
+  $('#dCol').innerHTML=`${game?`<div class="mtg"><span class="csw big" style="background:${hexOf(t.c)}"></span><span>Make <b>${esc(t.n)}</b><small lang="hi">${esc(t.h)}</small></span></div>`:'<p class="sub">Tap a paint to add one drop. See what colour you make!</p>'}
+    <div class="mixb"><div class="mixr" style="background:${c?hexOf(c):'transparent'}">${c?'':'Add paint'}</div><p class="mixn">${nm?`${esc(nm.n)} <small lang="hi">${esc(nm.h)}</small>`:''}</p></div>
+    <div class="paints">${Object.entries(PAINT).map(([k,p])=>`<button class="paint" data-pd="${k}" aria-label="${p[1]}"><span class="pdot" style="background:${p[0]}"></span><b>${p[1]}</b><small>${MX[k]?'●'.repeat(Math.min(MX[k],8)):'·'}</small></button>`).join('')}</div>
+    <div class="btns"><button class="alt" data-cm="mclr">Start again</button>${game?`<button class="go" data-cm="mchk" style="background:var(--dk)">Check</button>`:`<button class="go" data-cm="muse" style="background:var(--dk)"${c?'':' disabled'}>Draw with this colour</button>`}</div>
+    <p class="msg" id="mxM" aria-live="polite"></p><button class="alt lnAll" data-cm="menu">All colours</button>`}
+function mixNew(){MT=pick(MIXT.filter(x=>x!==MT));MX={R:0,Y:0,B:0,W:0,K:0};mixUI(1);if(vOn())say([[`Can you make ${MT}?`,'en']])}
+$('#dCol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.cm;
+  if(b.dataset.pd){MX[b.dataset.pd]++;beep(1);return mixUI(!!MT)}
+  if(k==='menu'){MT=null;return colMenu()}if(k==='les'){CI=0;return colCard()}if(k==='lab'){MT=null;MX={R:0,Y:0,B:0,W:0,K:0};return mixUI(0)}if(k==='game')return mixNew();
+  if(k==='hear')return speak(CLES[CI][2]);if(k==='hi')return speakHi(CLES[CI][3]);
+  if(k==='cprev'){if(CI){CI--;return colCard()}return colMenu()}if(k==='cnext'){if(CI<CLES.length-1){CI++;return colCard()}MT=null;MX={R:0,Y:0,B:0,W:0,K:0};return mixUI(0)}
+  if(k==='mclr'){MX={R:0,Y:0,B:0,W:0,K:0};return mixUI(!!MT)}
+  if(k==='muse'){const c=mixDrops(MX);if(!c)return;addSwatch(hexOf(c));dTab('free');toolSet('pen');toast('Your new colour is ready!');return}
+  if(k==='mchk'){const c=mixDrops(MX),t=MIXN.find(x=>x.n===MT),m=$('#mxM');if(!c){m.textContent='Add some paint first.';return}
+    if(cDist(c,t.c)<.09){beep(1);P(S.cur,'d').stars++;save();m.textContent=`Yes! You made ${MT}. +1 star`;if(vOn())say([[`Yes! You made ${MT}.`,'en']]);setTimeout(()=>{if(MT===t.n&&!$('#dCol').classList.contains('hide'))mixNew()},1600)}
+    else{const n=nameOf(c);m.textContent=`This looks like ${n.n}. Try again! Hint: ${Object.entries(t.r).map(([p,v])=>(v>1?v+' ':'')+PAINT[p][1].toLowerCase()).join(' + ')}.`}}});
+/* ----- drawing tools: brushes, fill, stamps, rangoli, more colours ----- */
+dc.brush='pen';dc.fill=false;dc.stamp='';dc.sym=1;
+const EXTRA=['#ff8fc1','#8fd3ff','#1b5e20','#c9a227','#f6d1b0','#d9a066','#8d5524'];
+function addSwatch(c){const box=$('#dCols');let b=box.querySelector(`[data-c="${c}"]`);if(!b){b=document.createElement('button');b.className='sw';b.dataset.c=c;b.style.background=c;b.setAttribute('aria-label','Colour '+c);box.insertBefore(b,$('#dPick').parentElement)}b.click()}
+{const box=$('#dCols');for(const c of EXTRA){const b=document.createElement('button');b.className='sw';b.dataset.c=c;b.style.background=c;b.setAttribute('aria-label','Colour '+c);box.appendChild(b)}
+ const l=document.createElement('label');l.className='swp';l.innerHTML='<input type="color" id="dPick" value="#ff6fb5" aria-label="More colours"><span>+</span>';box.appendChild(l);$('#dPick').addEventListener('change',e=>addSwatch(e.target.value))}
+function toolSet(t){dc.fill=t==='fill';dc.stamp=t.startsWith('st:')?t.slice(3):'';if(!dc.fill&&!dc.stamp)dc.brush=t;dc.er=false;$('#dEr').classList.remove('on');
+  document.querySelectorAll('[data-br]').forEach(b=>b.classList.toggle('on',b.dataset.br===t));document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on','st:'+b.dataset.st===t))}
+$('#dBr').addEventListener('click',e=>{const b=e.target.closest('[data-br]');if(b)toolSet(b.dataset.br)});
+$('#dSt').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)toolSet('st:'+b.dataset.st)});
+$('#dSym').onclick=()=>{dc.sym=dc.sym===1?4:dc.sym===4?8:1;$('#dSym').textContent=dc.sym===1?'Rangoli: off':`Rangoli: ${dc.sym}`;$('#dSym').classList.toggle('on',dc.sym>1);dGuide()};
+$('#dEr').addEventListener('click',()=>{if(dc.er){dc.fill=false;dc.stamp='';document.querySelectorAll('[data-st]').forEach(b=>b.classList.remove('on'))}});
+/* faint guide lines while rangoli is on (not part of the picture) */
+function dGuide(){paintBg();if(dc.sym<2)return;const c=dBg.getContext('2d'),W=dBg.width,H=dBg.height;c.save();c.strokeStyle='rgba(0,0,0,.08)';c.lineWidth=2;c.translate(W/2,H/2);for(let k=0;k<dc.sym;k++){c.rotate(Math.PI*2/dc.sym);c.beginPath();c.moveTo(0,0);c.lineTo(0,-Math.max(W,H));c.stroke()}c.restore()}
+/* every point in all its mirror copies */
+function symPts(p){const W=dTop.width,H=dTop.height,cx=W/2,cy=H/2,out=[];const n=dc.sym;if(n<2){out.push(p);if(dc.mir)out.push([W-p[0],p[1]]);return out}
+  const x=p[0]-cx,y=p[1]-cy,rot=n===8?4:n;for(let k=0;k<rot;k++){const a=k*2*Math.PI/rot,ca=Math.cos(a),sa=Math.sin(a);out.push([cx+x*ca-y*sa,cy+x*sa+y*ca]);if(n===8)out.push([cx-(x*ca-y*sa),cy+x*sa+y*ca])}return out}
+let hue=0;
+function brushSeg(a,b){const s=dTop.width/dTop.clientWidth||1,sz=dc.sz*s,ctx=dctx;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  const A=symPts(a),B=symPts(b),br=dc.er?'erase':dc.brush;
+  for(let i=0;i<A.length;i++){const p=A[i],q=B[i],d=Math.hypot(q[0]-p[0],q[1]-p[1]),steps=Math.max(1,Math.ceil(d/(sz*.35)));
+    if(br==='pen'||br==='erase'||br==='rainbow'){ctx.globalCompositeOperation=br==='erase'?'destination-out':'source-over';ctx.strokeStyle=br==='rainbow'?`hsl(${hue},90%,55%)`:dc.col;ctx.lineWidth=sz;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()}
+    else if(br==='marker'){ctx.globalAlpha=.3;ctx.strokeStyle=dc.col;ctx.lineWidth=sz*2.2;ctx.lineCap='butt';ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke()}
+    else for(let t=0;t<=steps;t++){const x=p[0]+(q[0]-p[0])*t/steps,y=p[1]+(q[1]-p[1])*t/steps;
+      if(br==='crayon'){ctx.fillStyle=dc.col;for(let j=0;j<6;j++){ctx.globalAlpha=.35+Math.random()*.4;const r=Math.random()*sz*.5,an=Math.random()*6.28;ctx.fillRect(x+r*Math.cos(an),y+r*Math.sin(an),Math.max(1.5,sz*.12),Math.max(1.5,sz*.12))}}
+      else if(br==='spray'){ctx.fillStyle=dc.col;ctx.globalAlpha=.6;for(let j=0;j<10;j++){const r=Math.random()*sz*1.6,an=Math.random()*6.28;ctx.fillRect(x+r*Math.cos(an),y+r*Math.sin(an),Math.max(1.5,s*1.5),Math.max(1.5,s*1.5))}}
+      else if(br==='glitter'){for(let j=0;j<3;j++){const r=Math.random()*sz,an=Math.random()*6.28,z=Math.max(2,sz*(.15+Math.random()*.25));ctx.globalAlpha=1;ctx.fillStyle=Math.random()<.3?'#fff8d0':`hsl(${(hue+Math.random()*60)%360},95%,${55+Math.random()*20}%)`;ctx.beginPath();ctx.arc(x+r*Math.cos(an),y+r*Math.sin(an),z,0,6.28);ctx.fill()}}}}
+  hue=(hue+6)%360;ctx.restore()}
+function stampAt(p){const s=dTop.width/dTop.clientWidth||1,size=Math.max(28,dc.sz*7)*s;dctx.save();dctx.globalCompositeOperation='source-over';dctx.font=`${size}px sans-serif`;dctx.textAlign='center';dctx.textBaseline='middle';for(const q of symPts(p))dctx.fillText(dc.stamp,q[0],q[1]);dctx.restore()}
+/* fill: colour the closed shape under the finger, looking at the lines of the page too */
+function fillAt(p){const W=dTop.width,H=dTop.height,x0=Math.floor(p[0]),y0=Math.floor(p[1]);if(x0<0||y0<0||x0>=W||y0>=H)return;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d');cx.drawImage(dBg,0,0);if(!dTraceFull){cx.fillStyle='#fff';cx.fillRect(0,0,W,H)}cx.drawImage(dTop,0,0);
+  const src=cx.getImageData(0,0,W,H).data,i0=(y0*W+x0)*4,t=[src[i0],src[i0+1],src[i0+2]],f=parseInt(dc.col.slice(1),16),fc=[f>>16&255,f>>8&255,f&255];
+  if(Math.abs(t[0]-fc[0])+Math.abs(t[1]-fc[1])+Math.abs(t[2]-fc[2])<12)return;
+  const same=i=>Math.abs(src[i]-t[0])<=52&&Math.abs(src[i+1]-t[1])<=52&&Math.abs(src[i+2]-t[2])<=52,m=new Uint8Array(W*H),st=[x0,y0];let n=0;
+  while(st.length){let y=st.pop(),x=st.pop();let i=y*W+x;while(x>=0&&!m[i]&&same(i*4)){x--;i--}x++;i++;let up=false,dn=false;
+    while(x<W&&!m[i]&&same(i*4)){m[i]=1;n++;if(y>0){const j=i-W;if(!m[j]&&same(j*4)){if(!up){st.push(x,y-1);up=true}}else up=false}if(y<H-1){const j=i+W;if(!m[j]&&same(j*4)){if(!dn){st.push(x,y+1);dn=true}}else dn=false}x++;i++}}
+  if(!n)return;const top=dctx.getImageData(0,0,W,H),d=top.data;
+  /* one pixel more on every side, so no thin white rim stays at the lines */
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(m[i]||(x>0&&m[i-1]===1)||(x<W-1&&m[i+1]===1)||(y>0&&m[i-W]===1)||(y<H-1&&m[i+W]===1)){const k=i*4;d[k]=fc[0];d[k+1]=fc[1];d[k+2]=fc[2];d[k+3]=255}}
+  dctx.putImageData(top,0,0)}
+{const wrap=$('#dWrap');let pid=null,last=null;const pos=e=>{const r=dTop.getBoundingClientRect();return[(e.clientX-r.left)*dTop.width/r.width,(e.clientY-r.top)*dTop.height/r.height]};
+ const mine=()=>dc.fill||!!dc.stamp||dc.sym>1||(dc.brush!=='pen'&&!dc.er);
+ wrap.addEventListener('pointerdown',e=>{if(!mine()||pid!==null)return;e.preventDefault();e.stopPropagation();snap();const p=pos(e);
+   if(dc.fill){fillAt(p);draftSoon();return}if(dc.stamp){stampAt(p);draftSoon();return}pid=e.pointerId;try{wrap.setPointerCapture(pid)}catch(_){}last=p;brushSeg(p,p)},true);
+ wrap.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;e.preventDefault();e.stopPropagation();const l=e.getCoalescedEvents?e.getCoalescedEvents():[];for(const x of l.length?l:[e]){const p=pos(x);brushSeg(last,p);last=p}},true);
+ const up=e=>{if(e.pointerId!==pid)return;pid=null;draftSoon()};for(const n of['pointerup','pointercancel','lostpointercapture'])wrap.addEventListener(n,up,true)}
+/* ----- daily challenge ----- */
+const DCH=['Draw your family','A rainbow over a hill','Your school bag','A big red flower','A cat sleeping on a mat','Your favourite fruit','A rocket going to the Moon','A rangoli for Diwali','A tree in four seasons','Fish in the deep sea','A house with a garden','You and your best friend','An elephant wearing a hat','Kites in the sky','A birthday cake with candles','A peacock dancing in the rain','A train on a bridge','A butterfly on a flower','The night sky with stars','A rainy day','Your favourite toy','A Diwali diya','A jungle animal','A boat on a river','An ice cream cone','A happy sun','A turtle at the beach','A teddy bear picnic','A robot friend','Your dream house'];
+const dayNo=d=>{const[y,m,x]=d.split('-').map(Number);return Math.floor(Date.UTC(y,m-1,x)/864e5)};
+const artT=i=>{if(!S.art)S.art=[];return S.art[i]||(S.art[i]={})};
+function artStreak(i){const o=artT(i);let n=0,d=today();if(!o[d])d=dayAdd(d,-1);while(o[d]){n++;d=dayAdd(d,-1)}return n}
+function chUI(){const d=today(),done=!!artT(S.cur)[d],sk=artStreak(S.cur);$('#dChT').textContent=`Today's challenge: ${DCH[dayNo(d)%DCH.length]}`+(done?' ✓':'');$('#dChB').textContent=done?(sk>1?`${sk} days in a row!`:'Done today!'):'I finished!';$('#dChB').disabled=done}
+$('#dChB').onclick=()=>{if(!inked()){$('#dMsg').textContent='Draw something first.';return}$('#dKeep').click();const o=artT(S.cur),ks=Object.keys(o).sort();o[today()]=1;for(const k of ks.slice(0,Math.max(0,ks.length-60)))delete o[k];P(S.cur,'d').stars+=2;save();beep(1);chUI();toast('Challenge done! +2 stars')};
+const _openDraw=openDraw;openDraw=function(){_openDraw();chUI();dGuide()};
+Object.assign(TR,{'Colours':'रंग','Colouring':'रंग भरो','Pen':'पेन','Crayon':'क्रेयॉन','Marker':'मार्कर','Spray':'स्प्रे','Glitter':'चमक','Rainbow':'इंद्रधनुष','Fill':'रंग भरो','Rangoli: off':'रंगोली: बंद','I finished!':'मैंने बना लिया!','Done today!':'आज का हो गया!','Learn how colours work, then mix your own!':'रंग कैसे काम करते हैं सीखो, फिर ख़ुद रंग बनाओ!','Colour lessons':'रंगों की पढ़ाई','12 short cards':'12 छोटे card','Mixing lab':'रंग मिलाओ','Mix paint drops':'रंग की बूँदें मिलाओ','Mixing challenge':'रंग बनाने का खेल','Make the colour shown':'दिखाया गया रंग बनाओ','Tap a paint to add one drop. See what colour you make!':'एक बूँद डालने के लिए रंग छुओ। देखो कौन-सा रंग बनता है!','Add paint':'रंग डालो','Start again':'फिर से शुरू','Check':'जाँचो','Draw with this colour':'इस रंग से बनाओ','All colours':'सारे रंग','Try mixing':'रंग मिलाकर देखो','Your new colour is ready!':'तुम्हारा नया रंग तैयार है!','Add some paint first.':'पहले कुछ रंग डालो।','Pick a picture to colour. Use Fill to colour a shape with one touch.':'रंग भरने के लिए चित्र चुनो। "रंग भरो" से एक छूने पर रंग भर जाता है।','Easy':'आसान','Medium':'मध्यम','Hard':'कठिन','Stamps':'Stamp'});
+TRP.push([/^(\d+) of (\d+) · Colour lessons$/,(a,b)=>`${b} में से ${a} · रंगों की पढ़ाई`],[/^Today's challenge: (.+?)( ✓)?$/,(a,b)=>`आज का challenge: ${a}${b||''}`],[/^(\d+) days in a row!$/,a=>`लगातार ${a} दिन!`],[/^Rangoli: (\d)$/,a=>`रंगोली: ${a}`],[/^Colour the (.+)! Tap Fill, then touch a shape\.$/,a=>`${a} में रंग भरो! "रंग भरो" दबाओ, फिर किसी हिस्से को छुओ।`],[/^Challenge done! \+2 stars$/,()=>'Challenge पूरा! +2 stars']);
+if(LOOK.lang==='hi')trTree($('#draw'));
 /* never draw unchecked data */{const r=BOOT.from==='none'?null:valid(S);BOOT.good=!!r;S=r?r.state:FRESH();if(BOOT.from==='main'&&!r)hold=true}
 aiqLoad();renderHome();netUI();instUI();bootData().catch(()=>{hold=false}).then(()=>{aiqLoad();pwaStart();gate()});
 }
