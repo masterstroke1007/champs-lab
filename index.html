@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Champs Lab</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OsQxd6apLL4g8qAIuHco3vi7ZPVK0fqOlUd/PYiDZq8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-S/13eYTWhX7kQe/qB+B3+Ay3E5ZLB4Qt5vlmTH0kdmA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="app-version" content="2.9.0">
+<meta name="app-version" content="2.14.0">
 <meta name="theme-color" content="#0f8f8c">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -77,10 +77,12 @@ h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
   <div class="kids" id="kids"></div>
   <div class="stars"><div class="big" id="starN">0★</div><div class="lv"><b id="lvName">Level 1 · Starter</b><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progress to next level"><i id="lvBar"></i></div><small id="lvNext">15 stars to next level</small></div></div>
   <div class="tdy" id="tdy"></div>
+  <button class="stkB" id="toStk"><span class="g" aria-hidden="true">📒</span><span><b>Sticker book</b><small id="stkN"></small></span></button>
   <div class="duo">
     <button class="dt" id="toFix"><b>My practice</b><span id="fixT"></span></button>
     <button class="dt" id="toMb"><b>Mistake Book</b><span id="mbT"></span></button>
   </div>
+  <h3 class="orp">Or pick anything</h3>
   <div class="worlds">
     <button class="world wt" data-s="t"><span><h2>Tables</h2><small id="pt">Times tables</small></span><span class="g">7×8</span></button>
     <button class="world wt wv von" data-s="v"><span><h2>Listen &amp; speak</h2><small>Speak English, words and tables</small></span><span class="g">🔊</span></button>
@@ -214,6 +216,10 @@ h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
 .wr{background:#0e7c86;min-height:84px}.rdH{margin:18px 0 8px}.rdW{font-size:clamp(44px,13vw,64px);font-weight:800;line-height:1.1;letter-spacing:2px}.rdSplit{font-size:20px;color:var(--soft);margin:4px 0}.rdSen{font-size:22px;margin:8px 0}.rdSen b{color:var(--rd);font-size:26px}.rdHide{filter:blur(16px);opacity:.35}.rdStory h3{margin:4px 0 10px}.rdLine{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:transparent;border:2px solid var(--line);border-radius:16px;padding:8px 12px;margin:6px 0;font-size:clamp(20px,5.4vw,25px);font-weight:700;line-height:1.3}.rdLine.on{border-color:var(--gold);background:light-dark(#fff6d6,#3a3320)}.rdE{font-size:28px;flex:none}
 .spS{font-size:clamp(22px,6vw,30px);font-weight:800;line-height:1.25;margin:6px 0;overflow-wrap:anywhere}.spA{font-weight:700}.spP{font-size:28px;line-height:1}
 .pico{display:inline-grid;place-items:center;padding:0;min-width:48px}.pico svg{display:block}
+#bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#7cc96b,#4fa84a);border-radius:22px 22px 0 0;box-shadow:0 -4px 14px rgba(0,0,0,.12)}#bnav.hide{display:none}#bnav button{background:transparent;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 0;border-radius:16px;min-height:56px;font-weight:700;box-shadow:none}#bnav button.on{background:#fff7e0;color:#c2410c}.nvE{font-size:24px;line-height:1.1}.nvT{font-size:13px}html.hasNav #home,html.hasNav #hub{padding-bottom:96px}#tagl{display:block;font-size:13px;font-weight:700;color:#5a3d00;background:#ffd84d;border-radius:12px;padding:0 10px;width:max-content;margin-top:2px}.kid{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}.kid .kAv{grid-row:span 2;font-size:30px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:light-dark(#fff4cf,#3a3320)}.stars .big{min-width:74px;height:74px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe27a,#ffb703);color:#4a2c00;box-shadow:0 4px 0 #d98e00;font-size:24px}.worlds .world{min-height:110px;padding:12px}.worlds .world h2{font-size:21px}.worlds .world .g{font-size:34px}.hbG{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hbT{color:#fff;border:0;border-radius:22px;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 5px 0 rgba(0,0,0,.18);text-align:center;padding:10px}.hbT b{font-size:20px}.hbT small{font-size:13px;opacity:.95}.hbE{font-size:34px;line-height:1.1}.hbR{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;margin:8px 0;min-height:64px}.hbR .hbE{font-size:28px}.hbR span:nth-child(2){flex:1;display:flex;flex-direction:column;line-height:1.2}.hbR b{font-size:18px}.hbR small{font-size:14px;color:var(--soft)}.hbR i{font-style:normal;font-size:26px;color:var(--soft)}.hbLv{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 14px}.hbLv>div{flex:1}.hbLv small{color:var(--soft)}.hbStar{min-width:70px;height:70px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe27a,#ffb703);color:#4a2c00;font-weight:800;font-size:22px;box-shadow:0 4px 0 #d98e00}.hbH{margin:14px 2px 6px}.hbTiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.hbTiles.t3{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0}.hbTiles>div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;line-height:1.15;text-align:center}.hbTiles span{font-size:22px}.hbTiles b{font-size:20px}.hbTiles small{font-size:12px;color:var(--soft)}.hbDays{display:flex;justify-content:space-between;gap:4px;margin:10px 0}.hbDays span{flex:1;text-align:center;border-radius:12px;padding:6px 0;font-weight:700;font-size:14px;background:var(--card);border:2px solid var(--line);color:var(--soft)}.hbDays span.on{background:#2fb35a;border-color:#2fb35a;color:#fff}.hbBar{display:grid;grid-template-columns:90px 1fr 48px;align-items:center;gap:8px;margin:8px 0}.hbBar b{text-align:right}.hbProf{text-align:center}.hbAv{font-size:64px;width:110px;height:110px;border-radius:50%;background:light-dark(#fff4cf,#3a3320);border:4px solid var(--gold);display:grid;place-items:center;margin:0 auto}.hbProf h2{margin:6px 0 0}.hbProf p{margin:0;color:var(--soft)}.hbAvs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}.hbAvs.hide{display:none}.hbAvs button{font-size:28px;background:var(--card);border:2px solid var(--line);border-radius:14px;min-height:48px}.hbAvs button.on{border-color:var(--gold)}.hbBd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bd{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;line-height:1.15}.bd span{font-size:32px;filter:grayscale(1);opacity:.4}.bd b{font-size:14px}.bd small{font-size:11px;color:var(--soft)}.bd.on{border:2px solid var(--gold);background:light-dark(#fffbe8,#2e2a1e)}.bd.on span{filter:none;opacity:1}.bd.on small{color:var(--okt)}.hbLb{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 12px;margin:8px 0}.hbLb.me{border-color:var(--gold);background:light-dark(#fff6d6,#3a3320)}.hbLb .rk{font-size:24px;width:30px;text-align:center}.hbLb .nm{flex:1;display:flex;flex-direction:column;line-height:1.2}.hbLb .nm small{color:var(--soft);font-size:13px}.hbLb .sc{font-size:22px;color:var(--goldt)}.hbVs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hbVs div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;text-align:center}.hbVs b{display:block;font-size:26px}.hbSw{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin:8px 0;font-weight:700}.hbSw input{width:24px;height:24px}.hbSw select{font:inherit;padding:4px 8px;border-radius:10px}#end #eTiles{max-width:420px;margin:10px auto}
+.wkC{background:light-dark(#eef8f0,#1d2a20);border:2px solid var(--ok);border-radius:18px;padding:8px 12px;margin:10px 0}.wkC .tl{margin:6px 0}.wkT{width:100%;font-size:14px;margin-top:6px}
+.spCh{display:grid;gap:8px;margin-top:6px}.spCh .opt{font-size:18px;min-height:52px}.selfOk{margin-top:8px;font-weight:700}
+.lnBig{font-size:clamp(21px,5.6vw,26px);line-height:1.4;font-weight:600;margin:10px 0}.lnO{font-size:17px;color:var(--soft)}.tdy.pt .ptS{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:light-dark(#fff8e6,#2e2a1e);border:2px solid var(--line);border-radius:18px;padding:10px 12px;margin:8px 0;min-height:64px}.ptS.done{background:light-dark(#e8f7ec,#1d2e22);border-color:var(--ok)}.ptE{font-size:32px;flex:none}.ptT{flex:1;display:flex;flex-direction:column;line-height:1.2}.ptT b{font-size:19px}.ptT small{font-size:14px;color:var(--soft)}.ptS i{font-style:normal;font-weight:800;font-size:18px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--t);color:#fff;flex:none}.ptS.done i{background:var(--ok)}.stkB{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(135deg,#ff8a3d,#ff4f8b);color:#fff;border-radius:22px;padding:12px 16px;margin-bottom:12px;box-shadow:0 5px 0 rgba(0,0,0,.15)}.stkB .g{font-size:38px}.stkB b{font-size:21px;display:block}.stkB small{font-size:14px;opacity:.95}.orp{margin:4px 2px 10px;font-size:18px;color:var(--soft)}.skW{text-align:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px;margin-bottom:12px}.skW b{font-size:40px;display:block;color:#e0a100}.skW span{font-weight:700}.skW small{display:block;color:var(--soft);font-size:13px}.skQ{text-align:center;background:light-dark(#fff3d6,#3a3320);border:3px solid var(--gold);border-radius:20px;padding:12px;margin-bottom:12px}.skBig{font-size:64px;display:block;line-height:1.1}.skPg{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px 12px;margin-bottom:12px}.skPg.full{border-color:var(--gold)}.skPg h3{margin:2px 0 8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.skPg h3 small{color:var(--soft);font-size:14px}.skDone{font-size:14px;color:var(--ok)}.skG{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.skI{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:2px dashed var(--line);border-radius:16px;padding:6px 2px;min-height:76px}.skI .skE{font-size:36px;filter:grayscale(1);opacity:.35}.skI.on{border-style:solid;border-color:var(--gold);background:light-dark(#fffbe8,#2e2a1e)}.skI.on .skE{filter:none;opacity:1}.skI i{font-style:normal;font-size:14px;font-weight:700;color:var(--soft)}.skI.on i{color:var(--ok)}.skDot{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);opacity:.4}.skI.on .skDot{opacity:1}.skDot.big{display:inline-block;width:70px;height:70px;opacity:1}
 .lnGo small{display:block;font-size:14px;font-weight:600;opacity:.92;margin-top:2px}
 .lnHead{text-align:center;margin:4px 0 12px}.lnHead h2{margin:8px 0 2px}.lnHead p{margin:0;color:var(--soft)}
 .lnList{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -237,6 +243,14 @@ h1,h2,h3{line-height:1.05;margin:0;text-wrap:balance}
 <section id="read" class="hide" style="--rd:#0e7c86;--c:#0e7c86">
   <div class="gh"><button class="x" id="rdX" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="rdT" style="flex:1;font-size:26px">Reading</h2><button class="x vs" data-vt></button></div>
   <div id="rdB"></div>
+</section>
+<section id="stk" class="hide">
+  <div class="gh"><button class="x" id="skX" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 style="flex:1;font-size:26px">Sticker book</h2></div>
+  <div id="skB"></div>
+</section>
+<section id="hub" class="hide">
+  <div class="gh"><button class="x" id="hbX" aria-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="hbT" style="flex:1;font-size:26px"></h2></div>
+  <div id="hbB"></div>
 </section>
 <section id="end" class="hide end">
   <div class="st" id="eSt" role="img"></div><h2 id="eT">Great job!</h2><p id="eP"></p>
@@ -1143,6 +1157,179 @@ const STS=[
  ['p','🏃','She plays outside and runs every day.','वह रोज़ बाहर खेलती और दौड़ती है।'],
  ['q','🏃','Choose the right word: Tia ___ every day.','runs',['run','running','runned'],'Tia is one person, so we say "runs".'],
  ['p','😴','At night, she sleeps early. Tia is a happy hero!','रात को वह जल्दी सोती है। टिया एक ख़ुश हीरो है!']]]];
+/* ---------- MORE SCIENCE (2.11.0) ----------
+   9 new topics. Each row: [topic, question, answer, [3 wrong], picture, why, Hindi]. e = Class 1–3 level, h = harder (Class 3–5).
+   Every topic also has a short lesson (LES) shown before its questions. */
+Object.assign(CN,{'s.water':['Water','पानी'],'s.air':['Air & weather','हवा और मौसम'],'s.light':['Light & sound','रोशनी और आवाज़'],'s.space':['Sun, moon & stars','सूरज, चाँद और तारे'],'s.safety':['Safety','सुरक्षा'],'s.travel':['Travel & messages','यातायात और संचार'],'s.helper':['Homes & helpers','घर और मददगार'],'s.clean':['Clean & green','साफ़ और हरा'],'s.magnet':['Magnets','चुंबक']});
+LATER[1].push('s.magnet');
+const SCX={e:[
+['water','Where does rain come from?','Clouds',['Trees','Mountains','The sun'],'🌧️','Rain falls from clouds in the sky.','बारिश आसमान के बादलों (clouds) से गिरती है।'],
+['water','Which of these is a source of water?','River',['Road','Chair','Book'],'🏞️','Rivers, lakes, wells and rain give us water.','नदी, तालाब, कुआँ और बारिश से हमें पानी मिलता है।'],
+['water','Water becomes ice when it is very…','Cold',['Hot','Dirty','Sweet'],'🧊','When water gets very cold, it turns into ice.','पानी बहुत ठंडा होने पर बर्फ़ (ice) बन जाता है।'],
+['water','How can we save water?','Turn off the tap',['Leave the tap open','Throw water on the road','Wash the car every day'],'🚰','Close the tap when you are not using water.','जब पानी काम में न हो तो नल बंद करो।'],
+['water','Which animal lives in water?','Fish',['Cat','Cow','Parrot'],'🐟','Fish live in water and breathe with gills.','मछली पानी में रहती है और गलफड़ों (gills) से साँस लेती है।'],
+['water','Which water is safe to drink?','Clean, boiled or filtered water',['Pond water','Muddy water','Rain water from the road'],'🥛','Dirty water can make us sick. Boil or filter it.','गंदा पानी बीमार कर सकता है। पानी उबालकर या छानकर (filter) पियो।'],
+['air','What do we need to breathe?','Air',['Sand','Milk','Stones'],'🌬️','All living things need air to breathe.','सभी जीवों को साँस लेने के लिए हवा चाहिए।'],
+['air','Moving air is called…','Wind',['Rain','Snow','Fog'],'🌀','When air moves, we call it wind.','चलती हुई हवा को हवा का झोंका या पवन (wind) कहते हैं।'],
+['air','Which toy needs wind to fly?','Kite',['Ball','Doll','Car'],'🪁','The wind lifts a kite up in the sky.','हवा (wind) पतंग को आसमान में ऊपर उठाती है।'],
+['air','On a rainy day we carry an…','Umbrella',['Sweater','Kite','Fan'],'☂️','An umbrella keeps us dry in the rain.','छाता हमें बारिश में भीगने से बचाता है।'],
+['air','In which season do we wear woollen clothes?','Winter',['Summer','Rainy season','Spring'],'🧣','Winter is cold, so we wear warm woollen clothes.','सर्दी (winter) में ठंड होती है, इसलिए ऊनी कपड़े पहनते हैं।'],
+['air','What do we see in the sky after rain when the sun shines?','A rainbow',['A moon','A star','A kite'],'🌈','Sunlight and raindrops together make a rainbow.','धूप और बारिश की बूँदें मिलकर इंद्रधनुष (rainbow) बनाती हैं।'],
+['light','What gives us light in the day?','The sun',['The moon','A fan','A tree'],'☀️','The sun gives us light and heat in the day.','दिन में सूरज हमें रोशनी और गर्मी देता है।'],
+['light','When you stand in sunlight, you see your…','Shadow',['Mirror','Rainbow','Footprint'],'👤','Your body blocks the light and makes a shadow.','तुम्हारा शरीर रोशनी रोकता है, इसलिए परछाईं (shadow) बनती है।'],
+['light','We hear sounds with our…','Ears',['Eyes','Nose','Hands'],'👂','Ears help us hear sounds.','कानों (ears) से हम आवाज़ सुनते हैं।'],
+['light','Which of these makes a loud sound?','A drum',['A feather','A pillow','A cotton ball'],'🥁','Hitting a drum makes a loud sound.','ढोल (drum) बजाने से तेज़ आवाज़ आती है।'],
+['light','Which of these gives light?','A torch',['A stone','A spoon','A book'],'🔦','A torch makes its own light.','टॉर्च (torch) अपनी रोशनी देती है।'],
+['light','A mirror helps us see our…','Face',['Ears from inside','Shadow at night','Voice'],'🪞','A mirror shows us our own face.','शीशे (mirror) में हम अपना चेहरा देखते हैं।'],
+['space','What shines in the sky at night?','The moon and stars',['The sun','Clouds only','Rainbows'],'🌙','At night we see the moon and many stars.','रात को चाँद और बहुत सारे तारे दिखते हैं।'],
+['space','We live on the planet…','Earth',['Moon','Sun','Mars'],'🌍','Earth is our home planet.','पृथ्वी (Earth) हमारा घर है, हम इसी ग्रह पर रहते हैं।'],
+['space','The sun rises in the…','East',['West','North','South'],'🌅','The sun rises in the east and sets in the west.','सूरज पूर्व (east) में उगता है और पश्चिम (west) में डूबता है।'],
+['space','Which is the biggest and hottest in our sky?','The sun',['The moon','A cloud','A kite'],'☀️','The sun is a huge, very hot star.','सूरज एक बहुत बड़ा और बहुत गर्म तारा है।'],
+['space','People who travel to space are called…','Astronauts',['Pilots','Drivers','Farmers'],'👩‍🚀','Astronauts go to space in rockets.','अंतरिक्ष यात्री (astronaut) रॉकेट से अंतरिक्ष जाते हैं।'],
+['space','Which goes up into space?','A rocket',['A bus','A boat','A bicycle'],'🚀','Rockets carry people and satellites to space.','रॉकेट लोगों और उपग्रहों को अंतरिक्ष ले जाता है।'],
+['safety','At a red traffic light you should…','Stop',['Run across','Dance','Close your eyes'],'🚦','Red means stop. Green means go.','लाल बत्ती का मतलब रुको, हरी बत्ती का मतलब चलो।'],
+['safety','Where should we cross the road?','At the zebra crossing',['Anywhere','Between cars','In the middle of the road'],'🦓','Cross at the zebra crossing after looking both ways.','दोनों तरफ़ देखकर ज़ेबरा क्रॉसिंग से सड़क पार करो।'],
+['safety','You should never play with…','Fire and matchsticks',['Blocks','Balls','Crayons'],'🔥','Fire can burn you. Tell an adult if you see fire.','आग से जल सकते हैं। आग दिखे तो बड़ों को बताओ।'],
+['safety','If you get a small cut, you should first…','Wash it with clean water and tell an adult',['Put mud on it','Hide it','Keep playing'],'🩹','Clean the cut and ask an adult for a bandage.','कट को साफ़ पानी से धोओ और बड़ों से पट्टी लगवाओ।'],
+['safety','A stranger offers you sweets. What should you do?','Say no and tell a parent',['Take them and go along','Eat them quickly','Keep it a secret'],'🍬','Never go with strangers. Always tell a parent or teacher.','अनजान लोगों के साथ कभी मत जाओ। हमेशा माता-पिता या टीचर को बताओ।'],
+['safety','Before eating, we should…','Wash our hands with soap',['Play in mud','Touch the dustbin','Pet a stray dog'],'🧼','Soap washes away germs from our hands.','साबुन से हाथ धोने पर कीटाणु (germs) निकल जाते हैं।'],
+['travel','Which of these runs on rails?','Train',['Bus','Car','Bicycle'],'🚆','Trains run on railway tracks.','रेलगाड़ी पटरियों (rails) पर चलती है।'],
+['travel','Which of these flies in the sky?','Aeroplane',['Ship','Truck','Scooter'],'✈️','Aeroplanes carry people through the air.','हवाई जहाज़ लोगों को हवा में उड़ाकर ले जाता है।'],
+['travel','Which of these moves on water?','Boat',['Bus','Train','Auto'],'⛵','Boats and ships move on water.','नाव और जहाज़ पानी पर चलते हैं।'],
+['travel','Which do we use to talk to someone far away?','Phone',['Pencil','Spoon','Comb'],'📱','A phone carries our voice far away.','फ़ोन से हम दूर बैठे व्यक्ति से बात कर सकते हैं।'],
+['travel','Which needs no petrol or diesel?','Bicycle',['Car','Bus','Motorbike'],'🚲','A bicycle runs when we pedal it. It keeps the air clean.','साइकिल पैडल से चलती है, इसलिए हवा साफ़ रहती है।'],
+['travel','Who brings letters to our house?','Postman',['Doctor','Farmer','Barber'],'📮','The postman delivers letters and parcels.','डाकिया (postman) चिट्ठियाँ और पार्सल लाता है।'],
+['helper','Who grows rice and wheat for us?','Farmer',['Tailor','Driver','Painter'],'👨‍🌾','Farmers grow the grains we eat.','किसान हमारे खाने का अनाज उगाता है।'],
+['helper','Who helps us when we are sick?','Doctor',['Cobbler','Carpenter','Potter'],'🩺','A doctor checks us and gives medicine.','डॉक्टर हमारी जाँच करता है और दवा देता है।'],
+['helper','Who makes things from wood, like tables?','Carpenter',['Tailor','Cook','Postman'],'🪚','A carpenter makes tables, doors and chairs from wood.','बढ़ई (carpenter) लकड़ी से मेज़, दरवाज़े और कुर्सियाँ बनाता है।'],
+['helper','Who stitches our clothes?','Tailor',['Farmer','Pilot','Dentist'],'🧵','A tailor stitches clothes with a sewing machine.','दर्ज़ी (tailor) सिलाई मशीन से कपड़े सिलता है।'],
+['helper','Which house is made of ice?','Igloo',['Hut','Tent','Flat'],'🧊','People in very cold places can make igloos from snow and ice.','बहुत ठंडी जगहों पर लोग बर्फ़ से इग्लू (igloo) बनाते हैं।'],
+['helper','Who puts out fires?','Firefighter',['Teacher','Shopkeeper','Painter'],'🚒','Firefighters use water to put out fires.','दमकलकर्मी (firefighter) पानी से आग बुझाते हैं।'],
+['clean','Where should we throw waste?','In a dustbin',['On the road','In the river','Under the bed'],'🗑️','Waste goes in the dustbin to keep places clean.','कचरा कूड़ेदान (dustbin) में डालो, ताकि जगह साफ़ रहे।'],
+['clean','Fruit and vegetable peels go in the…','Green dustbin',['Blue dustbin','River','Cupboard'],'🍌','Green bin is for wet waste like peels.','हरा कूड़ेदान गीले कचरे (छिलके) के लिए होता है।'],
+['clean','What should we carry to the market instead of plastic bags?','A cloth bag',['More plastic bags','Nothing at all','A glass jar'],'👜','Cloth bags can be used again and again.','कपड़े का थैला बार-बार काम आता है, प्लास्टिक से बेहतर है।'],
+['clean','Planting trees helps to make the air…','Clean',['Dirty','Smoky','Smelly'],'🌳','Trees give us fresh air.','पेड़ हमें ताज़ी और साफ़ हवा देते हैं।'],
+['clean','Using an old bottle as a pen stand is called…','Reuse',['Waste','Burning','Throwing'],'♻️','Reuse means using something again in a new way.','पुरानी चीज़ को फिर से नए तरीके से काम में लेना reuse कहलाता है।'],
+['clean','We should brush our teeth…','Twice a day',['Once a month','Never','Only on Sunday'],'🪥','Brushing in the morning and at night keeps teeth healthy.','सुबह और रात को ब्रश करने से दाँत मज़बूत रहते हैं।'],
+['magnet','A magnet pulls things made of…','Iron',['Wood','Plastic','Paper'],'🧲','Magnets pull iron things like pins and nails.','चुंबक लोहे (iron) की चीज़ें, जैसे पिन और कील, खींचता है।'],
+['magnet','Which of these will stick to a magnet?','An iron nail',['A rubber','A wooden pencil','A cotton ball'],'📌','An iron nail sticks to a magnet.','लोहे की कील चुंबक से चिपक जाती है।'],
+['magnet','Every magnet has how many poles?','2',['1','3','4'],'🧲','Every magnet has a North pole and a South pole.','हर चुंबक के दो ध्रुव होते हैं: उत्तर (N) और दक्षिण (S)।']],
+h:[
+['water','When water is heated a lot, it turns into…','Steam',['Ice','Sand','Milk'],'♨️','Boiling water changes into steam (water vapour).','बहुत गर्म करने पर पानी भाप (steam) बन जाता है।'],
+['water','Water is found in how many forms?','3: solid, liquid and gas',['1: only liquid','2: liquid and ice','5'],'💧','Ice is solid, water is liquid, steam is gas.','बर्फ़ ठोस, पानी तरल और भाप गैस है: तीन रूप।'],
+['water','Wet clothes dry in the sun because water…','Evaporates',['Freezes','Becomes sand','Turns into colour'],'👕','Heat makes water turn into vapour and go into the air.','गर्मी से पानी भाप बनकर हवा में उड़ जाता है। इसे वाष्पन (evaporation) कहते हैं।'],
+['water','Which of these dissolves in water?','Sugar',['Sand','Stone','Oil'],'🥤','Sugar mixes into water and disappears from sight.','चीनी पानी में घुल जाती है, रेत और पत्थर नहीं घुलते।'],
+['water','Collecting rain water to use later is called…','Rainwater harvesting',['Water pollution','Flooding','Boiling'],'🛢️','Storing rain water saves water for dry days.','बारिश का पानी जमा करना वर्षा जल संचयन (rainwater harvesting) कहलाता है।'],
+['water','Which of these floats on water?','A leaf',['A stone','A coin','An iron key'],'🍃','Light things like leaves and wood float.','पत्ता, लकड़ी जैसी हल्की चीज़ें पानी पर तैरती हैं।'],
+['air','Which gas do we breathe in to stay alive?','Oxygen',['Smoke','Carbon dioxide only','Steam'],'🫁','Our body needs oxygen from the air.','हमारे शरीर को हवा की ऑक्सीजन (oxygen) चाहिए।'],
+['air','Which of these shows that air is around us?','Leaves moving on a tree',['A stone lying still','A book on a table','A closed box'],'🍂','We cannot see air, but we see it move leaves.','हवा दिखती नहीं, पर उसे पत्ते हिलाते हुए देख सकते हैं।'],
+['air','A balloon becomes big when we fill it with…','Air',['Sand','Water only','Light'],'🎈','Air takes up space, so the balloon grows.','हवा जगह घेरती है, इसलिए गुब्बारा फूल जाता है।'],
+['air','Smoke from cars and factories makes air…','Polluted',['Fresh','Sweet','Cold'],'🏭','Smoke makes air dirty. This is air pollution.','धुआँ हवा को गंदा करता है। इसे वायु प्रदूषण (pollution) कहते हैं।'],
+['air','Which instrument tells us how hot or cold it is?','Thermometer',['Telescope','Compass','Ruler'],'🌡️','A thermometer measures temperature.','थर्मामीटर तापमान (temperature) नापता है।'],
+['air','Dark clouds in the sky usually mean…','Rain may come',['It will snow sugar','The sun is closer','It is night forever'],'⛈️','Dark clouds are full of water drops.','काले बादलों में पानी की बूँदें भरी होती हैं, बारिश आ सकती है।'],
+['light','Shadows are longest in the…','Morning and evening',['Afternoon at 12','Night with no light','Never'],'🌇','When the sun is low, shadows become long.','सुबह-शाम सूरज नीचे होता है, इसलिए परछाईं लंबी बनती है।'],
+['light','Light travels in a…','Straight line',['Circle','Zigzag','Spiral'],'🔦','Light goes straight. That is why shadows form.','रोशनी सीधी रेखा में चलती है, इसलिए परछाईं बनती है।'],
+['light','Which of these lets light pass through?','Clear glass',['Wood','A brick wall','Cardboard'],'🪟','Clear glass is transparent, so light passes through.','साफ़ काँच पारदर्शी (transparent) है, रोशनी उसके पार जाती है।'],
+['light','Sound is made when things…','Vibrate',['Stay still','Melt','Sleep'],'🎸','A guitar string shakes (vibrates) to make sound.','चीज़ें काँपती (vibrate) हैं तो आवाज़ बनती है, जैसे गिटार का तार।'],
+['light','Which animal makes very high sounds to find its way at night?','Bat',['Cow','Goat','Hen'],'🦇','Bats use echoes of their sounds to find their way.','चमगादड़ (bat) अपनी आवाज़ की गूँज से रास्ता ढूँढता है।'],
+['light','We see lightning first and hear thunder later because…','Light travels faster than sound',['Sound is faster','Thunder is far away only','Our ears are slow'],'🌩️','Light is much faster than sound.','रोशनी आवाज़ से बहुत तेज़ चलती है, इसलिए बिजली पहले दिखती है।'],
+['space','The Earth goes around the…','Sun',['Moon','Stars','Mars'],'🌞','Earth takes about 365 days to go around the sun.','पृथ्वी लगभग 365 दिन में सूरज का एक चक्कर लगाती है।'],
+['space','Day and night happen because the Earth…','Spins on its axis',['Stops moving','Goes behind clouds','Gets bigger'],'🌗','The side facing the sun has day, the other side has night.','पृथ्वी घूमती है: जो हिस्सा सूरज की तरफ़, वहाँ दिन; दूसरी तरफ़ रात।'],
+['space','How many planets are in our solar system?','8',['5','9','12'],'🪐','There are 8 planets. Earth is the third from the sun.','सौर मंडल में 8 ग्रह हैं। पृथ्वी सूरज से तीसरा ग्रह है।'],
+['space','The moon shines because it…','Reflects sunlight',['Has its own fire','Is a bulb','Is made of gold'],'🌕','The moon has no light of its own.','चाँद की अपनी रोशनी नहीं है, वह सूरज की रोशनी लौटाता है।'],
+['space','Which planet is called the red planet?','Mars',['Earth','Jupiter','Venus'],'🔴','Mars looks red because of its red soil.','मंगल (Mars) की मिट्टी लाल है, इसलिए वह लाल ग्रह कहलाता है।'],
+['space','The biggest planet is…','Jupiter',['Earth','Mars','Mercury'],'🪐','Jupiter is the largest planet in our solar system.','बृहस्पति (Jupiter) सौर मंडल का सबसे बड़ा ग्रह है।'],
+['safety','In case of fire, which number do we call in India?','101',['100','108','111'],'🚒','101 is the fire brigade. 112 also works for any emergency.','आग लगने पर 101 (दमकल) पर फ़ोन करो। हर आपात स्थिति में 112 भी मिलता है।'],
+['safety','During an earthquake, the safest thing to do is…','Get under a strong table and hold on',['Use the lift','Stand near windows','Run to the roof'],'🏚️','Drop, cover and hold on under a strong table.','नीचे झुको, मज़बूत मेज़ के नीचे छिपो और पकड़कर रखो।'],
+['safety','Why should we not touch a switch with wet hands?','We can get an electric shock',['The switch will melt','The light will turn blue','Our hands will dry'],'🔌','Water lets electricity pass and can give a shock.','पानी से करंट (electric shock) लग सकता है।'],
+['safety','A first-aid box is used for…','Small injuries like cuts',['Keeping toys','Storing food','Painting'],'⛑️','It has bandages, cotton and cream for small injuries.','इसमें पट्टी, रुई और दवा होती है, छोटी चोट के लिए।'],
+['safety','Which of these should be kept away from small children?','Medicines',['Picture books','Soft toys','Crayons'],'💊','Medicines can be harmful if eaten by mistake.','दवाइयाँ ग़लती से खाने पर नुकसान कर सकती हैं।'],
+['safety','While riding a bicycle on the road, we should wear a…','Helmet',['Cap','Scarf','Raincoat'],'⛑️','A helmet protects our head if we fall.','गिरने पर हेलमेट सिर को बचाता है।'],
+['travel','Which is the fastest way to send a message today?','Mobile message or email',['Letter by post','Pigeon','Drum beats'],'📧','Messages on phones reach in seconds.','फ़ोन का मैसेज या ईमेल कुछ ही सेकंड में पहुँच जाता है।'],
+['travel','In the old days, kings sent messages using…','Pigeons and messengers',['Mobile phones','Email','Television'],'🕊️','Trained pigeons and runners carried messages.','पुराने समय में कबूतर और दूत संदेश ले जाते थे।'],
+['travel','Which of these is mass communication (reaches many people at once)?','Television',['A letter','A whisper','A phone call to a friend'],'📺','TV, radio and newspapers reach many people together.','टीवी, रेडियो और अख़बार एक साथ बहुत लोगों तक पहुँचते हैं।'],
+['travel','A vehicle that runs on electricity and makes no smoke is…','An electric car',['A diesel truck','A steam engine','A petrol bike'],'🔋','Electric cars give no smoke from the vehicle.','इलेक्ट्रिक कार से धुआँ नहीं निकलता।'],
+['travel','Which animal was used to carry loads in the desert?','Camel',['Fish','Penguin','Parrot'],'🐫','Camels carried goods across deserts.','ऊँट रेगिस्तान में सामान ढोने के काम आता था।'],
+['travel','A PIN code on a letter helps to…','Find the right post office',['Lock the letter','Pay for food','Open a bank'],'🏤','PIN code tells which area the letter must go to.','पिन कोड से पता चलता है कि चिट्ठी किस इलाके के डाकघर जाएगी।'],
+['helper','A house on stilts (tall poles) is built in places with…','Lots of rain or floods',['No water','Only sand','Snow only'],'🏘️','Stilts keep the house above flood water.','ऊँचे खंभों पर बना घर बाढ़ के पानी से बचा रहता है।'],
+['helper','Who checks and repairs water pipes?','Plumber',['Electrician','Baker','Tailor'],'🔧','A plumber fixes taps and pipes.','प्लंबर नल और पाइप ठीक करता है।'],
+['helper','Who fixes wires and switches?','Electrician',['Plumber','Gardener','Potter'],'💡','An electrician repairs electric wiring.','बिजली मिस्त्री (electrician) तार और स्विच ठीक करता है।'],
+['helper','A potter makes pots from…','Clay',['Iron','Glass','Cloth'],'🏺','A potter shapes wet clay on a wheel.','कुम्हार (potter) गीली मिट्टी से चाक पर बर्तन बनाता है।'],
+['helper','Which family has parents, children, grandparents, uncles and aunts living together?','Joint family',['Small family','No family','Hostel'],'👨‍👩‍👧‍👦','In a joint family, many relatives live together.','संयुक्त परिवार (joint family) में बहुत से रिश्तेदार साथ रहते हैं।'],
+['helper','Tents are good homes for people who…','Move from place to place',['Never travel','Live under water','Live in caves only'],'⛺','Tents are easy to fold and carry.','तंबू आसानी से समेटकर ले जा सकते हैं, घूमने वाले लोगों के लिए अच्छे हैं।'],
+['clean','Plastic is harmful because it…','Does not rot for many years',['Rots in one day','Turns into fruit','Cleans the soil'],'🧴','Plastic stays in soil and water for hundreds of years.','प्लास्टिक सैकड़ों साल तक मिट्टी और पानी में पड़ा रहता है, गलता नहीं।'],
+['clean','Turning used paper into new paper is called…','Recycle',['Reduce','Burn','Bury'],'📰','Recycling makes new things from old waste.','पुराने कचरे से नई चीज़ बनाना recycle कहलाता है।'],
+['clean','The 3 Rs to save the Earth are…','Reduce, Reuse, Recycle',['Read, Run, Rest','Rain, River, Road','Red, Rose, Rice'],'♻️','Use less, use again, and make new from old.','कम इस्तेमाल करो (reduce), दोबारा इस्तेमाल करो (reuse), नया बनाओ (recycle)।'],
+['clean','Kitchen waste like peels can be turned into…','Compost for plants',['Plastic','Glass','Petrol'],'🌱','Peels rot and become rich food for soil.','छिलके सड़कर पौधों के लिए खाद (compost) बन जाते हैं।'],
+['clean','Mosquitoes breed in…','Standing water',['Dry sand','Clean air','Hot stoves'],'🦟','Do not let water collect in pots and tyres.','गमलों और टायरों में पानी जमा न होने दो, उसमें मच्छर पनपते हैं।'],
+['clean','Burning garbage is bad because it…','Makes harmful smoke',['Makes flowers grow','Cleans the air','Makes rain'],'🔥','Burning waste pollutes the air we breathe.','कचरा जलाने से ज़हरीला धुआँ निकलता है जो हवा गंदी करता है।'],
+['magnet','The North pole of one magnet and the North pole of another will…','Push away',['Pull together','Melt','Change colour'],'🧲','Same poles push away. Different poles pull together.','एक जैसे ध्रुव दूर धकेलते हैं, अलग ध्रुव पास खींचते हैं।'],
+['magnet','A compass needle always points…','North and south',['Up and down','Only east','Anywhere'],'🧭','A compass needle is a tiny magnet.','कम्पास की सुई छोटा चुंबक है, हमेशा उत्तर-दक्षिण दिखाती है।'],
+['magnet','Which of these does NOT stick to a magnet?','A plastic spoon',['An iron pin','A steel paper clip','An iron nail'],'🥄','Plastic is not attracted by magnets.','प्लास्टिक चुंबक से नहीं चिपकता।'],
+['magnet','Where is the pull of a magnet the strongest?','At its poles (ends)',['In the middle','Nowhere','Only when wet'],'🧲','Magnets pull most strongly at their two ends.','चुंबक का खिंचाव उसके दोनों सिरों (poles) पर सबसे ज़्यादा होता है।'],
+['magnet','A freely hanging magnet stops facing…','North and south',['East and west','Up and down','The nearest window'],'🧭','It turns until it points north-south.','लटकता हुआ चुंबक उत्तर-दक्षिण दिशा में रुकता है।'],
+['magnet','Which can a magnet pull through a thin sheet of paper?','A pin',['A pebble','A leaf','A rubber band'],'📎','Magnetic pull can pass through paper.','चुंबक का खिंचाव काग़ज़ के पार भी काम करता है।']]};
+SCI.push(...SCX.e.map(r=>sx(r,1,4)),...SCX.h.map(r=>sx(r,4,8)));
+Object.assign(LES,{
+'s.water':{s:[["💧","We need water","We drink water. We cook, wash and bathe with water. Plants and animals need it too.","हम पानी पीते हैं। खाना बनाने, धोने और नहाने में पानी लगता है। पौधों और जानवरों को भी चाहिए।"],
+  ["🌧️🏞️","Where water comes from","Water comes from rain, rivers, lakes, ponds and wells.","पानी बारिश, नदी, झील, तालाब और कुएँ से मिलता है।"],
+  ["🚰","Save water","Close the tap after use. Do not waste even a drop.","इस्तेमाल के बाद नल बंद करो। एक बूँद भी बर्बाद मत करो।"]],
+ b:[["🧊💧♨️","Three forms of water","Ice is solid. Water is liquid. Steam is gas.","बर्फ़ ठोस है, पानी तरल है, भाप गैस है।"],
+  ["👕☀️","Evaporation","Heat turns water into vapour. That is how wet clothes dry.","गर्मी पानी को भाप बना देती है। ऐसे ही गीले कपड़े सूखते हैं।"],
+  ["🥤","Dissolve or not","Sugar and salt dissolve in water. Sand and oil do not.","चीनी और नमक पानी में घुलते हैं। रेत और तेल नहीं घुलते।"],
+  ["🛢️","Rainwater harvesting","We can store rain water in tanks and use it later.","बारिश का पानी टंकी में जमा करके बाद में इस्तेमाल कर सकते हैं।"]]},
+'s.air':{s:[["🌬️","Air is everywhere","We cannot see air, but we need it to breathe.","हवा दिखती नहीं, पर साँस लेने के लिए ज़रूरी है।"],
+  ["🪁🍃","Moving air is wind","Wind moves leaves and flies kites.","चलती हवा पत्ते हिलाती है और पतंग उड़ाती है।"],
+  ["☀️🌧️❄️","Seasons","Summer is hot. The rainy season is wet. Winter is cold.","गर्मी में गर्म, बारिश में गीला और सर्दी में ठंडा मौसम होता है।"]],
+ b:[["🫁","Oxygen","Air has oxygen. Our body needs it to live.","हवा में ऑक्सीजन है। हमें जीने के लिए उसकी ज़रूरत है।"],
+  ["🎈","Air takes up space","Blow into a balloon and it grows. Air fills the space inside.","गुब्बारे में फूँक मारो तो वह फूलता है। हवा अंदर जगह घेरती है।"],
+  ["🏭","Air pollution","Smoke from cars, factories and burning waste makes air dirty.","गाड़ियों, फ़ैक्टरी और कचरा जलाने का धुआँ हवा गंदी करता है।"],
+  ["🌡️","Measuring weather","A thermometer tells how hot or cold it is.","थर्मामीटर बताता है कि कितनी गर्मी या ठंड है।"]]},
+'s.light':{s:[["☀️🔦","Light","The sun gives light in the day. At night we use bulbs and torches.","दिन में सूरज रोशनी देता है। रात को बल्ब और टॉर्च जलाते हैं।"],
+  ["👤","Shadows","When something blocks light, a dark shadow forms behind it.","जब कोई चीज़ रोशनी रोकती है, उसके पीछे परछाईं बनती है।"],
+  ["👂🥁","Sound","We hear sounds with our ears. Some sounds are loud, some soft.","हम कानों से आवाज़ सुनते हैं। कुछ तेज़, कुछ धीमी होती हैं।"]],
+ b:[["🔦","Light goes straight","Light travels in straight lines. That is why shadows form.","रोशनी सीधी रेखा में चलती है, इसलिए परछाईं बनती है।"],
+  ["🪟","See-through or not","Clear glass lets light through. Wood and walls stop it.","साफ़ काँच से रोशनी जाती है। लकड़ी और दीवार उसे रोकती हैं।"],
+  ["🎸","Sound comes from shaking","When things vibrate, they make sound.","चीज़ें काँपती (vibrate) हैं तो आवाज़ बनती है।"],
+  ["🌩️","Light is faster","We see lightning before we hear thunder because light is faster.","बिजली पहले दिखती है, गरज बाद में सुनाई देती है, क्योंकि रोशनी तेज़ है।"]]},
+'s.space':{s:[["☀️","The sun","The sun is a big, hot star. It gives us light and heat.","सूरज एक बड़ा, गर्म तारा है। वह हमें रोशनी और गर्मी देता है।"],
+  ["🌙⭐","The moon and stars","At night we see the moon and many twinkling stars.","रात को चाँद और बहुत सारे टिमटिमाते तारे दिखते हैं।"],
+  ["🌍","Our Earth","We live on the Earth. It is our home planet.","हम पृथ्वी पर रहते हैं। यह हमारा घर है।"]],
+ b:[["🌍🔄","Day and night","The Earth spins. The side facing the sun has day.","पृथ्वी घूमती है। जो हिस्सा सूरज की ओर, वहाँ दिन होता है।"],
+  ["🌞","A year","The Earth goes around the sun in about 365 days.","पृथ्वी लगभग 365 दिन में सूरज का चक्कर पूरा करती है।"],
+  ["🪐","8 planets","Our solar system has 8 planets. Jupiter is the biggest. Mars is red.","सौर मंडल में 8 ग्रह हैं। बृहस्पति सबसे बड़ा है, मंगल लाल है।"],
+  ["🌕","Moonlight","The moon has no light of its own. It reflects sunlight.","चाँद की अपनी रोशनी नहीं है, वह सूरज की रोशनी लौटाता है।"]]},
+'s.safety':{s:[["🚦","Traffic lights","Red means stop. Yellow means wait. Green means go.","लाल यानी रुको, पीला यानी रुककर देखो, हरा यानी चलो।"],
+  ["🦓","Crossing the road","Hold an adult's hand. Look both ways. Use the zebra crossing.","बड़ों का हाथ पकड़ो, दोनों तरफ़ देखो, ज़ेबरा क्रॉसिंग से पार करो।"],
+  ["🍬🙅","Strangers","Never take things from strangers or go with them. Tell a parent.","अनजान लोगों से कुछ मत लो, उनके साथ मत जाओ। माता-पिता को बताओ।"]],
+ b:[["📞","Emergency numbers","Call 112 for any emergency. 101 is for fire.","किसी भी मुसीबत में 112 पर फ़ोन करो। आग के लिए 101 है।"],
+  ["🔌","Electricity","Never touch switches with wet hands. Water can give a shock.","गीले हाथों से स्विच मत छुओ। करंट लग सकता है।"],
+  ["🏚️","Earthquake","Drop down, cover under a strong table and hold on.","नीचे झुको, मज़बूत मेज़ के नीचे छिपो और पकड़कर रखो।"],
+  ["⛑️","First aid","Wash a small cut with clean water. Ask an adult for a bandage.","छोटे कट को साफ़ पानी से धोओ, बड़ों से पट्टी लगवाओ।"]]},
+'s.travel':{s:[["🚌🚆","On land","Buses, cars, cycles and trains move on land.","बस, कार, साइकिल और रेल ज़मीन पर चलती हैं।"],
+  ["⛵✈️","On water and in the air","Boats and ships move on water. Aeroplanes fly in the air.","नाव और जहाज़ पानी पर, हवाई जहाज़ हवा में चलते हैं।"],
+  ["📱📮","Sending messages","We talk on phones. The postman brings letters.","हम फ़ोन पर बात करते हैं। डाकिया चिट्ठियाँ लाता है।"]],
+ b:[["🕊️","Messages long ago","Long ago, pigeons and messengers carried messages.","पुराने समय में कबूतर और दूत संदेश ले जाते थे।"],
+  ["📺📻","Reaching many people","TV, radio and newspapers reach many people at once.","टीवी, रेडियो और अख़बार एक साथ बहुत लोगों तक पहुँचते हैं।"],
+  ["🏤","PIN code","A PIN code helps a letter reach the right post office.","पिन कोड से चिट्ठी सही डाकघर पहुँचती है।"],
+  ["🚲🔋","Clean travel","Cycles and electric vehicles give no smoke and keep air clean.","साइकिल और बिजली वाली गाड़ियाँ धुआँ नहीं देतीं, हवा साफ़ रखती हैं।"]]},
+'s.helper':{s:[["👨‍🌾","People who help us","Farmers grow food. Doctors make us well. Teachers help us learn.","किसान अनाज उगाते हैं, डॉक्टर ठीक करते हैं, टीचर पढ़ाते हैं।"],
+  ["🧵🪚","More helpers","A tailor stitches clothes. A carpenter makes things from wood.","दर्ज़ी कपड़े सिलता है, बढ़ई लकड़ी से सामान बनाता है।"],
+  ["🏠⛺","Different homes","People live in houses, flats, huts and tents.","लोग मकान, फ़्लैट, झोपड़ी और तंबू में रहते हैं।"]],
+ b:[["🔧💡","Home helpers","A plumber fixes pipes. An electrician fixes wires.","प्लंबर पाइप ठीक करता है, बिजली मिस्त्री तार ठीक करता है।"],
+  ["🏘️","Homes for the weather","Houses on stilts stay safe from floods. Igloos are made of ice.","खंभों पर बने घर बाढ़ से बचते हैं। इग्लू बर्फ़ से बनते हैं।"],
+  ["👨‍👩‍👧‍👦","Families","A joint family has grandparents, uncles and aunts living together.","संयुक्त परिवार में दादा-दादी, चाचा-चाची सब साथ रहते हैं।"]]},
+'s.clean':{s:[["🗑️","Use a dustbin","Throw waste in a dustbin, never on the road.","कचरा कूड़ेदान में डालो, सड़क पर कभी नहीं।"],
+  ["🟢🔵","Two dustbins","Green bin is for wet waste like peels. Blue bin is for dry waste.","हरा डिब्बा गीले कचरे के लिए, नीला सूखे कचरे के लिए।"],
+  ["🌳","Plant trees","Trees give us fresh air, shade and fruits.","पेड़ हमें ताज़ी हवा, छाया और फल देते हैं।"]],
+ b:[["♻️","The 3 Rs","Reduce means use less. Reuse means use again. Recycle means make new from old.","कम इस्तेमाल, दोबारा इस्तेमाल, और पुराने से नया बनाना।"],
+  ["🧴","Say no to plastic","Plastic does not rot for many years. Carry a cloth bag.","प्लास्टिक सालों तक नहीं गलता। कपड़े का थैला रखो।"],
+  ["🌱","Compost","Peels and leaves can rot into compost, a food for plants.","छिलके और पत्ते सड़कर खाद बनते हैं, पौधों का खाना।"],
+  ["🦟","Stop mosquitoes","Do not let water stand in pots and tyres.","गमलों और टायरों में पानी जमा मत होने दो।"]]},
+'s.magnet':{a:[["🧲📌","What a magnet does","A magnet pulls things made of iron, like pins and nails.","चुंबक लोहे की चीज़ें, जैसे पिन और कील, खींचता है।"],
+  ["🧲","Two poles","Every magnet has a North pole and a South pole. The pull is strongest there.","हर चुंबक के उत्तर और दक्षिण ध्रुव होते हैं। वहीं खिंचाव सबसे ज़्यादा होता है।"],
+  ["↔️","Push and pull","Same poles push away. Different poles pull together.","एक जैसे ध्रुव दूर धकेलते हैं, अलग ध्रुव खींचते हैं।"],
+  ["🧭","Compass","A compass needle is a small magnet. It always points north.","कम्पास की सुई छोटा चुंबक है, हमेशा उत्तर दिखाती है।"]]}});
 
 /* ---------- STATE ----------
    Version 2 storage: "2|number|time|checksum|data" in KEY, a full copy with daily snapshots in IndexedDB.
@@ -1173,7 +1360,7 @@ addEventListener('pagehide',mirNow);document.addEventListener('visibilitychange'
 const kid=()=>S.kids[S.cur];
 const lvl=k=>k<=2?1:3;const aiK=()=>SUB+S.cur+'c'+kid().cls;
 const P=(i,s)=>{const p=S.prog[i]||(S.prog[i]={});return p[s]||(p[s]={stars:0,rounds:0,att:0,cor:0,speed:0})};
-const totalStars=i=>[...SUBS,'x'].reduce((t,s)=>t+P(i,s).stars,0);
+const totalStars=i=>[...SUBS,'x','d'].reduce((t,s)=>t+P(i,s).stars,0);
 const TITLES=['Starter','Explorer','Thinker','Smart Star','Champion','Genius','Legend'];
 
 /* ---------- SMART LEARNING ENGINE ----------
@@ -1273,7 +1460,7 @@ function marks(){for(const b of document.querySelectorAll('button.on,button[aria
 document.addEventListener('click',()=>requestAnimationFrame(marks));
 /* anything unexpected: say it simply, keep the progress, offer a way out */
 addEventListener('error',e=>{if(!e.message||/ResizeObserver/.test(e.message))return;$('#oops').classList.remove('hide')});$('#oopsB').onclick=()=>location.reload();
-function show(id){if(!RESTFREE.has(id)&&restWhy())id='rest';if(id==='rest')renderRest();const go=moved(id);for(const s of['home','game','play','end','parent','ws','draw','ailab','mbook','voice','rest','lesson','read','story'])$('#'+s).classList.toggle('hide',s!==id);vStop();go()}
+function show(id){if(!RESTFREE.has(id)&&restWhy())id='rest';if(id==='rest')renderRest();const go=moved(id);for(const s of['home','game','play','end','parent','ws','draw','ailab','mbook','voice','rest','lesson','read','story','stk','hub'])$('#'+s).classList.toggle('hide',s!==id);vStop();go()}
 const SUBT={t:'Times tables',m:'Numbers & sums',l:'Patterns & puzzles',e:'Words & grammar',s:'World around us',a:'Learn how AI works'};
 function renderHome(){
   $('#kids').innerHTML=S.kids.map((k,i)=>`<button class="kid ${i===S.cur?'on':''}" data-k="${i}"><b>${esc(k.name)}</b><span>Class ${k.cls} · ${totalStars(i)}★</span></button>`).join('');
@@ -1474,7 +1661,7 @@ $('#vQuit').onclick=()=>{if($('#vMenu').classList.contains('hide'))vView('vMenu'
 $('#vMenu').addEventListener('click',e=>{const b=e.target.closest('[data-vm]'),t=e.target.closest('[data-vq]');if(t)return startTalk(t.dataset.vq);if(!b)return;const m=b.dataset.vm;if(m==='spk')return spkList();if(m==='word'){vL=shuf(vWords());vI=0;vGood=new Set();vView('vWord');wordShow(1)}else if(m==='listen')listenStart();else{vView('vTab');tabShow()}});
 function wordShow(sp){const[w,h,p]=vL[vI];$('#wdP').textContent=p||'';$('#wdP').classList.toggle('hide',!p);$('#wdW').textContent=w;$('#wdH').textContent=h;$('#wdN').textContent=`${vI+1} of ${vL.length}`+(vGood.size?` · ${vGood.size} said well`:'');$('#wdM').textContent=micOn()?'Listen first, then tap "Say it".':'Listen, then say it loudly 3 times.';if(sp)say([[w,'en',.9]])}
 $('#vWord').addEventListener('click',e=>{const b=e.target.closest('[data-wd]');if(!b)return;const[w,h]=vL[vI],k=b.dataset.wd;if(k==='say')say([[w,'en',.9]]);else if(k==='slow')say([[w,'en',.5]]);else if(k==='let')say(letters(w).concat([[w,'en']]));else if(k==='hi')say([[w,'en',.9,250],[spHi(h),'hi']]);else if(k==='next'||k==='prev'){vI=(vI+(k==='next'?1:vL.length-1))%vL.length;wordShow(1)}
-  else if(k==='mic'){$('#wdM').innerHTML='<b class="lis">Listening…</b>';const n=vI;hear('en-IN',(a,err)=>{if(vI!==n||$('#vWord').classList.contains('hide'))return;if(!a){$('#wdM').textContent=hearErr(err);return}const ok=a.some(x=>norm(x)===norm(w)||norm(x).split(' ').includes(norm(w)));if(ok){vGood.add(w);beep(1);wordShow();$('#wdM').textContent=`Great! I heard "${w}".`}else{$('#wdM').textContent=`I heard "${a[0]}". Listen again and try once more.`;say([[w,'en',.6]])}})}});
+  else if(k==='mic'){$('#wdM').innerHTML='<b class="lis">Listening…</b>';const n=vI;hear('en-IN',(a,err)=>{if(vI!==n||$('#vWord').classList.contains('hide'))return;const wk='w'+n+w;if(!a){$('#wdM').textContent=hearErr(err);if(hardErr(err)||missed(wk)>=2)selfOk($('#wdM'),'I said it ✓',()=>{vGood.add(w);beep(1);wordShow();$('#wdM').textContent='Well done!'});return}const ok=a.some(x=>norm(x)===norm(w)||norm(x).split(' ').includes(norm(w))||(w.length>3&&norm(x).split(' ').some(y=>lev(y,norm(w))<=1)));if(ok){vGood.add(w);beep(1);wordShow();$('#wdM').textContent=`Great! I heard "${w}".`}else{$('#wdM').textContent=`I heard "${a[0]}". Listen again and try once more.`;say([[w,'en',.6]]);if(missed(wk)>=2)selfOk($('#wdM'),'I said it ✓',()=>{vGood.add(w);beep(1);wordShow();$('#wdM').textContent='Well done!'})}})}});
 /* listen and choose: pictures for Class 1-2, look-alike words for Class 3-5 */
 function listenStart(){if(gate())return;how('listen','#howP');G={mode:'listen',done:0,att:0,cor:0,i:0,n:10,wrong:new Set(),list:kid().cls<=2?shuf(W1).slice(0,10).map(w=>mk('What is this?',w[1],shuf(W1.filter(x=>x!==w)).slice(0,3).map(x=>x[1]),{s:'e',c:'e.vocab',d:1,k:'',pic:w[0],say:'What is this?',why:`This is ${/^[aeiou]/.test(w[1])?'an':'a'} ${w[1]}.`,hi:`"${w[1]}" यानी ${HW[w[1]]}।`})):shuf(LSETS).slice(0,10).map(s=>{const o=shuf(s);return{opts:o,a:R(0,3),s:'e',c:'',own:1}})};
   $('#xTag').textContent='Listen';$('#xTag').style.background='#6b3fe0';$('#play').style.setProperty('--c','#6b3fe0');show('play');listenNext()}
@@ -1979,6 +2166,7 @@ function readBackup(txt){const bad=m=>{throw{bk:m}},obj=(v,n)=>v&&typeof v==='ob
   if(s.rd!=null)N.rd=arr(s.rd,'reading',K).map(l=>{if(l==null)return{};obj(l,'reading');const o={};for(const[k,v]of Object.entries(l)){if(!rdKeys().includes(k))bad('reading');o[k]=day(v,'reading')}return o});
   if(s.sy!=null)N.sy=arr(s.sy,'stories',K).map(l=>{if(l==null)return{};obj(l,'stories');const o={};for(const[k,v]of Object.entries(l)){if(!syKeys().includes(k))bad('stories');o[k]=day(v,'stories')}return o});
   if(s.art!=null)N.art=arr(s.art,'drawing days',K).map(l=>{if(l==null)return{};obj(l,'drawing days');if(Object.keys(l).length>70)bad('drawing days');const o={};for(const[k,v]of Object.entries(l)){if(day(k,'drawing days')!==k||v!==1)bad('drawing days');o[k]=1}return o});
+  if(s.stk!=null)N.stk=arr(s.stk,'stickers',K).map(l=>{if(l==null)return{s:0,o:[],b:''};obj(l,'stickers');const o=arr(l.o==null?[]:l.o,'stickers',SKALL.size);for(const x of o)if(typeof x!=='string'||!SKALL.has(x))bad('stickers');return{s:int(l.s==null?0:l.s,'stickers',0,1e7),o:[...new Set(o)],b:l.b==null?'':day(l.b,'stickers')}});
   const g=(d.gallery==null?[]:arr(d.gallery,'gallery',9)).map(x=>{obj(x,'gallery');if(typeof x.d!=='string'||x.d.length>2e6||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(x.d))bad('gallery की फ़ोटो');return{k:int(x.k,'gallery',0,K-1),d:x.d}});
   return{state:N,gallery:g,date:typeof d.date==='string'?d.date.slice(0,20):''}}
 /* writes both parts, or puts the old ones back */
@@ -2054,9 +2242,9 @@ const TR={'Parents':'माता-पिता','Tables':'पहाड़े','M
 'Time for a rest':'अब आराम का समय','A short break':'छोटा सा break','It is not play time now':'अभी खेलने का समय नहीं है','Try one of these':'इनमें से कुछ करो','I am ready':'मैं तैयार हूँ','A new version is ready. Progress stays safe.':'नया version तैयार है। Stars सुरक्षित रहेंगे।','Later':'बाद में','Update':'Update','OK':'ठीक है'};
 const TRP=[[/^Your last game is waiting: (\d+) of (\d+) done\.$/,(a,b)=>`पिछला खेल बाकी है: ${b} में से ${a} हुए।`],[/^(\d+)★$/,a=>a+'★'],[/^Good try\. The answer is (.+)$/,a=>`अच्छी कोशिश। सही जवाब है ${a}`],[/^Yes! (".+")$/,a=>`हाँ! ${a}`],[/^Good try! It was (".+")\. You chose (".+")\.$/,(a,b)=>`अच्छी कोशिश! यह ${a} था। तुमने ${b} चुना।`],[/^Class (\d) · (\d+)★$/,(a,b)=>`Class ${a} · ${b}★`],[/^Level (\d+) · (.+)$/,(a,b)=>`Level ${a} · ${{Starter:'शुरुआत',Explorer:'खोजी',Thinker:'सोचने वाला','Smart Star':'चमकता तारा',Champion:'Champion',Genius:'Genius',Legend:'Legend'}[b]||b}`],[/^(\d+) stars? to next level$/,a=>`अगले level तक ${a} stars`],[/^Today: (\d+) of (\d+)$/,(a,b)=>`आज: ${b} में से ${a}`],[/^(\d+) days? in a row$/,a=>`लगातार ${a} दिन`],[/^Try old ones again: (\d+) of (\d+)$/,(a,b)=>`पुराने सवाल: ${b} में से ${a}`],[/^(\d+)★ · (\d+)% right$/,(a,b)=>`${a}★ · ${b}% सही`],[/^(\d+) to fix( · (\d+) (repeated|mastered))?$/,(a,b,c,d)=>`${a} बाकी${c?` · ${c} ${d==='repeated'?'बार-बार':'पक्के'}`:''}`],[/^Good try! The answer is (.+)$/,a=>`अच्छी कोशिश! सही जवाब है ${a}`],[/^(\d+) in a row!$/,a=>`लगातार ${a} सही!`],[/^(\d+) of (\d+) right$/,(a,b)=>`${b} में से ${a} सही`],[/^Try (\d+) again$/,a=>`${a} सवाल फिर से करो`],[/^(Extra practice|Practice): (.+)$/,(a,b)=>`अभ्यास: ${(Object.values(CN).find(x=>x[0]===b)||[b,b])[1]}`],[/^Round (\d) of 3\. (.+)$/,(a,b)=>`${a}/3 · ${TR[b]||b}`],[/^(\d+) cards left\. Tap the card to turn it\.$/,a=>`${a} cards बाकी। Card छूकर पलटो।`],[/^Moves: (\d+)$/,a=>`चालें: ${a}`],[/^Practise all mistakes · (\d+)$/,a=>`सब दोहराओ · ${a}`],[/^Only (.+)$/,a=>`सिर्फ़ ${TR[a]||a}`],[/^(\d+) questions?$/,a=>`${a} सवाल`],[/^(To fix|Repeated|Mastered) · (\d+)$/,(a,b)=>`${{'To fix':'बाकी',Repeated:'बार-बार',Mastered:'पक्के'}[a]} · ${b}`],[/^Missed (\d+) times$/,a=>`${a} बार छूटा`],[/^Mastered (.+)$/,a=>`पक्का ${a}`],[/^(\d+) of (\d+) · Listen, then tap the right (word|picture)$/,(a,b,c)=>`${a}/${b} · सुनो, फिर सही ${c==='word'?'शब्द':'चित्र'} छुओ`],[/^You got (\d+) right and (\d+) stars?\.(.*)$/,(a,b,c)=>`${a} सही किए और ${b} star मिले।${/target is done/.test(c)?' आज का काम पूरा!':''}`],[/^Table of (\d+)$/,a=>`${a} का पहाड़ा`],[/^(\d+) minutes? left\. Finish this one\.$/,a=>`${a} मिनट बचे हैं। इसे पूरा कर लो।`],[/^(.+)'s turn$/,a=>`अब ${a} की बारी`],[/^Today: (\d+) right answers in (\d+) minutes?\. Well done!$/,(a,b)=>`आज ${b} मिनट में ${a} जवाब सही। शाबाश!`],[/^Ready in (\d+)$/,a=>`${a} सेकंड रुको`],[/^Come back after (.+)\.$/,a=>`${a} के बाद आना।`]];
 function trText(t){const k=t.trim().replace(/\s+/g,' ');if(!k||!/[A-Za-z]/.test(k))return null;if(Object.hasOwn(TR,k))return TR[k]===k?null:TR[k];for(const c in CN)if(CN[c][0]===k)return CN[c][1];for(const[r,f]of TRP){const m=r.exec(k);if(m)return f(...m.slice(1))}return null}
-const TRNO='.mixn,.tsTx b,.rdW,.rdSplit,.rdSen,.rdTx,.spS,.lnEn,.lnPic,.lnTi,.lnT b,.q,.pic,.opt,.mt,.mp,.mo,.mr b,.my,.mw b,.hit,.fbk b,.fbk p,.tg,.chip,.mc,.wdc .w,.tl2,.prompt,.pr button,#qHiT,#kids b,[lang=hi],#prOut,#dFb,#stTxt,svg,style,script';
+const TRNO='.skE,.skBig,.ptE,.mixn,.tsTx b,.rdW,.rdSplit,.rdSen,.rdTx,.spS,.lnEn,.lnPic,.lnTi,.lnT b,.q,.pic,.opt,.mt,.mp,.mo,.mr b,.my,.mw b,.hit,.fbk b,.fbk p,.tg,.chip,.mc,.wdc .w,.tl2,.prompt,.pr button,#qHiT,#kids b,[lang=hi],#prOut,#dFb,#stTxt,svg,style,script';
 function trTree(r){if(r.nodeType===3){const p=r.parentElement;if(p&&!p.closest(TRNO)){const n=trText(r.data);if(n&&n!==r.data.trim())r.data=r.data.replace(r.data.trim(),n)}return}if(r.nodeType!==1||r.closest(TRNO))return;const w=document.createTreeWalker(r,4),l=[];while(w.nextNode())l.push(w.currentNode);l.forEach(trTree)}
-function hindiOn(){for(const id of['live','home','sheet','game','play','end','mbook','voice','draw','ailab','rest','toast','lesson','read','story']){const e=$('#'+id);trTree(e);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trTree(m.target);else m.addedNodes.forEach(trTree)}}).observe(e,{childList:true,subtree:true,characterData:true})}}
+function hindiOn(){for(const id of['live','home','sheet','game','play','end','mbook','voice','draw','ailab','rest','toast','lesson','read','story','stk','hub']){const e=$('#'+id);trTree(e);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trTree(m.target);else m.addedNodes.forEach(trTree)}}).observe(e,{childList:true,subtree:true,characterData:true})}}
 /* ---------- SCREEN TIME (set by a parent for each child; everything is off until then) ----------
    S.lim[i] = {m minutes a day, b minutes before a break, f-t play hours}; the day log keeps tm seconds used, xt extra seconds, xu free until */
 const limOf=i=>Object.assign({m:0,b:0,f:0,t:24},(S.lim&&S.lim[i])||{}),usedToday=i=>{const x=LG(i)[today()];return x&&x.tm||0};let act=Date.now(),sess=0,late=0,warned='',brkAt=0,brkT=0;
@@ -2127,7 +2315,7 @@ function salvage(st){const lost=[],n=v=>{v=Math.floor(Number(v));return Number.i
     const B0=O(O(st.brain)[i]),b=out.brain[i]={lv:{},c:{}};for(const part of['lv','c'])for(const[k,v]of Object.entries(O(B0[part])))if(fits({brain:[{lv:{},c:{},[part]:{[k]:v}}]}))b[part][k]=v;else lost.push(k);
     const ids=new Set(),M0=O(st.mb)[i];out.mb[i]=[];for(const e of Array.isArray(M0)?M0.slice(0,250):[]){const r=valid({kids:kids.slice(0,1),cur:0,prog:[],mb:[[e]]});if(r&&!ids.has(r.state.mb[0][0].id)){ids.add(r.state.mb[0][0].id);out.mb[i].push(r.state.mb[0][0])}else lost.push('mb')}
     out.log[i]={};for(const[k,v]of Object.entries(O(O(st.log)[i])).slice(-62))if(fits({log:[{[k]:v}]}))out.log[i][k]=v;else lost.push(k)}
-  if(Array.isArray(st.goal)&&st.goal.length===K&&st.goal.every(x=>Number.isInteger(x)&&x>=5&&x<=100))out.goal=st.goal.slice();if(valid(Object.assign({},out,{lim:st.lim}))&&st.lim)out.lim=st.lim;if(st.les&&valid(Object.assign({},out,{les:st.les})))out.les=st.les;if(st.spk&&valid(Object.assign({},out,{spk:st.spk})))out.spk=st.spk;if(st.rd&&valid(Object.assign({},out,{rd:st.rd})))out.rd=st.rd;if(st.sy&&valid(Object.assign({},out,{sy:st.sy})))out.sy=st.sy;if(st.art&&valid(Object.assign({},out,{art:st.art})))out.art=st.art;const r=valid(out);return r?{state:r.state,lost:lost.length}:null}
+  if(Array.isArray(st.goal)&&st.goal.length===K&&st.goal.every(x=>Number.isInteger(x)&&x>=5&&x<=100))out.goal=st.goal.slice();if(valid(Object.assign({},out,{lim:st.lim}))&&st.lim)out.lim=st.lim;if(st.les&&valid(Object.assign({},out,{les:st.les})))out.les=st.les;if(st.spk&&valid(Object.assign({},out,{spk:st.spk})))out.spk=st.spk;if(st.rd&&valid(Object.assign({},out,{rd:st.rd})))out.rd=st.rd;if(st.sy&&valid(Object.assign({},out,{sy:st.sy})))out.sy=st.sy;if(st.art&&valid(Object.assign({},out,{art:st.art})))out.art=st.art;if(st.stk&&valid(Object.assign({},out,{stk:st.stk})))out.stk=st.stk;const r=valid(out);return r?{state:r.state,lost:lost.length}:null}
 async function copies(){const out=[];try{for(const k of await idbKeys()){if(k==='bad'||String(k).startsWith('draft:'))continue;const c=await idbGet(k),u=c&&unpack(c.raw);if(!u||!u.ok||!looks(u.st))continue;let r=valid(u.st,c.gal)||valid(u.st);if(!r){const s=salvage(u.st);if(!s)continue;r={state:s.state,gallery:[]}}out.push({k,t:c.t||u.t,seq:u.seq,state:r.state,gallery:r.gallery,stars:starsOf(r.state).reduce((a,b)=>a+b,0)})}}catch(e){}return out.sort((a,b)=>b.t-a.t)}
 const tellHome=t=>{$('#recT').textContent=t;$('#recB').classList.toggle('hide',!t)};$('#recX').onclick=()=>tellHome('');
 /* Version 1 -> Version 2: write, read back, compare, and only then use it */
@@ -2208,13 +2396,15 @@ function lesList(){const s=LN.s,list=lesFor(s),first=list.find(c=>!LT(S.cur,c));
   `<div class="lnList">${list.map(c=>`<button class="lnT${LT(S.cur,c)?' done':''}${c===first?' next':''}" data-lc="${c}"><b>${esc(CN[c][0])}</b><small lang="hi">${esc(CN[c][1])}</small><i>${LT(S.cur,c)?'✓':c===first?'Start here':''}</i></button>`).join('')}</div>`;
   const f=$('#lnBody .next')||$('#lnBody .lnT');if(f)f.focus({preventScroll:true})}
 function openLesson(c,from){if(!LES[c])return;if(gate())return;LN={s:c[0],c,i:0,from:from||(LN&&LN.c===''?'list':''),cards:lesCards(c)};show('lesson');lesCard()}
-function lesCard(){const L=LN,k=L.cards[L.i];lesBar();vStop();
+/* one language at a time, bigger text, read aloud by itself; long cards were split in two */
+for(const L of Object.values(LES))for(const g of['a','s','b'])if(L[g])L[g]=L[g].flatMap(k=>{const se=k[2].split(/(?<=[.!?])\s+/),sh=k[3].split(/(?<=[।!?])\s*/).map(x=>x.trim()).filter(Boolean);if(k[2].split(/\s+/).length<=20||se.length<2||se.length!==sh.length)return[k];const h=Math.ceil(se.length/2);return[[k[0],k[1],se.slice(0,h).join(' '),sh.slice(0,h).join(' ')],[k[0],k[1],se.slice(h).join(' '),sh.slice(h).join(' ')]]});
+function lesCard(){const L=LN,k=L.cards[L.i],hi=LOOK.lang==='hi',at=L.i;lesBar();vStop();
   $('#lnBody').innerHTML=`<div class="qcard lnC"><span class="tag" style="background:${COL[L.s]}">${esc(CN[L.c][0])}</span> <span class="lnStep">Lesson · ${L.i+1} of ${L.cards.length}</span>
-    <div class="lnPic">${esc(k[0])}</div><h3 class="lnTi">${esc(k[1])}</h3><p class="lnEn">${esc(k[2])}</p><p class="lnHi" lang="hi">${esc(k[3])}</p>
-    <div class="vr"><button class="say von" data-lsay="en">Hear</button><button class="say von" data-lsay="hi" lang="hi">हिंदी में सुनो</button></div></div>
+    <div class="lnPic">${esc(k[0])}</div><h3 class="lnTi">${esc(k[1])}</h3>${hi?`<p class="lnHi lnBig" lang="hi">${esc(k[3])}</p><p class="lnEn lnO hide">${esc(k[2])}</p>`:`<p class="lnEn lnBig">${esc(k[2])}</p><p class="lnHi lnO hide" lang="hi">${esc(k[3])}</p>`}
+    <div class="vr"><button class="say von" data-lsay="${hi?'hi':'en'}">🔊 Hear again</button><button class="say" data-lx="1"${hi?'':' lang="hi"'}>${hi?'English':'हिंदी'}</button></div></div>
     <div class="lnNav"><button class="alt" data-lgo="-1">${L.i?'Back':'All lessons'}</button><button class="go" data-lgo="1">${L.i<L.cards.length-1?'Next':'Try one'}</button></div>`;
   $('#lnBody .lnTi').tabIndex=-1;$('#lnBody .lnTi').focus({preventScroll:true});if(scrollY>8)scrollTo(0,0);
-  if(V.auto&&vOn())say(cut(spEn(k[2]),'en'))}
+  if(vOn())setTimeout(()=>{if(LN===L&&L.i===at&&$('#lnBody .lnBig')&&!$('#lesson').classList.contains('hide'))hi?speakHi(k[3]):speak(k[2])},250)}
 /* one easy question on the same topic, with the answer explained */
 function lesTry(){const L=LN,cls=kid().cls;let q,g=0;do{q=genFor(L.c,clampD(S.cur,RNG[cls][0]))}while(tooBig(q,cls)&&g++<40);L.q=q;L.i=L.cards.length;lesBar();
   $('#lnBody').innerHTML=`<div class="qcard"><span class="tag" style="background:${COL[L.s]}">${esc(CN[L.c][0])}</span> <span class="lnStep">Try one</span>
@@ -2232,6 +2422,7 @@ function lesLeave(){vStop();const L=LN;if(L&&L.from==='game'&&G&&!G.done){show('
 $('#lnX').onclick=()=>{if(LN&&LN.c&&LN.from==='list'){vStop();return lesList()}lesLeave()};
 $('#lnBody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!LN)return;
   if(t.dataset.lc)return openLesson(t.dataset.lc,'list');
+  if(t.dataset.lx){const k=LN.cards[LN.i],o=$('#lnBody .lnO'),hi=LOOK.lang==='hi';if(!o)return;o.classList.remove('hide');t.remove();return hi?speak(k[2]):speakHi(k[3])}
   if(t.dataset.lsay){const k=LN.cards[LN.i];return t.dataset.lsay==='hi'?speakHi(k[3]):speak(k[2])}
   if(t.dataset.lgo){const d=+t.dataset.lgo;if(d<0&&!LN.i){if(LN.from==='list')return lesList();return lesLeave()}LN.i+=d;return LN.i>=LN.cards.length?lesTry():lesCard()}
   if(t.dataset.li!=null)return lesAnswer(+t.dataset.li);
@@ -2253,10 +2444,20 @@ const spkSet=k=>{const T=SPK[k];return kid().cls<=2?T.s:T.b};
 const spW=s=>norm(s).replace(/[^\p{L}\p{N} ]/gu,' ').split(/\s+/).filter(Boolean).map(w=>/^\d+$/.test(w)&&+w<20?EN1[+w]:w);
 /* share of the sentence's words that were heard (any order, each once) */
 function spScore(target,alts){const T=spW(target);let best=0,miss=T;for(const a of alts||[]){const H=spW(a),left=H.slice(),m=[];let hit=0;for(const w of T){const j=left.findIndex(x=>x===w||(w.length>3&&lev(x,w)<=1));if(j>=0){hit++;left.splice(j,1)}else m.push(w)}const sc=hit/Math.max(T.length,1);if(sc>best){best=sc;miss=m}}return{sc:best,miss}}
+/* kinder listening (2.12.0): phones often miss children's voices, so the bar is lower,
+   "almost" counts as a try, and after 2 misses (or when listening can't work) the child can tap on */
+const MISS=new Map();let selfFn=null;
+const spTh=()=>kid().cls<=2?.5:.6;
+const hardErr=err=>['network','not-allowed','service-not-allowed','audio-capture','off'].includes(err);
+const missed=key=>{const n=(MISS.get(key)||0)+1;MISS.set(key,n);return n};
+function selfOk(m,label,fn){if(!m)return;m.insertAdjacentHTML('beforeend',` <button class="tb selfOk" data-self="1">${label}</button>`);selfFn=fn}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-self]');if(!b||!selfFn)return;const f=selfFn;selfFn=null;b.remove();f()});
+const spChoices=()=>{const T=SPK[SP.k].t,t=T[SP.talk],others=shuf(T.filter(x=>x!==t).map(x=>x[2]).filter(x=>x!==t[2])).slice(0,2);SP.ch=shuf([t[2],...others]);return `<p class="msg"><b>Or tap the right answer:</b></p><div class="spCh">${SP.ch.map((o,i)=>`<button class="opt" data-sp="ch" data-i="${i}">${esc(o)}</button>`).join('')}</div>`};
+function spShowCh(){const box=$('#spCh');if(box&&!box.innerHTML)box.innerHTML=spChoices()}
 function spkList(){vView('vSpk');$('#vT').textContent='Speak English';SP=null;
   $('#vSpk').innerHTML=`<p class="sub">Hear a sentence, then say it. At the end, I ask you questions. Answer out loud!</p><div class="lnList">${SPT.map(k=>`<button class="lnT${spkT(S.cur,k)?' done':''}" data-sk="${k}"><span class="spP">${SPK[k].p}</span><b>${esc(SPK[k].n[0])}</b><small lang="hi">${esc(SPK[k].n[1])}</small><i>${spkT(S.cur,k)?'✓':''}</i></button>`).join('')}</div>`}
 function spkOpen(k){if(gate())return;SP={k,mode:'say',i:0,good:new Set(),talk:0,set:spkSet(k)};spkSay(1)}
-const spkMic=()=>micOn()?`<button class="go mic" data-sp="mic" style="width:100%;margin-top:14px;background:#6b3fe0">${SP.mode==='say'?'Say it':'Speak your answer'}</button>`:`<p class="msg">${SP.mode==='say'?'Say it loudly 3 times.':'Say your answer out loud.'}</p>`;
+const spkMic=()=>micOn()?`<button class="go mic" data-sp="mic" style="width:100%;margin-top:14px;background:#6b3fe0">${SP.mode==='say'?'Say it':'Speak your answer'}</button>`:SP.mode==='say'?`<p class="msg">Say it loudly 3 times.</p><button class="alt" data-sp="selfs" style="width:100%">I said it ✓</button>`:`<p class="msg">Say your answer out loud.</p>`;
 function spkSay(sp){const s=SP.set[SP.i];$('#vT').textContent=SPK[SP.k].n[0];
   $('#vSpk').innerHTML=`<p class="hint">${SP.i+1} of ${SP.set.length} · Learn</p><div class="wdc"><div class="pic">${s[0]}</div><div class="spS">${esc(s[1])}</div><div class="h" lang="hi">${esc(s[2])}</div>
     <div class="vr"><button class="tb" data-sp="hear">Hear</button><button class="tb" data-sp="slow">Slowly</button><button class="tb" data-sp="hi">हिंदी</button></div>${spkMic()}<p class="msg" id="spM" aria-live="polite"></p></div>
@@ -2264,28 +2465,32 @@ function spkSay(sp){const s=SP.set[SP.i];$('#vT').textContent=SPK[SP.k].n[0];
   if(sp)say([[s[1],'en',.85]])}
 function spkTalk(sp){const t=SPK[SP.k].t[SP.talk];SP.mode='talk';
   $('#vSpk').innerHTML=`<p class="hint">${SP.talk+1} of ${SPK[SP.k].t.length} · Talk with me</p><div class="wdc"><div class="pic">💬</div><div class="spS spQ">${esc(t[0])}</div><div class="h" lang="hi">${esc(t[1])}</div>
-    <div class="vr"><button class="tb" data-sp="ask">Hear</button><button class="tb" data-sp="hint">Answer like this</button></div><p class="msg spA hide" id="spA"></p>${spkMic()}<p class="msg" id="spM" aria-live="polite"></p></div>
+    <div class="vr"><button class="tb" data-sp="ask">Hear</button><button class="tb" data-sp="hint">Answer like this</button></div><p class="msg spA hide" id="spA"></p>${spkMic()}<p class="msg" id="spM" aria-live="polite"></p><div id="spCh">${micOn()?'':spChoices()}</div></div>
     <div class="btns"><button class="alt" data-sp="prev">Back</button><button class="alt" data-sp="next">Next</button></div>`;
   if(sp)say([[t[0],'en',.9]])}
-function spkEnd(){const n=SP.set.length+SPK[SP.k].t.length,g=SP.good.size,mic=micOn(),st=mic?(g>=n-1?3:g>=Math.ceil(n/2)?2:1):2;SP.mode='end';
+function spkEnd(){const n=SP.set.length+SPK[SP.k].t.length,g=SP.good.size,mic=true,st=g>=n-1?3:g>=Math.ceil(n/2)?2:1;SP.mode='end';
   const first=!spkT(S.cur,SP.k);spkT(S.cur)[SP.k]=today();const p=P(S.cur,'x');p.stars+=st;p.rounds++;save();beep(1);
   const nx=SPT[(SPT.indexOf(SP.k)+1)%SPT.length];
   $('#vSpk').innerHTML=`<div class="wdc"><div class="pic">🌟</div><div class="spS">${mic?`You said ${g} of ${n} well.`:'Well done!'}</div><p class="msg">+${st} stars${first?' · Topic done ✓':''}</p></div>
     <div class="btns"><button class="go" data-sp="nextk" data-k="${nx}" style="background:#6b3fe0">Next topic</button><button class="alt" data-sp="again">Do it again</button></div><button class="alt lnAll" data-sp="list">All topics</button>`;
   if(vOn())say([[mic?`Well done! You said ${g} of ${n} well.`:'Well done!','en']])}
 function spkMicGo(){const m=$('#spM');m.innerHTML='<b class="lis">Listening…</b>';const me=SP,mode=SP.mode,idx=mode==='say'?SP.i:SP.talk;
-  hear('en-IN',(a,err)=>{if(SP!==me||SP.mode!==mode||(mode==='say'?SP.i:SP.talk)!==idx||$('#vSpk').classList.contains('hide'))return;if(!a){m.textContent=hearErr(err);return}
-    if(mode==='say'){const s=SP.set[SP.i],r=spScore(s[1],a);if(r.sc>=.7){SP.good.add('s'+SP.i);beep(1);m.textContent=pick(['Great!','Super!','Very good!','Well said!'])+` I heard "${a[0]}".`}else{m.textContent=`I heard "${a[0]}". Say it again${r.miss.length?': '+r.miss.slice(0,3).join(', '):''}.`;say([[s[1],'en',.6]])}}
-    else{const t=SPK[SP.k].t[SP.talk],re=new RegExp('(^| )('+t[3]+')','i'),ok=a.some(x=>re.test(spW(x).join(' ')));if(ok){SP.good.add('t'+SP.talk);beep(1);m.textContent=`Great answer! I heard "${a[0]}".`}else{m.textContent=`I heard "${a[0]}". Try: "${t[2]}"`;say([[t[2],'en',.8]])}}})}
+  hear('en-IN',(a,err)=>{if(SP!==me||SP.mode!==mode||(mode==='say'?SP.i:SP.talk)!==idx||$('#vSpk').classList.contains('hide'))return;const key=SP.k+mode+idx;
+    if(!a){m.textContent=hearErr(err);if(hardErr(err)||missed(key)>=2){if(mode==='say')selfOk(m,'I said it ✓',()=>{SP.good.add('s'+idx);beep(1);m.textContent='Well done!'});else spShowCh()}return}
+    if(mode==='say'){const s=SP.set[SP.i],r=spScore(s[1],a);if(r.sc>=spTh()){SP.good.add('s'+SP.i);beep(1);m.textContent=pick(['Great!','Super!','Very good!','Well said!'])+` I heard "${a[0]}".`}
+      else{const n=missed(key);m.textContent=r.sc>=spTh()-.25?`Almost! I heard "${a[0]}". Say it once more.`:`I heard "${a[0]}". Say it again${r.miss.length?': '+r.miss.slice(0,3).join(', '):''}.`;say([[s[1],'en',.6]]);if(n>=2)selfOk(m,'I said it ✓',()=>{SP.good.add('s'+idx);beep(1);m.textContent='Well done!'})}}
+    else{const t=SPK[SP.k].t[SP.talk],re=new RegExp('(^| )('+t[3]+')','i'),ok=a.some(x=>re.test(spW(x).join(' ')))||spScore(t[2],a).sc>=.5;if(ok){SP.good.add('t'+SP.talk);beep(1);m.textContent=`Great answer! I heard "${a[0]}".`}else{const n=missed(key);m.textContent=`I heard "${a[0]}". Try: "${t[2]}"`;say([[t[2],'en',.8]]);if(n>=2)spShowCh()}}})}
 $('#vSpk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sk)return spkOpen(b.dataset.sk);const k=b.dataset.sp;if(!k||!SP&&k!=='list')return;
-  if(k==='list')return spkList();if(k==='nextk')return spkOpen(b.dataset.k);if(k==='again')return spkOpen(SP.k);if(k==='mic')return spkMicGo();
+  if(k==='list')return spkList();if(k==='selfs'&&SP.mode==='say'){SP.good.add('s'+SP.i);beep(1);b.disabled=true;b.textContent='Well done! ✓';return}
+  if(k==='ch'&&SP.mode==='talk'&&SP.ch){const t=SPK[SP.k].t[SP.talk],o=SP.ch[+b.dataset.i],m=$('#spM');if(o===t[2]){SP.good.add('t'+SP.talk);beep(1);b.classList.add('ok');document.querySelectorAll('#spCh .opt').forEach(x=>x.disabled=true);m.textContent='Great answer!';say([[t[2],'en',.85]])}else{b.classList.add('no');b.disabled=true;beep(0);m.textContent='Not this one. Listen to the right answer.';say([[t[2],'en',.8]])}return}
+  if(k==='nextk')return spkOpen(b.dataset.k);if(k==='again')return spkOpen(SP.k);if(k==='mic')return spkMicGo();
   if(SP.mode==='say'){const s=SP.set[SP.i];if(k==='hear')return say([[s[1],'en',.85]]);if(k==='slow')return say([[s[1],'en',.5]]);if(k==='hi')return say([[s[1],'en',.85,300],[spHi(s[2]),'hi']]);
     if(k==='prev'){if(SP.i>0){SP.i--;return spkSay(1)}return spkList()}if(k==='next'){if(SP.i<SP.set.length-1){SP.i++;return spkSay(1)}SP.talk=0;return spkTalk(1)}}
   if(SP.mode==='talk'){const t=SPK[SP.k].t[SP.talk];if(k==='ask')return say([[t[0],'en',.9]]);if(k==='hint'){$('#spA').textContent='Answer like this: '+t[2];$('#spA').classList.remove('hide');return say([[t[2],'en',.85]])}
     if(k==='prev'){if(SP.talk>0){SP.talk--;return spkTalk(1)}SP.mode='say';SP.i=SP.set.length-1;return spkSay(1)}if(k==='next'){if(SP.talk<SPK[SP.k].t.length-1){SP.talk++;return spkTalk(1)}return spkEnd()}}});
 $('#vQuit').onclick=()=>{if(!$('#vSpk').classList.contains('hide')){vStop();if(SP)return spkList();return vView('vMenu')}if($('#vMenu').classList.contains('hide'))vView('vMenu');else{renderHome();show('home')}};
-Object.assign(TR,{'Speak English':'English बोलो','Everyday sentences, then talk with me':'रोज़ के वाक्य, फिर मुझसे बात','Speak English, words and tables':'English बोलो, शब्द और पहाड़े','Hear a sentence, then say it. At the end, I ask you questions. Answer out loud!':'वाक्य सुनो, फिर बोलो। आख़िर में मैं सवाल पूछूँगा, बोलकर जवाब देना!','Speak your answer':'जवाब बोलो','Answer like this':'ऐसे जवाब दो','Say it loudly 3 times.':'3 बार ज़ोर से बोलो।','Say your answer out loud.':'अपना जवाब ज़ोर से बोलो।','Next topic':'अगला topic','Do it again':'फिर से करो','All topics':'सारे topic','Topic done ✓':'Topic पूरा ✓','Great!':'शाबाश!','Very good!':'बहुत अच्छा!','Well said!':'बहुत अच्छा बोला!'});
-TRP.push([/^(\d+) of (\d+) · Learn$/,(a,b)=>`${b} में से ${a} · सीखो`],[/^(\d+) of (\d+) · Talk with me$/,(a,b)=>`${b} में से ${a} · मुझसे बात करो`],[/^You said (\d+) of (\d+) well\.$/,(a,b)=>`${b} में से ${a} अच्छे से बोले।`],[/^\+(\d+) stars?( · Topic done ✓)?$/,(a,b)=>`+${a} stars${b?' · Topic पूरा ✓':''}`]);
+Object.assign(TR,{'Speak English':'English बोलो','Everyday sentences, then talk with me':'रोज़ के वाक्य, फिर मुझसे बात','Speak English, words and tables':'English बोलो, शब्द और पहाड़े','Hear a sentence, then say it. At the end, I ask you questions. Answer out loud!':'वाक्य सुनो, फिर बोलो। आख़िर में मैं सवाल पूछूँगा, बोलकर जवाब देना!','Speak your answer':'जवाब बोलो','Answer like this':'ऐसे जवाब दो','Say it loudly 3 times.':'3 बार ज़ोर से बोलो।','Say your answer out loud.':'अपना जवाब ज़ोर से बोलो।','Next topic':'अगला topic','Do it again':'फिर से करो','All topics':'सारे topic','Topic done ✓':'Topic पूरा ✓','Great!':'शाबाश!','Very good!':'बहुत अच्छा!','Well said!':'बहुत अच्छा बोला!','I said it ✓':'मैंने बोल दिया ✓','I read it ✓':'मैंने पढ़ लिया ✓','Or tap the right answer:':'या सही जवाब छुओ:','Not this one. Listen to the right answer.':'यह नहीं। सही जवाब सुनो।','Great answer!':'बहुत बढ़िया जवाब!','Well done! ✓':'शाबाश! ✓'});
+TRP.push([/^Almost! I heard "(.+)"\. Say it once more\.$/,a=>`लगभग सही! मैंने सुना "${a}"। एक बार और बोलो।`],[/^(\d+) of (\d+) · Learn$/,(a,b)=>`${b} में से ${a} · सीखो`],[/^(\d+) of (\d+) · Talk with me$/,(a,b)=>`${b} में से ${a} · मुझसे बात करो`],[/^You said (\d+) of (\d+) well\.$/,(a,b)=>`${b} में से ${a} अच्छे से बोले।`],[/^\+(\d+) stars?( · Topic done ✓)?$/,(a,b)=>`+${a} stars${b?' · Topic पूरा ✓':''}`]);
 /* ---------- READING SCREEN ---------- */
 let RD=null;
 const rdT=(i,k)=>{if(!S.rd)S.rd=[];const o=S.rd[i]||(S.rd[i]={});return k?o[k]:o};
@@ -2336,8 +2541,8 @@ function rdEnd(c,n){const st=c>=n?3:c>=Math.ceil(n*.6)?2:1,first=!rdT(S.cur,RD.k
     <div class="btns"><button class="go" data-rd="nx" data-k="${nx}" style="background:var(--rd)">Next</button><button class="alt" data-rd="again">Do it again</button></div><button class="alt lnAll" data-rd="menu">All reading</button>`;
   if(vOn())say([[`Well done! ${c} of ${n} right.`,'en']])}
 function rdMicGo(){const word=RD.kind==='f'?rdFam()[1][RD.i][0]:rdSet()[RD.i][0],m=$('#rdM'),me=RD,at=RD.i;m.innerHTML='<b class="lis">Listening…</b>';
-  hear('en-IN',(a,err)=>{if(RD!==me||RD.i!==at||RD.ph!=='learn')return;if(!a){m.textContent=hearErr(err);return}const w=word.toLowerCase(),ok=a.some(x=>spW(x).some(y=>y===w||(w.length>3&&lev(y,w)<=1)));
-    if(ok){RD.good++;beep(1);m.textContent=`Great reading! I heard "${word}".`}else{m.textContent=`I heard "${a[0]}". Listen and read again.`;say([[word,'en',.6]])}})}
+  hear('en-IN',(a,err)=>{if(RD!==me||RD.i!==at||RD.ph!=='learn')return;const key='r'+RD.k+at,yes=()=>{RD.good++;beep(1);m.textContent='Well done!'};if(!a){m.textContent=hearErr(err);if(hardErr(err)||missed(key)>=2)selfOk(m,'I read it ✓',yes);return}const w=word.toLowerCase(),ok=a.some(x=>spW(x).some(y=>y===w||(w.length>3&&lev(y,w)<=1)));
+    if(ok){RD.good++;beep(1);m.textContent=`Great reading! I heard "${word}".`}else{m.textContent=`I heard "${a[0]}". Listen and read again.`;say([[word,'en',.6]]);if(missed(key)>=2)selfOk(m,'I read it ✓',yes)}})}
 $('#rdB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rk)return rdOpen(b.dataset.rk);if(!RD)return;
   if(b.dataset.ro!=null)return rdAns(+b.dataset.ro);if(b.dataset.rq!=null)return rdSAns(+b.dataset.rq);if(b.dataset.rl!=null)return say([[rdSt()[2][+b.dataset.rl][1],'en',.85]]);
   const k=b.dataset.rd;if(!k)return;
@@ -2422,7 +2627,7 @@ function rybRgb(r,y,b){const c=[0,0,0];for(let i=0;i<8;i++){const w=(i&1?r:1-r)*
 function mixDrops(d){const R=d.R||0,Y=d.Y||0,B=d.B||0,W=d.W||0,K=d.K||0,t=R+Y+B+W+K;if(!t)return null;const m=Math.max(R,Y,B);let c=m?rybRgb(R/m,Y/m,B/m):[1,1,1];
   if(m&&W){const f=W/t;c=c.map(v=>v+(1-v)*f)}if(K){const f=1-K/t;c=c.map(v=>v*f)}return c}
 const hexOf=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(1,v))*255).toString(16).padStart(2,'0')).join('');
-const MIXN=[['red',{R:1},'लाल'],['yellow',{Y:1},'पीला'],['blue',{B:1},'नीला'],['orange',{R:1,Y:1},'नारंगी'],['green',{Y:1,B:1},'हरा'],['purple',{R:1,B:1},'बैंगनी'],['pink',{R:1,W:2},'गुलाबी'],['sky blue',{B:1,W:2},'आसमानी'],['brown',{R:1,Y:1,B:1},'भूरा'],['grey',{W:2,K:1},'स्लेटी'],['black',{K:1},'काला'],['white',{W:1},'सफ़ेद'],['dark green',{Y:1,B:1,K:1},'गहरा हरा'],['light green',{Y:1,B:1,W:2},'हल्का हरा'],['peach',{R:1,Y:1,W:3},'हल्का नारंगी'],['lavender',{R:1,B:1,W:2},'हल्का बैंगनी'],['maroon',{R:2,K:1},'कत्थई लाल'],['dark blue',{B:2,K:1},'गहरा नीला']].map(x=>({n:x[0],r:x[1],h:x[2],c:mixDrops(x[1])}));
+const MIXN=[['red',{R:1},'लाल'],['yellow',{Y:1},'पीला'],['blue',{B:1},'नीला'],['orange',{R:1,Y:1},'नारंगी'],['green',{Y:1,B:1},'हरा'],['purple',{R:1,B:1},'बैंगनी'],['pink',{R:1,W:2},'गुलाबी'],['sky blue',{B:1,W:2},'आसमानी'],['brown',{R:1,Y:1,B:1},'भूरा'],['grey',{W:2,K:1},'स्लेटी'],['black',{K:1},'काला'],['white',{W:1},'सफ़ेद'],['dark green',{Y:1,B:1,K:1},'गहरा हरा'],['light green',{Y:1,B:1,W:2},'हल्का हरा'],['light orange',{R:1,Y:1,W:3},'हल्का नारंगी'],['light purple',{R:1,B:1,W:2},'हल्का बैंगनी'],['dark red',{R:2,K:1},'कत्थई लाल'],['dark blue',{B:2,K:1},'गहरा नीला']].map(x=>({n:x[0],r:x[1],h:x[2],c:mixDrops(x[1])}));
 const cDist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 const nameOf=c=>MIXN.reduce((b,x)=>cDist(x.c,c)<cDist(b.c,c)?x:b,MIXN[0]);
 const PAINT={R:['#e5383b','Red','लाल'],Y:['#ffd000','Yellow','पीला'],B:['#1e5fd7','Blue','नीला'],W:['#ffffff','White','सफ़ेद'],K:['#111111','Black','काला']};
@@ -2441,7 +2646,7 @@ const CLES=[
  [['#e5383b','#2fa84f','|','#1e8fd7','#ff7a1a','|','#ffd000','#7b4dff'],'Opposite colours','Opposite colours make each other look bright: red and green, blue and orange, yellow and purple. A red flower on green leaves really shines!','उल्टे रंग एक-दूसरे को चमकाते हैं: लाल-हरा, नीला-नारंगी, पीला-बैंगनी। हरी पत्तियों पर लाल फूल ख़ूब चमकता है!'],
  [['#f6d1b0','#d9a066','#a86b3c','#6b3e1f'],'Skin colours','People have many beautiful skin colours. Mix white with a little orange and a little brown to make a skin colour. Add more brown for a darker skin.','लोगों की त्वचा के कई सुंदर रंग होते हैं। सफ़ेद में थोड़ा नारंगी और थोड़ा भूरा मिलाओ। गहरे रंग के लिए भूरा ज़्यादा डालो।']];
 /* things to make in the mixing game */
-const MIXT=['orange','green','purple','pink','sky blue','brown','light green','grey','dark green','lavender','peach','maroon'];
+const MIXT=['orange','green','purple','pink','sky blue','brown','light green','grey','dark green','light purple','light orange','dark red'];
 /* 20 more step-by-step guides (Easy / Medium / Hard) */
 const GLV={Cat:'Medium',Fish:'Easy',House:'Easy',Flower:'Easy',Owl:'Medium',Butterfly:'Medium'};
 [['Tree','Easy',['<path d="M88 190 L92 120 L108 120 L112 190 Z"/>','<circle cx="100" cy="85" r="45"/>','<circle cx="65" cy="100" r="28"/><circle cx="135" cy="100" r="28"/>','<circle cx="85" cy="80" r="6"/><circle cx="115" cy="95" r="6"/><circle cx="100" cy="60" r="6"/>','<path d="M40 190 H160 M50 190 L55 180 M70 190 L74 181 M130 190 L134 180 M150 190 L153 181"/>']],
@@ -2488,8 +2693,8 @@ function pageList(){const all=[...PAGES,...GUIDES.map(g=>[g[0],g[1]])];$('#dPage
 let CI=0,MX={R:0,Y:0,B:0,W:0,K:0},MT=null;
 const swHtml=v=>{if(typeof v==='string'){const[a,b2]=v.split('=');const[x,y]=a.split('+');return `<span class="csw" style="background:${x}"></span><b>+</b><span class="csw" style="background:${y}"></span><b>=</b><span class="csw big" style="background:${b2}"></span>`}return v.map(c=>c==='|'?'<b class="cgap"></b>':`<span class="csw" style="background:${c}"></span>`).join('')};
 function colMenu(){vStop();$('#dCol').innerHTML=`<p class="sub">Learn how colours work, then mix your own!</p><div class="lnList"><button class="lnT" data-cm="les"><span class="spP">🎨</span><b>Colour lessons</b><small>12 short cards</small></button><button class="lnT" data-cm="lab"><span class="spP">🧪</span><b>Mixing lab</b><small>Mix paint drops</small></button><button class="lnT" data-cm="game"><span class="spP">🎯</span><b>Mixing challenge</b><small>Make the colour shown</small></button></div>`}
-function colCard(){const k=CLES[CI];$('#dCol').innerHTML=`<p class="hint">${CI+1} of ${CLES.length} · Colour lessons</p><div class="wdc"><div class="crow">${swHtml(k[0])}</div><h3 class="lnTi">${esc(k[1])}</h3><p class="lnEn">${esc(k[2])}</p><p class="lnHi" lang="hi">${esc(k[3])}</p><div class="vr"><button class="tb" data-cm="hear">Hear</button><button class="tb" data-cm="hi" lang="hi">हिंदी में सुनो</button></div></div>
-  <div class="btns"><button class="alt" data-cm="cprev">${CI?'Back':'All colours'}</button><button class="go" data-cm="cnext" style="background:var(--dk)">${CI<CLES.length-1?'Next':'Try mixing'}</button></div>`;if(V.auto&&vOn())say(cut(spEn(k[2]),'en'))}
+function colCard(){const k=CLES[CI];$('#dCol').innerHTML=`<p class="hint">${CI+1} of ${CLES.length} · Colour lessons</p><div class="wdc"><div class="crow">${swHtml(k[0])}</div><h3 class="lnTi">${esc(k[1])}</h3>${LOOK.lang==='hi'?`<p class="lnHi lnBig" lang="hi">${esc(k[3])}</p><p class="lnEn lnO hide">${esc(k[2])}</p>`:`<p class="lnEn lnBig">${esc(k[2])}</p><p class="lnHi lnO hide" lang="hi">${esc(k[3])}</p>`}<div class="vr"><button class="tb" data-cm="${LOOK.lang==='hi'?'hi':'hear'}">🔊 Hear again</button><button class="tb" data-cm="cx"${LOOK.lang==='hi'?'':' lang="hi"'}>${LOOK.lang==='hi'?'English':'हिंदी'}</button></div></div>
+  <div class="btns"><button class="alt" data-cm="cprev">${CI?'Back':'All colours'}</button><button class="go" data-cm="cnext" style="background:var(--dk)">${CI<CLES.length-1?'Next':'Try mixing'}</button></div>`;const at=CI;if(vOn())setTimeout(()=>{if(CI===at&&$('#dCol .lnBig')&&!$('#draw').classList.contains('hide'))LOOK.lang==='hi'?speakHi(k[3]):speak(k[2])},250)}
 function mixUI(game){const c=mixDrops(MX),nm=c&&nameOf(c),t=MT&&MIXN.find(x=>x.n===MT);
   $('#dCol').innerHTML=`${game?`<div class="mtg"><span class="csw big" style="background:${hexOf(t.c)}"></span><span>Make <b>${esc(t.n)}</b><small lang="hi">${esc(t.h)}</small></span></div>`:'<p class="sub">Tap a paint to add one drop. See what colour you make!</p>'}
     <div class="mixb"><div class="mixr" style="background:${c?hexOf(c):'transparent'}">${c?'':'Add paint'}</div><p class="mixn">${nm?`${esc(nm.n)} <small lang="hi">${esc(nm.h)}</small>`:''}</p></div>
@@ -2500,7 +2705,7 @@ function mixNew(){MT=pick(MIXT.filter(x=>x!==MT));MX={R:0,Y:0,B:0,W:0,K:0};mixUI
 $('#dCol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.cm;
   if(b.dataset.pd){MX[b.dataset.pd]++;beep(1);return mixUI(!!MT)}
   if(k==='menu'){MT=null;return colMenu()}if(k==='les'){CI=0;return colCard()}if(k==='lab'){MT=null;MX={R:0,Y:0,B:0,W:0,K:0};return mixUI(0)}if(k==='game')return mixNew();
-  if(k==='hear')return speak(CLES[CI][2]);if(k==='hi')return speakHi(CLES[CI][3]);
+  if(k==='cx'){const o=$('#dCol .lnO');if(o)o.classList.remove('hide');b.remove();return LOOK.lang==='hi'?speak(CLES[CI][2]):speakHi(CLES[CI][3])}if(k==='hear')return speak(CLES[CI][2]);if(k==='hi')return speakHi(CLES[CI][3]);
   if(k==='cprev'){if(CI){CI--;return colCard()}return colMenu()}if(k==='cnext'){if(CI<CLES.length-1){CI++;return colCard()}MT=null;MX={R:0,Y:0,B:0,W:0,K:0};return mixUI(0)}
   if(k==='mclr'){MX={R:0,Y:0,B:0,W:0,K:0};return mixUI(!!MT)}
   if(k==='muse'){const c=mixDrops(MX);if(!c)return;addSwatch(hexOf(c));dTab('free');toolSet('pen');toast('Your new colour is ready!');return}
@@ -2565,6 +2770,196 @@ const _openDraw=openDraw;openDraw=function(){_openDraw();chUI();dGuide()};
 Object.assign(TR,{'Colours':'रंग','Colouring':'रंग भरो','Pen':'पेन','Crayon':'क्रेयॉन','Marker':'मार्कर','Spray':'स्प्रे','Glitter':'चमक','Rainbow':'इंद्रधनुष','Fill':'रंग भरो','Rangoli: off':'रंगोली: बंद','I finished!':'मैंने बना लिया!','Done today!':'आज का हो गया!','Learn how colours work, then mix your own!':'रंग कैसे काम करते हैं सीखो, फिर ख़ुद रंग बनाओ!','Colour lessons':'रंगों की पढ़ाई','12 short cards':'12 छोटे card','Mixing lab':'रंग मिलाओ','Mix paint drops':'रंग की बूँदें मिलाओ','Mixing challenge':'रंग बनाने का खेल','Make the colour shown':'दिखाया गया रंग बनाओ','Tap a paint to add one drop. See what colour you make!':'एक बूँद डालने के लिए रंग छुओ। देखो कौन-सा रंग बनता है!','Add paint':'रंग डालो','Start again':'फिर से शुरू','Check':'जाँचो','Draw with this colour':'इस रंग से बनाओ','All colours':'सारे रंग','Try mixing':'रंग मिलाकर देखो','Your new colour is ready!':'तुम्हारा नया रंग तैयार है!','Add some paint first.':'पहले कुछ रंग डालो।','Pick a picture to colour. Use Fill to colour a shape with one touch.':'रंग भरने के लिए चित्र चुनो। "रंग भरो" से एक छूने पर रंग भर जाता है।','Easy':'आसान','Medium':'मध्यम','Hard':'कठिन','Stamps':'Stamp'});
 TRP.push([/^(\d+) of (\d+) · Colour lessons$/,(a,b)=>`${b} में से ${a} · रंगों की पढ़ाई`],[/^Today's challenge: (.+?)( ✓)?$/,(a,b)=>`आज का challenge: ${a}${b||''}`],[/^(\d+) days in a row!$/,a=>`लगातार ${a} दिन!`],[/^Rangoli: (\d)$/,a=>`रंगोली: ${a}`],[/^Colour the (.+)! Tap Fill, then touch a shape\.$/,a=>`${a} में रंग भरो! "रंग भरो" दबाओ, फिर किसी हिस्से को छुओ।`],[/^Challenge done! \+2 stars$/,()=>'Challenge पूरा! +2 stars']);
 if(LOOK.lang==='hi')trTree($('#draw'));
+/* ---------- STICKER BOOK + PLAY TODAY (2.10.0) ----------
+   Stars still count for levels; spending only lowers the "to spend" number.
+   S.stk[child] = {s: stars spent, o: owned item ids, b: day the Play-today bonus was given}. */
+const SKP=[['Animals','जानवर',3,['🐶','🐱','🐰','🐼','🦁','🐯','🐘','🦒']],['Sea','समुद्र',4,['🐠','🐬','🐳','🦀','🐙','🐢','🦈','🐚']],['Food','खाना',4,['🍎','🍌','🍉','🥭','🍦','🍩','🍕','🍫']],['Space','अंतरिक्ष',5,['🚀','🌙','🪐','⭐','☄️','👽','🛸','🌍']],['Sports','खेल',6,['⚽','🏏','🏀','🏸','🎾','🏆','🥇','🚴']],['Festivals','त्योहार',6,['🪔','🎆','🪁','🥁','🌼','🛕','🎉','🍬']],['Magic','जादू',8,['🦄','🐉','🧚','🌈','👑','💎','🔮','🧙']]];
+const SKT=['🐶','🦄','🚀','🌙','🍦','⚽','🪔','🐠'];
+const SKC=[['#ffd700','Gold','सुनहरा'],['#c0c0c0','Silver','चाँदी'],['#ff2fd0','Bright pink','चमकीला गुलाबी'],['#39e81a','Bright green','चमकीला हरा'],['#00a8ff','Deep sky','गहरा आसमानी'],['#ff7f50','Coral','मूँगा'],['#7b2cff','Violet','जामुनी'],['#7fffd4','Mint','पुदीना हरा']];
+const SKALL=new Map();
+SKP.forEach((p,pi)=>p[3].forEach((e,j)=>SKALL.set(`p${pi}.${j}`,{k:'s',v:e,pr:p[2],pg:pi})));
+SKT.forEach((e,j)=>SKALL.set('t'+j,{k:'t',v:e,pr:10}));
+SKC.forEach((c,j)=>SKALL.set('c'+j,{k:'c',v:c[0],pr:8,n:c[1],h:c[2]}));
+const stk=i=>{if(!S.stk)S.stk=[];return S.stk[i]||(S.stk[i]={s:0,o:[],b:''})};
+const skOwn=(i,id)=>stk(i).o.includes(id);
+const wallet=i=>Math.max(0,totalStars(i)-stk(i).s);
+const skStickers=i=>stk(i).o.filter(x=>x[0]==='p').length;
+let SKV='s',SKQ='';
+function openStk(){vStop();SKV='s';SKQ='';show('stk');skUI();scrollTo(0,0)}
+function skCell(id){const it=SKALL.get(id),own=skOwn(S.cur,id),face=it.k==='c'?`<span class="skDot" style="background:${it.v}"></span>`:`<span class="skE">${it.v}</span>`;
+  return own?`<span class="skI on" role="img" aria-label="${it.k==='c'?esc(it.n):it.v}">${face}<i>✓</i></span>`:`<button class="skI" data-si="${id}" aria-label="Buy for ${it.pr} stars">${face}<i>${it.pr}★</i></button>`}
+function skUI(){const i=S.cur,w=wallet(i),q=SKQ&&SKALL.get(SKQ);
+  let h=`<div class="skW"><b>${w}★</b><span>stars to spend</span><small>Spending stars does not lower your level.</small></div>`;
+  if(q)h+=`<div class="skQ"><span class="skBig">${q.k==='c'?`<span class="skDot big" style="background:${q.v}"></span>`:q.v}</span><b>Buy this for ${q.pr} stars?</b><div class="btns"><button class="go" data-sk="yes">Yes, buy it</button><button class="alt" data-sk="no">No</button></div></div>`;
+  h+=`<div class="tabs skTabs">${[['s','Stickers'],['t','Stamps'],['c','Colours']].map(([v,n])=>`<button data-sv="${v}" class="${SKV===v?'on':''}">${n}</button>`).join('')}</div>`;
+  if(SKV==='s')h+=SKP.map((p,pi)=>{const ids=p[3].map((_,j)=>`p${pi}.${j}`),n=ids.filter(x=>skOwn(i,x)).length;return `<div class="skPg${n===ids.length?' full':''}"><h3>${p[0]} <small>${n} of ${ids.length}</small>${n===ids.length?'<span class="skDone">Page complete!</span>':''}</h3><div class="skG">${ids.map(skCell).join('')}</div></div>`}).join('');
+  if(SKV==='t')h+=`<div class="skPg"><h3>New stamps for Draw</h3><p class="hint">Buy a stamp, then find it in Draw under Stamps.</p><div class="skG">${SKT.map((_,j)=>skCell('t'+j)).join('')}</div></div>`;
+  if(SKV==='c')h+=`<div class="skPg"><h3>New colours for Draw</h3><p class="hint">Buy a colour, then find it in Draw with the other colours.</p><div class="skG">${SKC.map((_,j)=>skCell('c'+j)).join('')}</div></div>`;
+  $('#skB').innerHTML=h;const f=$('#skB [data-sk="yes"]');if(f)f.focus({preventScroll:true})}
+function skBuy(id){const it=SKALL.get(id),i=S.cur;SKQ='';if(!it||skOwn(i,id))return skUI();const w=wallet(i);if(w<it.pr){skUI();return toast(`You need ${it.pr-w} more stars. Play a game to earn them!`)}
+  stk(i).s+=it.pr;stk(i).o.push(id);save();beep(1);skUI();
+  const pg=it.k==='s'&&SKP[it.pg][3].every((_,j)=>skOwn(i,`p${it.pg}.${j}`));
+  toast(pg?`${SKP[it.pg][0]} page complete!`:it.k==='s'?`You got ${it.v}!`:it.k==='t'?`New stamp ${it.v} is in Draw!`:`New colour ${it.n} is in Draw!`);
+  if(vOn())speak(pg?'Page complete! Well done!':'Yay! Something new for you!')}
+$('#skB').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.sv){SKV=t.dataset.sv;SKQ='';return skUI()}
+  if(t.dataset.si){const it=SKALL.get(t.dataset.si),w=wallet(S.cur);if(w<it.pr){beep(0);return toast(`You need ${it.pr-w} more stars. Play a game to earn them!`)}SKQ=t.dataset.si;skUI();scrollTo(0,0);if(vOn())speak(`Buy this for ${it.pr} stars?`);return}
+  if(t.dataset.sk==='yes')return skBuy(SKQ);if(t.dataset.sk==='no'){SKQ='';return skUI()}});
+$('#skX').onclick=()=>{vStop();renderHome();show('home')};
+$('#toStk').onclick=openStk;
+/* bought stamps and colours appear in Draw */
+function skDraw(){const i=S.cur,row=$('#dSt');for(const b of row.querySelectorAll('[data-st].skx'))b.remove();
+  SKT.forEach((e,j)=>{if(!skOwn(i,'t'+j)||row.querySelector(`[data-st="${e}"]`))return;const b=document.createElement('button');b.className='tb skx';b.dataset.st=e;b.textContent=e;row.appendChild(b)});
+  SKC.forEach((c,j)=>{if(skOwn(i,'c'+j))addSwatch(c[0])})}
+{const od=openDraw;openDraw=function(){skDraw();return od.apply(this,arguments)}}
+
+/* ---------- PLAY TODAY: three short things, picked for the child ---------- */
+const ptName=k=>{const n=+k.slice(1);return k[0]==='f'?`-${RF[n][0]} words`:k[0]==='w'?`Sight words · Set ${n+1}`:RT[n][0]};
+function ptItem(i){const d=dayNo(today());if(S.kids[i].cls<=2){const ks=rdKeys(),k=ks.find(x=>!rdT(i,x))||ks[d%ks.length];return{k,kind:'r',t:ptName(k)}}
+  const ks=syKeys().filter(k=>d%2?(k[0]==='t'&&+k.slice(1)<=tsMax()):k[0]==='s'),k=ks.find(x=>!syT(i,x))||ks[d%ks.length];
+  return{k,kind:'y',t:k[0]==='s'?STS[+k.slice(1)][0]:`Table of ${k.slice(1)} story`}}
+const ptRead=i=>{const d=today();return[S.rd,S.sy,S.spk].some(a=>a&&a[i]&&Object.values(a[i]).includes(d))};
+const ptState=i=>{const v=dayView(i);return{v,s:[v.done,ptRead(i),!!artT(i)[today()]]}};
+function ptBonus(){const i=S.cur,st=stk(i),d=today();if(st.b===d||!ptState(i).s.every(Boolean))return;st.b=d;const p=P(i,'x');p.stars+=3;save();setTimeout(()=>toast('All 3 done! +3 bonus stars'),400)}
+function ptUI(){const i=S.cur,{v,s}=ptState(i),all=s.every(Boolean),sk=streak(i),it=ptItem(i),small=S.kids[i].cls<=2;
+  const row=(n,attr,e,t,sub)=>`<button class="ptS${s[n-1]?' done':''}" ${attr}><span class="ptE" aria-hidden="true">${e}</span><span class="ptT"><b>${t}</b><small>${s[n-1]?'Done ✓':esc(sub)}</small></span><i aria-hidden="true">${s[n-1]?'✓':n}</i></button>`;
+  $('#tdy').className='tdy pt'+(all?' ok':'');
+  $('#tdy').innerHTML=`<div class="a"><b>${all?'All 3 done today!':'Play today'}</b><span>${sk?`${sk} day${sk>1?'s':''} in a row`:''}</span></div>`+
+    row(1,'data-today','❓','Question game',v.du>v.rt?`Old ones first: ${v.rt} of ${v.du}`:`${Math.min(v.n,v.goal)} of ${v.goal} questions`)+
+    row(2,'data-pt="2"',small?'📖':'📚',small?'Reading':'Story Time',it.t)+
+    row(3,'data-pt="3"','🎨','Drawing challenge',DCH[dayNo(today())%DCH.length])+
+    `<small>${all?'You got 3 bonus stars. Now go and play outside!':'Finish all 3 to get 3 bonus stars.'}</small>`}
+$('#tdy').addEventListener('click',e=>{const b=e.target.closest('[data-pt]');if(!b)return;const it=ptItem(S.cur);
+  if(b.dataset.pt==='3')return openDraw();
+  if(it.kind==='r'){openRead();if(!$('#read').classList.contains('hide'))rdOpen(it.k);return}
+  openStory(it.k)});
+function skHome(){const i=S.cur;$('#stkN').textContent=`${wallet(i)}★ to spend · ${skStickers(i)} of 56 stickers`}
+{const rh=renderHome;renderHome=function(){ptBonus();rh.apply(this,arguments);ptUI();skHome()}}
+Object.assign(TR,{'Sticker book':'स्टिकर बुक','stars to spend':'stars ख़र्च करने के लिए','Spending stars does not lower your level.':'Stars ख़र्च करने से आपका level कम नहीं होता।','Stickers':'स्टिकर','Stamps':'स्टैम्प','Colours':'रंग','Yes, buy it':'हाँ, ले लो','No':'नहीं','Page complete!':'पन्ना पूरा!','New stamps for Draw':'ड्राइंग के लिए नए स्टैम्प','New colours for Draw':'ड्राइंग के लिए नए रंग','Buy a stamp, then find it in Draw under Stamps.':'स्टैम्प लो, फिर ड्राइंग में Stamps में मिलेगा।','Buy a colour, then find it in Draw with the other colours.':'रंग लो, फिर ड्राइंग में बाकी रंगों के साथ मिलेगा।','Play today':'आज खेलो','All 3 done today!':'आज के तीनों हो गए!','Question game':'सवालों का खेल','Drawing challenge':'ड्राइंग challenge','Done ✓':'हो गया ✓','Finish all 3 to get 3 bonus stars.':'तीनों पूरे करो, 3 bonus stars पाओ।','You got 3 bonus stars. Now go and play outside!':'3 bonus stars मिले। अब बाहर जाकर खेलो!','All 3 done! +3 bonus stars':'तीनों हो गए! +3 bonus stars','Or pick anything':'या कुछ भी चुनो','Animals':'जानवर','Sea':'समुद्र','Food':'खाना','Space':'अंतरिक्ष','Sports':'खेल','Festivals':'त्योहार','Magic':'जादू'});
+TRP.push([/^(\d+) of (\d+)$/,(a,b)=>`${b} में से ${a}`],[/^(\d+)★ to spend · (\d+) of 56 stickers$/,(a,b)=>`${a}★ ख़र्च के लिए · 56 में से ${b} स्टिकर`],[/^(\d+) of (\d+) questions$/,(a,b)=>`${b} में से ${a} सवाल`],[/^Old ones first: (\d+) of (\d+)$/,(a,b)=>`पहले पुराने: ${b} में से ${a}`],[/^Buy this for (\d+) stars\?$/,a=>`यह ${a} stars में लोगे?`],[/^You need (\d+) more stars\. Play a game to earn them!$/,a=>`${a} stars और चाहिए। खेलकर stars कमाओ!`],[/^You got (.+)!$/,a=>`आपको ${a} मिला!`],[/^New stamp (.+) is in Draw!$/,a=>`नया स्टैम्प ${a} ड्राइंग में आ गया!`],[/^New colour (.+) is in Draw!$/,a=>`नया रंग ${(SKC.find(c=>c[1]===a)||[0,0,a])[2]} ड्राइंग में आ गया!`],[/^(Animals|Sea|Food|Space|Sports|Festivals|Magic) page complete!$/,a=>`${(SKP.find(p=>p[0]===a)||[0,a])[1]} का पन्ना पूरा!`],[/^(Animals|Sea|Food|Space|Sports|Festivals|Magic) (\d+) of (\d+)$/,(a,b,c)=>`${(SKP.find(p=>p[0]===a)||[0,a])[1]} ${c} में से ${b}`],[/^-(\w+) words$/,a=>`-${a} वाले शब्द`],[/^Sight words · Set (\d+)$/,a=>`ज़रूरी शब्द · सेट ${a}`],[/^Table of (\d+) story$/,a=>`${a} के पहाड़े की कहानी`]);
+if(LOOK.lang==='hi'){trTree($('#stk'));trTree($('#home'))}
+/* ---------- WEEKLY REPORT (2.13.0) ----------
+   Top of Parents → Progress report: the child's last 7 days in one card, everything the app tracks,
+   with Share (WhatsApp or any app) and Copy. Nothing leaves the phone unless the parent shares it. */
+function wkData(i){const t=today(),from=dayAdd(t,-6),inW=d=>typeof d==='string'&&d>=from&&d<=t,cnt=a=>a&&a[i]?Object.values(a[i]).filter(inW).length:0,A=span(i,-6,0);
+  const cs=Object.entries(A.c).filter(([c,v])=>CN[c]&&v[0]>=5).map(([c,v])=>({c,p:pc(v[1],v[0]),n:v[0]}));
+  const good=cs.filter(x=>x.p>=80).sort((a,b)=>b.p-a.p||b.n-a.n).slice(0,2).map(x=>CN[x.c][1]);
+  const wk=weakList(i).filter(c=>CN[c]).slice(0,2).map(c=>CN[c][1]);
+  const art=S.art&&S.art[i]?Object.keys(S.art[i]).filter(inW).length:0,tot=totalStars(i),lv=Math.floor(tot/15);
+  return{from,t,A,good,wk,les:cnt(S.les),rd:cnt(S.rd),sy:cnt(S.sy),spk:cnt(S.spk),art,tot,lv:`Level ${lv+1} · ${TITLES[Math.min(lv,TITLES.length-1)]}`,stk:skStickers(i),sk:streak(i),name:S.kids[i].name,cls:S.kids[i].cls}}
+function wkText(i){const d=wkData(i),A=d.A,L=[];
+  L.push(`📊 Champs Lab: ${d.name} (Class ${d.cls}) की इस हफ़्ते की report`,`🗓️ ${dShort(d.from)} से ${dShort(d.t)}`);
+  L.push(`✅ Practice: 7 में से ${A.days} दिन · ${A.n} सवाल${A.n?` · ${pc(A.ok,A.n)}% सही`:''}`);
+  if(d.good.length)L.push(`💪 मज़बूत topic: ${d.good.join(', ')}`);
+  L.push(d.wk.length?`🎯 ध्यान दें: ${d.wk.join(', ')}`:'🎯 कोई topic कमज़ोर नहीं दिखा');
+  const learn=[d.les&&`${d.les} lesson`,d.rd&&`${d.rd} reading`,d.sy&&`${d.sy} कहानी`,d.spk&&`${d.spk} English बोलो`].filter(Boolean);
+  L.push(`📖 सीखा: ${learn.length?learn.join(', '):'इस हफ़्ते कुछ नया नहीं'}`);
+  L.push(`🎨 ड्राइंग challenge: ${d.art} दिन`);
+  L.push(`⭐ कुल ${d.tot} stars · ${d.lv} · ${d.stk} स्टिकर`);
+  if(d.sk)L.push(`🔥 लगातार ${d.sk} दिन से practice`);
+  return L.join('\n')}
+function wkCard(){const i=Math.min(repK,S.kids.length-1),d=wkData(i),A=d.A,box=$('#report');if(!box)return;const old=$('#wkC');if(old)old.remove();
+  const tile=(n,l)=>`<div><small>${l}</small><b>${n}</b></div>`;
+  const h=`<div class="wkC" id="wkC"><h4 style="margin-top:4px">इस हफ़्ते (${dShort(d.from)} से ${dShort(d.t)})</h4>
+   <div class="tl">${tile(`${A.days}/7`,'practice के दिन')}${tile(A.n,'सवाल')}${tile(A.n?pc(A.ok,A.n)+'%':'–','सही')}</div>
+   <div class="tl">${tile(d.les,'lesson')}${tile(d.rd+d.sy,'reading + कहानी')}${tile(d.art,'ड्राइंग दिन')}</div>
+   <p>${d.good.length?`💪 <b>अच्छा:</b> ${esc(d.good.join(', '))}<br>`:''}🎯 <b>ध्यान दें:</b> ${d.wk.length?esc(d.wk.join(', ')):'कोई topic कमज़ोर नहीं'}<br>⭐ ${d.tot} stars · ${esc(d.lv)} · ${d.stk} स्टिकर${d.spk?` · English बोलो ${d.spk}`:''}</p>
+   <div class="btns"><button class="go" data-wk="share" style="background:#25a244">WhatsApp पर भेजें</button><button class="alt" data-wk="copy" style="--c:var(--t)">Copy करें</button></div><p class="msg" id="wkM" aria-live="polite"></p></div>`;
+  const seg=box.querySelector('.seg');if(seg)seg.insertAdjacentHTML('afterend',h);else box.insertAdjacentHTML('afterbegin',h)}
+{const rr=renderReport;renderReport=function(){rr.apply(this,arguments);wkCard()}}
+$('#report').addEventListener('click',async e=>{const b=e.target.closest('[data-wk]');if(!b)return;const i=Math.min(repK,S.kids.length-1),txt=wkText(i),m=$('#wkM');
+  if(b.dataset.wk==='copy'){try{await navigator.clipboard.writeText(txt);m.textContent='Copy हो गया। WhatsApp में paste करें।'}catch(_){m.textContent='Copy नहीं हुआ। नीचे से text चुनकर copy करें।';m.insertAdjacentHTML('beforeend',`<textarea class="wkT" readonly rows="9">${esc(txt)}</textarea>`)}return}
+  if(navigator.share){try{await navigator.share({text:txt});m.textContent='';return}catch(err){if(err&&err.name==='AbortError')return}}
+  window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')});
+/* ---------- NEW LOOK (2.14.0): bottom bar, Practice, Learn, My progress, Profile, Achievements, Family leaderboard, Settings ----------
+   Everything stays on this phone. Avatars and seen badges are only for looks, kept in their own small record. */
+const HK2='champs-hub-v1';let HUB={av:{},bd:{}};try{const j=JSON.parse(localStorage.getItem(HK2)||'{}');if(j&&typeof j==='object'){if(j.av&&typeof j.av==='object')HUB.av=j.av;if(j.bd&&typeof j.bd==='object')HUB.bd=j.bd}}catch(e){}
+const hubSave=()=>{try{localStorage.setItem(HK2,JSON.stringify(HUB))}catch(e){}};
+const AVS=['🦁','🐼','🐯','🐰','🦊','🐶','🐱','🦄','🐸','🐵','🐧','🦋'];
+const avOf=i=>AVS.includes(HUB.av[i])?HUB.av[i]:AVS[i%2?0:1];
+const rounds=i=>[...SUBS,'x','d'].reduce((t,s)=>t+P(i,s).rounds,0);
+const nDone=(a,i)=>a&&a[i]?Object.keys(a[i]).length:0;
+const BADGES=[
+ ['first','🎯','First practice','पहला खेल','Finish one game.',i=>rounds(i)>=1],
+ ['r10','🔟','10 games','10 खेल','Finish 10 games.',i=>rounds(i)>=10],
+ ['r50','🏅','50 games','50 खेल','Finish 50 games.',i=>rounds(i)>=50],
+ ['st5','🔥','5 days in a row','लगातार 5 दिन','Practise 5 days in a row.',i=>streak(i)>=5],
+ ['acc','✅','80% right','80% सही','Get 80% right in a week (20+ questions).',i=>{const A=span(i,-6,0);return A.n>=20&&A.ok/A.n>=.8}],
+ ['tab','✖️','Tables master','पहाड़ों का उस्ताद','Win 20 stars in Tables.',i=>P(i,'t').stars>=20],
+ ['lv3','⭐','Level 3','Level 3','Collect 30 stars.',i=>totalStars(i)>=30],
+ ['lv5','👑','Level 5','Level 5','Collect 60 stars.',i=>totalStars(i)>=60],
+ ['les','🧠','Lesson learner','Lesson सीखने वाला','Finish 10 lessons.',i=>nDone(S.les,i)>=10],
+ ['read','📖','Bookworm','किताबी कीड़ा','Finish 5 reading items.',i=>nDone(S.rd,i)>=5],
+ ['story','📚','Story lover','कहानी प्रेमी','Finish 3 stories.',i=>nDone(S.sy,i)>=3],
+ ['spk','🗣️','English speaker','English बोलने वाला','Finish 3 Speak English topics.',i=>nDone(S.spk,i)>=3],
+ ['art','🎨','Little artist','नन्हा चित्रकार','Do the drawing challenge on 5 days.',i=>nDone(S.art,i)>=5],
+ ['sci','🔬','Little scientist','नन्हा वैज्ञानिक','Win 15 stars in Science.',i=>P(i,'s').stars>=15],
+ ['mb','🛠️','Mistake fixer','गलती सुधारक','Master 10 mistakes.',i=>MB(i).filter(e=>e.m).length>=10],
+ ['stk','🧩','Sticker page','स्टिकर पन्ना','Fill one sticker page.',i=>SKP.some((p,pi)=>p[3].every((_,j)=>skOwn(i,`p${pi}.${j}`)))]];
+/* a badge once earned stays earned */
+function badgesOf(i){const seen=new Set(HUB.bd[i]||[]),got=[],fresh=[];for(const b of BADGES){let ok=seen.has(b[0]);if(!ok){try{ok=!!b[5](i)}catch(e){ok=false}if(ok)fresh.push(b)}if(ok)got.push(b[0])}if(fresh.length){HUB.bd[i]=got;hubSave()}return{got:new Set(got),fresh}}
+function badgeCheck(){const f=badgesOf(S.cur).fresh;if(f.length)setTimeout(()=>{toast(`New badge: ${f[0][2]}!`);beep(1)},900)}
+
+/* ---------- bottom bar ---------- */
+const NAVS=[['home','🏠','Home'],['practice','📝','Practice'],['learn','📖','Learn'],['progress','📊','Progress'],['profile',null,'Profile']];
+let HV='';
+function navUI(){const nav=$('#bnav');if(!nav)return;const onHome=!$('#home').classList.contains('hide'),onHub=!$('#hub').classList.contains('hide'),show2=onHome||onHub&&['practice','learn','progress','profile'].includes(HV);
+  nav.classList.toggle('hide',!show2);document.documentElement.classList.toggle('hasNav',show2);
+  nav.innerHTML=NAVS.map(([k,e,n])=>`<button data-nv="${k}" class="${(onHome&&k==='home')||(onHub&&k===HV)?'on':''}" aria-label="${n}"><span class="nvE" aria-hidden="true">${e||avOf(S.cur)}</span><span class="nvT">${n}</span></button>`).join('');if(LOOK.lang==='hi')trTree(nav)}
+{const sh=show;show=function(id){if(id!=='hub')HV='';sh.apply(this,arguments);navUI()}}
+function openHub(v){vStop();HV=v;show('hub');hubUI();scrollTo(0,0)}
+document.body.insertAdjacentHTML('beforeend','<nav id="bnav" class="hide" aria-label="Main"></nav>');
+$('#bnav').addEventListener('click',e=>{const b=e.target.closest('[data-nv]');if(!b)return;const v=b.dataset.nv;if(v==='home'){renderHome();show('home');scrollTo(0,0);return}openHub(v)});
+$('#hbX').onclick=()=>{if(['badges','leaders','settings'].includes(HV))return openHub('profile');renderHome();show('home')};
+
+/* ---------- the pages ---------- */
+const HT={practice:'Choose a subject',learn:'Learn',progress:'My progress',profile:'My profile',badges:'My achievements',leaders:'Family leaderboard',settings:'Settings'};
+const tileW=(s,e,n,sub,bg)=>{const w=$(`.world[data-s="${s}"]`);if(!w||w.classList.contains('off2'))return'';return `<button class="hbT" data-go="${s}" style="background:${bg}"><span class="hbE" aria-hidden="true">${e}</span><b>${n}</b><small>${sub}</small></button>`};
+function hubUI(){const i=S.cur,k=kid();$('#hbT').textContent=HT[HV]||'';let h='';
+  if(HV==='practice')h=`<p class="sub">Pick a subject to play.</p><div class="hbG">${tileW('m','➕','Maths','Numbers & sums','#ff8a3d')+tileW('e','🔤','English','Words & grammar','#3d8bff')+tileW('s','🔬','Science','World around us','#2fb35a')+tileW('l','🧩','Logic','Patterns & puzzles','#e0457b')+tileW('t','✖️','Tables','Times tables','#13a39c')+tileW('r','📖','Reading','Words & stories','#0e8c96')+tileW('y','📚','Story Time','Learn through stories','#d2551b')+tileW('v','🔊','Listen & speak','Speak English','#7b4ae2')+tileW('d','🎨','Draw','Colours & drawing','#c2410c')+tileW('a','🤖','AI Lab','How AI works','#4a5a70')}</div>`;
+  if(HV==='learn'){const row=(go,e,n,sub)=>`<button class="hbR" data-lg="${go}"><span class="hbE" aria-hidden="true">${e}</span><span><b>${n}</b><small>${sub}</small></span><i aria-hidden="true">›</i></button>`;
+    h=`<p class="sub">Short lessons first, then practice.</p>`+row('m','➕','Maths lessons',`${lesDone('m')} of ${lesFor('m').length} done`)+row('e','🔤','English lessons',`${lesDone('e')} of ${lesFor('e').length} done`)+row('s','🔬','Science lessons',`${lesDone('s')} of ${lesFor('s').length} done`)+row('l','🧩','Logic lessons',`${lesDone('l')} of ${lesFor('l').length} done`)+row('ts','✖️','Table stories & tricks','Learn tables with stories')+row('r','📖','Reading','Word families, sight words, stories')+row('y','📚','Story Time','Stories with questions inside')+(vOn()?row('spk','🗣️','Speak English','Everyday sentences'):'')+row('col','🎨','Colour lessons','How colours mix')}
+  if(HV==='progress'){const A=span(i,-6,0),t=totalStars(i),lv=Math.floor(t/15),days=Array.from({length:7},(_,j)=>{const d=dayAdd(today(),j-6),x=LG(i)[d];return{d,on:!!(x&&x.n)}});
+    h=`<div class="hbLv"><span class="hbStar">${t}★</span><div><b>Level ${lv+1} · ${TITLES[Math.min(lv,TITLES.length-1)]}</b><div class="bar"><i style="transform:scaleX(${(t%15)/15})"></i></div><small>${15-t%15} stars to next level</small></div></div>
+      <h3 class="hbH">This week</h3><div class="hbTiles"><div><span>📝</span><b>${A.n}</b><small>Questions</small></div><div><span>🎯</span><b>${A.n?pc(A.ok,A.n)+'%':'–'}</b><small>Right</small></div><div><span>⏱️</span><b>${Math.round(A.tm/60)}m</b><small>Time</small></div><div><span>🔥</span><b>${streak(i)}</b><small>Days in a row</small></div></div>
+      <div class="hbDays">${days.map(x=>`<span class="${x.on?'on':''}">${['Su','Mo','Tu','We','Th','Fr','Sa'][new Date(x.d+'T00:00').getDay()]}</span>`).join('')}</div>
+      <h3 class="hbH">Subjects</h3>${['m','t','e','s','l'].map(s=>{const p=P(i,s),v=p.att?pc(p.cor,p.att):0;return `<div class="hbBar"><span>${NAMES[s]}</span><div class="bar"><i style="transform:scaleX(${v/100});background:${COL[s]}"></i></div><b>${p.att?v+'%':'–'}</b></div>`}).join('')}
+      <p class="sub">Keep going! A little every day makes you strong.</p>`}
+  if(HV==='profile'){const b=badgesOf(i).got.size;
+    h=`<div class="hbProf"><button class="hbAv" data-av="pick" aria-label="Change picture">${avOf(i)}</button><h2>${esc(k.name)}</h2><p>Class ${k.cls}</p><div class="hbAvs hide" id="hbAvs">${AVS.map(a=>`<button data-av="${a}" class="${a===avOf(i)?'on':''}">${a}</button>`).join('')}</div></div>
+      <div class="hbTiles t3"><div><span>⭐</span><b>${totalStars(i)}</b><small>Total stars</small></div><div><span>🔥</span><b>${streak(i)}</b><small>Days in a row</small></div><div><span>🏅</span><b>${b}</b><small>Badges</small></div></div>
+      ${[['badges','🏆','My achievements'],['leaders','👑','Family leaderboard'],['stk','📒','Sticker book'],['settings','⚙️','Settings'],['parent','👪','For parents']].map(([g,e,n])=>`<button class="hbR" data-pg="${g}"><span class="hbE" aria-hidden="true">${e}</span><span><b>${n}</b></span><i aria-hidden="true">›</i></button>`).join('')}`}
+  if(HV==='badges'){const g=badgesOf(i).got;h=`<p class="sub">${g.size} of ${BADGES.length} badges</p><div class="hbBd">${BADGES.map(b=>`<div class="bd${g.has(b[0])?' on':''}"><span aria-hidden="true">${b[1]}</span><b>${b[2]}</b><small>${g.has(b[0])?'Earned ✓':b[4]}</small></div>`).join('')}</div>`}
+  if(HV==='leaders'){const rows=S.kids.map((x,j)=>({j,x,w:span(j,-6,0).ok,t:totalStars(j)})).sort((a,b)=>b.w-a.w||b.t-a.t),me=span(i,-6,0).ok,last=span(i,-13,-7).ok;
+    h=`<p class="sub">Right answers this week</p>${rows.map((r,n)=>`<div class="hbLb${r.j===i?' me':''}"><span class="rk">${['🥇','🥈','🥉'][n]||n+1}</span><span class="hbE">${avOf(r.j)}</span><span class="nm"><b>${esc(r.x.name)}</b><small>Class ${r.x.cls} · ${r.t}★ in all</small></span><b class="sc">${r.w}</b></div>`).join('')}
+      <h3 class="hbH">You and last week</h3><div class="hbVs"><div><small>Last week</small><b>${last}</b></div><div><small>This week</small><b>${me}</b></div></div><p class="sub">${me>last?'You beat last week. Super!':me===last&&me>0?'Same as last week. One more game to beat it!':'Play a game to beat last week!'}</p>`}
+  if(HV==='settings'){const sw=(id,n,on)=>`<label class="hbSw"><span>${n}</span><input type="checkbox" data-st="${id}" ${on?'checked':''}></label>`;
+    h=sw('snd','Sound effects',LOOK.snd)+(canSpeak?sw('voice','Voice',V.on)+sw('auto','Read questions aloud',V.auto):'')+
+      `<label class="hbSw"><span>Language</span><select data-st="lang"><option value="en" ${LOOK.lang==='en'?'selected':''}>English</option><option value="hi" ${LOOK.lang==='hi'?'selected':''}>हिंदी</option></select></label>
+      <label class="hbSw"><span>Theme</span><select data-st="theme">${[['auto','Auto'],['light','Light'],['dark','Dark']].map(([v,n])=>`<option value="${v}" ${LOOK.theme===v?'selected':''}>${n}</option>`).join('')}</select></label>
+      <p class="sub">Time limits, worksheets and what your child can see are in For parents.</p>`}
+  $('#hbB').innerHTML=h;navUI();if(LOOK.lang==='hi')trTree($('#hub'))}
+$('#hbB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go){const w=$(`.world[data-s="${b.dataset.go}"]`);if(w)w.click();return}
+  if(b.dataset.lg){const g=b.dataset.lg;if('mesl'.includes(g)&&g.length===1){SUB=g;return openLessons(g)}if(g==='ts'){SUB='t';return openStory()}if(g==='r')return openRead();if(g==='y')return openStory();if(g==='spk'){openVoice();return spkList()}if(g==='col'){openDraw();return dTab('col')}return}
+  if(b.dataset.pg){const g=b.dataset.pg;if(g==='stk')return openStk();if(g==='parent')return $('#toParent').click();return openHub(g)}
+  if(b.dataset.av){if(b.dataset.av==='pick')return $('#hbAvs').classList.toggle('hide');if(AVS.includes(b.dataset.av)){HUB.av[S.cur]=b.dataset.av;hubSave();beep(1);hubUI()}}});
+$('#hbB').addEventListener('change',e=>{const c=e.target.closest('[data-st]');if(!c)return;const k=c.dataset.st;
+  if(k==='snd'){LOOK.snd=c.checked;lookSave()}else if(k==='voice'){V.on=c.checked;if(!V.on)vStop();vSave()}else if(k==='auto'){V.auto=c.checked;vSave()}
+  else if(k==='theme'){LOOK.theme=c.value;lookSave();lookUI()}else if(k==='lang'){LOOK.lang=c.value;lookSave();save();Promise.resolve(mirNow()).finally(()=>location.reload())}});
+
+/* home: avatars on the child cards, new badges after a game, a Great Job result card */
+{const rh=renderHome;renderHome=function(){rh.apply(this,arguments);document.querySelectorAll('#kids .kid').forEach(b=>{const j=+b.dataset.k;if(!b.querySelector('.kAv'))b.insertAdjacentHTML('afterbegin',`<span class="kAv" aria-hidden="true">${avOf(j)}</span>`)});navUI()}}
+{const ew=endWith;endWith=function(st){ew.apply(this,arguments);const g=G;if(!g)return;const old=$('#eTiles');if(old)old.remove();const sec=g.t0?Math.round((Date.now()-g.t0)/1000):0;
+  $('#eP').insertAdjacentHTML('beforebegin',`<div class="hbTiles t3" id="eTiles"><div><span>⭐</span><b>${g.cor}/${g.att}</b><small>Score</small></div><div><span>🎯</span><b>${g.att?pc(g.cor,g.att)+'%':'–'}</b><small>Right</small></div><div><span>⏱️</span><b>${sec?`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:'–'}</b><small>Time</small></div></div>`);
+  if(LOOK.lang==='hi')trTree($('#eTiles'));badgeCheck()}}
+Object.assign(TR,{'Home':'होम','Practice':'खेलो','Learn':'सीखो','Progress':'Progress','Profile':'मैं','Choose a subject':'विषय चुनो','Pick a subject to play.':'खेलने के लिए विषय चुनो।','Maths':'गणित','English':'English','Science':'विज्ञान','Logic':'दिमाग़ी खेल','Tables':'पहाड़े','Draw':'ड्राइंग','AI Lab':'AI Lab','Numbers & sums':'गिनती और सवाल','Words & grammar':'शब्द और व्याकरण','World around us':'हमारे आस-पास','Patterns & puzzles':'पैटर्न और पहेलियाँ','Times tables':'पहाड़े','Words & stories':'शब्द और कहानियाँ','Colours & drawing':'रंग और ड्राइंग','How AI works':'AI कैसे काम करता है','Short lessons first, then practice.':'पहले छोटा lesson, फिर practice।','Maths lessons':'गणित के lesson','English lessons':'English के lesson','Science lessons':'विज्ञान के lesson','Logic lessons':'दिमाग़ी खेल के lesson','Table stories & tricks':'पहाड़ों की कहानियाँ और tricks','Learn tables with stories':'कहानियों से पहाड़े सीखो','Stories with questions inside':'कहानियाँ, बीच में सवाल','Everyday sentences':'रोज़ के वाक्य','Colour lessons':'रंगों की पढ़ाई','How colours mix':'रंग कैसे मिलते हैं','My progress':'मेरी progress','This week':'इस हफ़्ते','Questions':'सवाल','Right':'सही','Time':'समय','Days in a row':'लगातार दिन','Subjects':'विषय','Keep going! A little every day makes you strong.':'लगे रहो! रोज़ थोड़ा-थोड़ा करने से मज़बूत बनते हैं।','My profile':'मेरी profile','Change picture':'तस्वीर बदलो','Total stars':'कुल stars','Badges':'Badges','My achievements':'मेरे इनाम','Family leaderboard':'परिवार की रैंकिंग','Settings':'Settings','For parents':'माता-पिता के लिए','Earned ✓':'मिल गया ✓','Right answers this week':'इस हफ़्ते के सही जवाब','You and last week':'तुम और पिछला हफ़्ता','Last week':'पिछला हफ़्ता','You beat last week. Super!':'पिछले हफ़्ते से आगे निकल गए। शाबाश!','Same as last week. One more game to beat it!':'पिछले हफ़्ते जितना। एक खेल और, आगे निकल जाओगे!','Play a game to beat last week!':'खेलो और पिछले हफ़्ते से आगे निकलो!','Sound effects':'खेल की आवाज़ें','Voice':'बोलने वाली आवाज़','Read questions aloud':'सवाल पढ़कर सुनाओ','Language':'भाषा','Theme':'रंग-रूप','Auto':'अपने-आप','Light':'हल्का','Dark':'गहरा','Time limits, worksheets and what your child can see are in For parents.':'समय-सीमा, worksheet और बच्चा क्या देखे, ये "माता-पिता के लिए" में हैं।','Score':'स्कोर','Learn · Practice · Grow':'सीखो · खेलो · बढ़ो'});
+for(const b of BADGES){TR[b[2]]=b[3]}
+Object.assign(TR,{'Finish one game.':'एक खेल पूरा करो।','Finish 10 games.':'10 खेल पूरे करो।','Finish 50 games.':'50 खेल पूरे करो।','Practise 5 days in a row.':'लगातार 5 दिन practice करो।','Get 80% right in a week (20+ questions).':'एक हफ़्ते में 80% सही (20+ सवाल)।','Win 20 stars in Tables.':'पहाड़ों में 20 stars जीतो।','Collect 30 stars.':'30 stars जमा करो।','Collect 60 stars.':'60 stars जमा करो।','Finish 10 lessons.':'10 lesson पूरे करो।','Finish 5 reading items.':'5 reading पूरी करो।','Finish 3 stories.':'3 कहानियाँ पूरी करो।','Finish 3 Speak English topics.':'English बोलो के 3 topic पूरे करो।','Do the drawing challenge on 5 days.':'5 दिन ड्राइंग challenge करो।','Win 15 stars in Science.':'विज्ञान में 15 stars जीतो।','Master 10 mistakes.':'10 गलतियाँ पक्की करो।','Fill one sticker page.':'एक स्टिकर पन्ना भरो।'});
+TRP.push([/^New badge: (.+)!$/,a=>`नया badge: ${TR[a]||a}!`],[/^(\d+) of (\d+) badges$/,(a,b)=>`${b} में से ${a} badges`],[/^(\d+) of (\d+) done$/,(a,b)=>`${b} में से ${a} पूरे`],[/^Class (\d) · (\d+)★ in all$/,(a,b)=>`Class ${a} · कुल ${b}★`],[/^(\d+)m$/,a=>`${a} मिनट`]);
+{const h1=$('#home .top h1');if(h1&&!$('#tagl'))h1.insertAdjacentHTML('beforeend','<small id="tagl">Learn · Practice · Grow</small>')}
+if(LOOK.lang==='hi'){trTree($('#home .top'))}
+navUI();
 /* never draw unchecked data */{const r=BOOT.from==='none'?null:valid(S);BOOT.good=!!r;S=r?r.state:FRESH();if(BOOT.from==='main'&&!r)hold=true}
 aiqLoad();renderHome();netUI();instUI();bootData().catch(()=>{hold=false}).then(()=>{aiqLoad();pwaStart();gate()});
 }
